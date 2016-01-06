@@ -64,15 +64,16 @@ var Breadcrumbs = React.createClass({
                 value: this.props.orderBy
             },
         ]);
-
+console.log("this.props.ind = ", this.props.ind)
         return ( <div>
                 <div className="breadcrumbs">
                     <Link to="/"> Home </Link> / <Link to={`/search/${this.props.searchType}`}
                                                        query={query}
-                                                       onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link> /
+                                                       onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
+                    {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
                     <Link to={`/search/${this.props.searchType}`}
-                          query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName + ' / ' }</Link>
-                    {this.props.ind=='clin' ? <clinName {...this.props}/> : this.props.ind=='doc'? <docName {...this.props}/>:null}
+                          query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+                    {this.props.ind==='clin' ? ' / '+this.props.clinic.commercial_name : this.props.ind==='doc' ?  ' / '+this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
                 </div>
 
                 <hr/>

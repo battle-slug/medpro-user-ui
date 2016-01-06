@@ -12,30 +12,37 @@ var ScheduleContainer = React.createClass({
     propTypes: {
         label: React.PropTypes.string,
         searchable: React.PropTypes.bool,
+        clearable: React.PropTypes.bool
     },
 
     getInitialState: function () {
         return ({
-            searchable: true
+            searchable: true,
+            clearable: false
         })
     },
 
     mapForSelect: function (data) {
 
-        function option(value, label, entity) {
+        function option(value, label, clin) {
             this.value = value;
             this.label = label;
-            this.entity = entity;
+            this.data = clin;
         }
-
+        var clinic = {}
         var clinicsSelect = []
         for (var i = 0; i < data.length; i++) {
             var opt = new option(data[i].id.clinic_id, data[i].commercial_name, data[i]);
             clinicsSelect.push(opt);
+            if (this.props.clinic !== undefined && this.props.clinic !== null && opt.value === this.props.clinic.clinic_id) {
+                clinic = data[i]
+            }
         }
         this.setState(
             {
-                clinicsSelect: clinicsSelect
+                clinicsSelect: clinicsSelect,
+                clinic_id: this.props.clinic == undefined || this.props.clinic == null ?{}: this.props.clinic.clinic_id,
+                clinic: clinic
             }
         )
 
@@ -52,15 +59,14 @@ var ScheduleContainer = React.createClass({
 
 
     updateValue (newValue) {
+        console.log("New value is ", newValue)
         var clinic = {}
         for (var i = 0; i < this.state.clinicsSelect.length; i++) {
             if (this.state.clinicsSelect[i].value == newValue) {
                 clinic = this.state.clinicsSelect[i].data
-                console.log("Clinic is", clinic)
                 break
             }
         }
-        console.log("Clinic is", clinic)
         this.setState({
             clinic_id: newValue,
             clinic: clinic
@@ -69,6 +75,7 @@ var ScheduleContainer = React.createClass({
     },
 
     componentDidMount: function () {
+
         this.mapForSelect(this.props.doctor.clinics)
     },
 
@@ -132,12 +139,13 @@ var ScheduleContainer = React.createClass({
                                     onChange={this.updateValue}
                                     valueRenderer={this.renderValue}
                                     searchable={this.state.searchable}
+                                    clearable={this.state.clearable}
                                     placeholder="Choose clinic"/>
 
                         </div>
                     </div>
 
-                    <div className="half"><Calendar selected={moment().startOf("day")}/>
+                    <div className="half"><Calendar doctor_id = {this.props.doctor} clinic_id = {this.state.clinic_id} selected={moment().startOf("day")}/>
                     </div>
 
                     <div className="break"></div>

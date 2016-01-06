@@ -2,8 +2,14 @@ var React = require('react');
 var Link = require('react-router').Link;
 import DoctorClinicsList from './doctorclinicslist.js'
 import SpecialityList from './specialitylist.js'
+import {docIndDispatcher} from './dispatchers.js'
 
 var Doctor = React.createClass({
+
+    handleSchedule: function () {
+        docIndDispatcher(this.props.data)
+    },
+
     render: function () {
         console.log("Doctor in Doctor is ", this.props.data)
         return (
@@ -22,7 +28,7 @@ var Doctor = React.createClass({
 
                     <div className="description">{this.props.data.description}</div>
                     <div className="break"></div>
-                    <Link to={`/schedule`}><span className="marcar">*Marcar consulta</span></Link>
+                    <Link to={`/schedule`}><span className="marcar" onClick={this.handleSchedule}>*Marcar consulta</span></Link>
 
 
                     <div className="price">
