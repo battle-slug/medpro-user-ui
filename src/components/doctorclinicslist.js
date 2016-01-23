@@ -10,47 +10,36 @@ var DoctorClinicsList = React.createClass({
                 <DoctorClinic key={clinic.id.clinic_id} data={clinic}/>
             );
         });
-        return <div> {clinicNodes} </div>;
+        return <div className="list"> {clinicNodes} </div>;
     }
 });
 
 var DoctorClinic = React.createClass({
 
-    getInitialState()
-    {
-        return {
-            showmap: '(show map)'
-        };
-    },
-
-    handleChange: function (field, e) {
-        console.log("MAP fired, field: ", field, "e: ", e);
-        var showmap = e.target.checked ? '(hide map)' : '(show map)';
-        this.setState({
-            showmap: showmap
-        })
-    },
-
     render: function () {
         return (
-            <div>
-                <Link to={`/clinics/${this.props.data.id.clinic_id}`}><span
-                    className="clinica">{this.props.data.commercial_name}</span></Link><span>, Preço: {this.props.data.price.toFixed(2)}
-                €</span><span
-                className="endereco">{this.props.data.address}</span><label className="collapse"
-                                                                            htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}><span
-                className="minutes">{this.state.showmap}</span></label>
-                <input id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id} type="checkbox"
-                       onChange={this.handleChange.bind(this, 'map')}/>
 
+            <div className="row">
+                <Link
+                    to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
+
+                <div>{this.props.data.address}</div>
+                <div className="price">Price: {this.props.data.price.toFixed(2)} &euro;</div>
                 <div>
-                    <iframe
-                        width="520"
-                        height="250"
-                        frameBorder="0" style={{border:0}}
-                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-                        allowFullScreen>
-                    </iframe>
+                    <input type="checkbox"
+                           id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}></input><label
+                    htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}>(click to show
+                    map)</label>
+
+                    <div className="map brd">
+                        <iframe
+                            width="520"
+                            height="250"
+                            frameBorder="0" style={{border:0}}
+                            src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+                            allowFullScreen>
+                        </iframe>
+                    </div>
                 </div>
             </div>
         );

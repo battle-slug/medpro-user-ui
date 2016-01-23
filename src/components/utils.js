@@ -29,9 +29,10 @@ export function formUrl(pathname, parameters) {
 
 export function loadRegionsFromServer(callback) {
 
-    function option(value, label) {
+    function option(value, label, color) {
         this.value = value;
         this.label = label;
+        this.color = color;
     }
 
     $.ajax({
@@ -41,13 +42,12 @@ export function loadRegionsFromServer(callback) {
         success: function (data) {
             var optionsReg = [];
             for (var i = 0; i < data.length; i++) {
-                var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":");
+                var opt = new option(data[i].district_id + data[i].distName, data[i].distName + ":",'#666666');
                 opt.disabled = true;
-                opt.color = '#E32864';
                 optionsReg.push(opt);
                 var regs = data[i].regions;
                 for (var j = 0; j < regs.length; j++) {
-                    var opt = new option(regs[j].region_id, "-" + regs[j].regName);
+                    var opt = new option(regs[j].region_id, "-" + regs[j].regName, '#6BB476');
 
                     optionsReg.push(opt);
                 }
@@ -64,9 +64,10 @@ export function loadRegionsFromServer(callback) {
 
 export function loadSpecialitiesFromServer(callback) {
 
-    function option(value, label) {
+    function option(value, label, color) {
         this.value = value;
         this.label = label;
+        this.color = color;
     }
 
     $.ajax({
@@ -76,7 +77,7 @@ export function loadSpecialitiesFromServer(callback) {
         success: function (data) {
             var optionsSpec = [];
             for (var i = 0; i < data.length; i++) {
-                optionsSpec.push(new option(data[i].speciality_id, data[i].specName))
+                optionsSpec.push(new option(data[i].speciality_id, data[i].specName, '#6BB476'))
             }
             ;
             callback(optionsSpec);

@@ -2,23 +2,25 @@ var React = require('react');
 var connect = require('react-redux').connect;
 import Counters from './counters.js'
 import SearchField from './searchfield.js'
+import Footer from './footer.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 
+require("../../sass/full.scss");
 
 var IndexContainer = React.createClass({
     render: function () {
         var index = true;
         return (
-            <div>
+
+            <div id="div_index">
                 <Counters />
 
-                <div id="top-menu">
+                <div id="baloon">
                     <SearchField index={index}
                         {...this.props}
                                  history={this.context.history}/>
                 </div>
-                {console.log("IndexContainer props are ", this.props)}
-                <img id="index-logo" src="/resources/images/logo.png"/>
+                <Footer />
             </div>
         );
     }
@@ -31,4 +33,4 @@ IndexContainer.contextTypes = {
 
 var Index = connect(mapStateToProps)(IndexContainer);
 
-module.exports=Index
+module.exports = Index

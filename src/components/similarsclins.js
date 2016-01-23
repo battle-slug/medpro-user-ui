@@ -2,7 +2,7 @@ var React = require('react');
 var Link = require('react-router').Link;
 
 var ClinSimList = React.createClass({
-    getInitialState: function() {
+    getInitialState: function () {
         return {data: []};
     },
 
@@ -34,8 +34,8 @@ var ClinSimList = React.createClass({
             );
         });
         return (
-            <div id="parcedias">
-                Clinicas parecidos:
+                <div className="similars">
+                <div>Clínicas parecidas:</div>
                 {clinNodes}
             </div>
         )
@@ -45,14 +45,13 @@ var ClinSimList = React.createClass({
 var ClinSim = React.createClass({
     render: function () {
         return (
-            <div className="person">
-                <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-                    className="regular-parecidos"
-                    src={'/resources/pics/' + this.props.data.image + '.png'}/></Link> <Link
-                to={`/clinics/${this.props.data.clinic_id}`}
-                className="name">{this.props.data.commercial_name}</Link> <span
-                data-rating="0">{this.props.data.rating}</span>
-                <span data-aval="0">{this.props.data.reviewsNumber}</span>
+            <div>
+                <div><Link to={`/clinics/${this.props.data.clinic_id}`}><img
+                    className="photo_circular photo_small"
+                    src={'/resources/pics/' + this.props.data.image + '.png'}/></Link></div>
+                <div><Link
+                    to={`/clinics/${this.props.data.clinic_id}`}
+                    className="name">{this.props.data.commercial_name}</Link></div>
             </div>
         )
     }

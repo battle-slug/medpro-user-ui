@@ -1,7 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
 import {formQuery, formUrl} from './utils.js'
-
+import {homeCreator, kidsCreator} from './actions.js'
 
 var ChecksDoctors = React.createClass({
     handleChange: function (field, e) {
@@ -73,14 +73,14 @@ var ChecksDoctors = React.createClass({
 
     render: function () {
         return (
-            <span className="atendimento">
-        <label htmlFor="home">Atendimento ao domicílio</label>
-    <input id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
-           onChange={this.handleChange.bind(this, 'home')}/>
-<label htmlFor="kids">Para crianças</label>
-<input id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
-       onChange={this.handleChange.bind(this, 'kids')}/>
-</span>
+
+            <div className="checks">
+                <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
+                       onChange={this.handleChange.bind(this, 'home')}/><label htmlFor="home">Atendimento ao
+                domicílio</label>
+                <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
+                       onChange={this.handleChange.bind(this, 'kids')}/><label htmlFor="kids">Para crianças</label>
+            </div>
         );
     }
 });

@@ -12,76 +12,44 @@ import SummaryMedicos from './summarymedicos.js'
 import DoctorsList from './doctorslist.js'
 import PageList from './pages.js'
 import {formQuery, formUrl} from './utils.js'
+import Footer from './footer.js'
 
 var DoctorsContainer = React.createClass({
-
-    handleTab: function () {
-        console.log("handleTabDoctor fired, field");
-        var url = formUrl('/search/clinics', [
-            {
-                name: 'speciality',
-                value: this.props.specialityId
-            },
-            {
-                name: 'region',
-                value: this.props.regionId
-            },
-            {
-                name: 'network',
-                value: this.props.network
-            },
-            {
-                name: 'page',
-                value: 1
-            },
-            {
-                name: 'orderBy',
-                value: this.props.orderBy == 'price' ? 'rating' : this.props.orderBy
-            },
-        ])
-        this.props.dispatch(searchTypeCreator('clinics'))
-        this.context.history.pushState(null, url)
-    },
 
 
     render: function () {
         var index = false;
 
         return (
-            <div>
+            <div id="div_especialistas">
                 <Header />
+                <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
+                    {...this.props}/>
 
-                <div id="top-menu">
-                    <div className="tabs">
-                        <div className="button1notactive" onClick={this.handleTab}>* Clínicas</div>
-                        <div className="button2active">* Médicos</div>
-                        <span className="text">Encontre o seu médico ou clínica preferida</span>
-                        <span className="arrows"></span>
-                        <span className="text">Marque a sua consulta on-line!</span>
-                    </div>
-
-                    <SearchField index={index}
-                        {...this.props}/>
-                </div>
-
-                <div id="body">
-                    <div className="main">
+                <div id="main">
+                    <div className="info">
                         <Breadcrumbs {...this.props}/>
+
+                        <div className="note">
+                            <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
+                            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
+                        </div>
                         <SummaryMedicos {...this.props}/>
-
                         <DoctorsList data={this.props.doctors.resultList}/>
-                        <PageList entities={this.props.doctors}
-                            {...this.props}/>
 
-                        <div className="break"></div>
+                        <div className="main-footer">
+                            <PageList entities={this.props.doctors}
+                                {...this.props}/>
 
-                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                            serviço melhor e mais conveniente para si
+
+                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                                serviço melhor e mais conveniente para si
+                            </div>
                         </div>
                     </div>
                     <SpecList {...this.props}/>
                 </div>
-                <img id="index-logo" src="/resources/images/logo.png"/>
+                <Footer />
             </div>
         );
     }

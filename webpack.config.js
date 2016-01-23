@@ -15,8 +15,21 @@ var config = {
             query: {
                 presets: ['es2015', 'react', 'stage-0']
             },
+
             exclude: /node_modules/
-        }],
+        },
+            {
+                test: /\.scss$/,
+                loader: 'style!css!sass'
+            },
+            {
+                test: /\.svg$/,
+                loader: 'file?name=/resources/[path][name].[ext]'
+            },
+            {
+                test: /\.png$/,
+                loader: 'file?name=/resources/[path][name].[ext]'
+            }],
         plugins: [
             new webpack.optimize.UglifyJsPlugin({
                 include: /\.min\.js$/, minimize: true

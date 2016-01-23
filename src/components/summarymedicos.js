@@ -99,23 +99,20 @@ var SummaryMedicos = React.createClass({
             },
         ])
         return (
-            <div className="summary">
-                <span className="total-medicos">{this.props.doctors.totalFound}</span> <span
-                className="title-medicos">médicos</span>
-
-    <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
-        <Link
-            to={`/search/${this.props.searchType}`}
-            query={queryReviews}
-            onClick={this.handleReviews}>Avaliações</Link> &nbsp;&nbsp;&nbsp;
-        <Link
-            to={`/search/${this.props.searchType}`}
-            query={queryRating}
-            onClick={this.handleRating}>Rating</Link> &nbsp;&nbsp;&nbsp;
-        <Link
-            to={`/search/${this.props.searchType}`}
-            query={queryPrice}
-            onClick={this.handlePrice}>Preço</Link></span>
+            <div className="head">
+                <div className="medicos"><h1>{this.props.doctors.totalFound}</h1> <h2>médicos</h2></div>
+                <div className="order">
+                    Ordenar por:
+                    <Link to={`/search/${this.props.searchType}`}
+                          query={queryReviews}
+                          onClick={this.handleReviews}>Avaliações</Link>
+                    <Link to={`/search/${this.props.searchType}`}
+                          query={queryRating}
+                          onClick={this.handleRating}>Rating</Link>
+                    <Link to={`/search/${this.props.searchType}`}
+                          query={queryPrice}
+                          onClick={this.handlePrice}>Preço</Link>
+                </div>
                 <ChecksDoctors {...this.props}/>
             </div>
         );

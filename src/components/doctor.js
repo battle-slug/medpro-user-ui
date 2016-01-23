@@ -14,46 +14,51 @@ var Doctor = React.createClass({
         console.log("Doctor in Doctor is ", this.props.data)
         return (
             <div className="person">
-                <div className="photo">
-                    <Link to={`/doctors/${this.props.data.doctor_id}`}><img className="circular"
-                                                                            src={'/resources/pics/' + this.props.data.image + '.png'}/></Link><br />esperiençia
-                    <br /> {new Date().getFullYear() - this.props.data.startedWorking} anos
+                <div className="photo_container">
+                    <Link to={`/doctors/${this.props.data.doctor_id}`}><img
+                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/></Link>
+
+                    <div>esperiençia</div>
+                    <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
+                    </div>
                 </div>
 
-                <div className="info">
-                    <Link to={`/doctors/${this.props.data.doctor_id}`}>
-                        <h1>{this.props.data.firstName} {this.props.data.lastName} </h1></Link>
-                    <SpecialityList data={this.props.data.specialities}/>
-
-
-                    <div className="description">{this.props.data.description}</div>
-                    <div className="break"></div>
-                    <Link to={`/schedule`}><span className="marcar" onClick={this.handleSchedule}>*Marcar consulta</span></Link>
-
-
-                    <div className="price">
-
-    <span
-        className="title">{this.props.data.price == null && !this.props.ind ? null : 'Preço: '}</span> <span
-                        className="coast">{this.props.data.price == null && !this.props.ind ? null : this.props.data.price == null && this.props.ind ? this.props.data.clinics[0].price.toFixed(2) + ' €' : this.props.data.price.toFixed(2) + ' €'}</span >
-
+                <div className="info_container">
+                    <div className="ratings">
+                        <div className="name">
+                            <Link to={`/doctors/${this.props.data.doctor_id}`}>
+                                <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>
+                            <SpecialityList data={this.props.data.specialities}/>
+                        </div>
+                        <div className="rating">
+                            <div className="title">Rating</div>
+                            <div className="value">{this.props.data.rating}</div>
+                            <div className="total">/10</div>
+                        </div>
+                        <div className="aval">
+                            <div className="title">Avaliações</div>
+                            <div className="value">{this.props.data.reviewsNumber}</div>
+                        </div>
                     </div>
+                    <div className="descr">{this.props.data.description}</div>
 
-                    <div className="break"></div>
+
+                    <div className="buttons">
+
+
+                        <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
+
+                        <div className="price">
+                            <div
+                                className="title">{this.props.data.price == null && !this.props.ind ? null : 'Preço: '}</div>
+                            <div
+                                className="value">{this.props.data.price == null && !this.props.ind ? null : this.props.data.price == null && this.props.ind ? this.props.data.clinics[0].price.toFixed(2) + ' €' : this.props.data.price.toFixed(2) + ' €'}</div>
+                        </div>
+                    </div>
 
                     {this.props.ind ? null :
                         <DoctorClinicsList data={this.props.data.clinics} doctor={this.props.data}/>}
-
-
-                    <div className="rating">
-                        <span className="title"> Rating </span> <span
-                        className="bal"> {this.props.data.rating}</span><span className="total-bal">/10</span></div>
-                    <div className="avaliacoes">
-                        <span className="title">Avaliações</span> <span
-                        className="bal">{this.props.data.reviewsNumber}</span>
-                    </div>
                 </div>
-                <div className="break"></div>
             </div>
         );
     }

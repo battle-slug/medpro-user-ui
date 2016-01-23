@@ -12,37 +12,8 @@ import SpecList from './speclist.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
-
+import Footer from './footer.js'
 var DocContainer = React.createClass({
-
-
-    handleTab: function () {
-        console.log("handleTabDoctor fired, field");
-        var url = formUrl('/search/clinics', [
-            {
-                name: 'speciality',
-                value: this.props.specialityId
-            },
-            {
-                name: 'region',
-                value: this.props.regionId
-            },
-            {
-                name: 'network',
-                value: this.props.network
-            },
-            {
-                name: 'page',
-                value: 1
-            },
-            {
-                name: 'orderBy',
-                value: this.props.orderBy == 'price' ? 'rating' : this.props.orderBy
-            },
-        ])
-        this.props.dispatch(searchTypeCreator('clinics'))
-        this.context.history.pushState(null, url)
-    },
 
     render: function () {
         var index = false;
@@ -50,58 +21,48 @@ var DocContainer = React.createClass({
         console.log("Doctor is ", this.props.doctor)
 
         return (
-            <div>
+            <div id="div_especialistas_completo">
                 <Header />
+                <SearchField history={this.context.history} index={index}
+                    {...this.props}/>
 
-                <div id="top-menu">
-                    <div className="tabs">
-                        <div className="button1notactive" onClick={this.handleTab}>* Clínicas</div>
-                        <div className="button2active">* Médicos</div>
-                        <span className="text">Encontre o seu médico ou clínica preferida</span>
-                        <span className="arrows"></span>
-                        <span className="text">Marque a sua consulta on-line!</span>
-                    </div>
-
-                    <SearchField index={index}
-                        {...this.props}/>
-                </div>
-
-                <div id="body">
-                    <div className="main">
+                <div id="main">
+                    <div className="info">
                         <Breadcrumbs ind={ind} {...this.props}/>
                         <Doctor data={this.props.doctor}/>
 
-                        <div className="break"></div>
+                        <div className="especialidades brd-cyan-top">
+                            <div>
 
-                        <table id="detail" width="100%" cellPadding="5" cellSpacing="0">
-                            <tbody>
-                            <tr>
-                                <td className="title" width="150">Serviços</td>
-                                <td className="text">{this.props.doctor.services}</td>
-                            </tr>
-
-
-                            <tr>
-                                <td className="title">Cursos</td>
-                                <td className="text">{this.props.doctor.courses}</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                        <div className="break"></div>
-                        <hr />
-                        <h1>Avaliações</h1>
+                            </div>
+                            <div>
+                                <div>Serviços</div>
+                                <div>
+                                    <div>{this.props.doctor.services}</div>
+                                </div>
+                            </div>
+                            <div>
+                            </div>
+                            <div>
+                                <div>Cursos</div>
+                                <div>
+                                    <div>{this.props.doctor.courses}</div>
+                                </div>
+                            </div>
+                        </div>
                         <ReviewList data={this.props.doctor.reviews}/>
-                        <hr />
                         <DocSimList doctor={this.props.doctor}/>
 
-                        <div className="break"></div>
-                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                            serviço melhor e mais conveniente para si
+                        <div className="main-footer">
+                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                                serviço melhor e mais conveniente para si
+                            </div>
                         </div>
+
                     </div>
                     <SpecList {...this.props}/>
                 </div>
-                <img id="index-logo" src="/resources/images/logo.png"/>
+                <Footer />
             </div>
         )
     }

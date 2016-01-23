@@ -12,7 +12,7 @@ var SpecialityList = React.createClass({
         specNodes = intersperse(specNodes, ", ");
 
         return (
-            <div className="person-speciality">{specNodes}</div>
+            <h2>{specNodes}</h2>
         );
     }
 });
@@ -21,7 +21,7 @@ var SpecialityList = React.createClass({
 var Speciality = React.createClass({
     render: function () {
         return (
-            <span> {this.props.data}</span>
+            <span>{this.props.data}</span>
         );
     }
 });

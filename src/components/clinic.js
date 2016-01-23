@@ -6,76 +6,72 @@ import SpecialityList from './specialitylist.js'
 var ClinMarcar = React.createClass({
     render: function () {
         return (
-            <Link to={`/clinics/${this.props.data.clinic_id}`}><span className="marcar">*Marcar consulta</span></Link>
+            <Link to={`/clinics/${this.props.data.clinic_id}`} className="button">*Marcar consulta</Link>
         )
     }
 });
 
 var Clinic = React.createClass({
 
-    getInitialState()
-    {
-        return {
-            showmap: '(show map)'
-        };
-    },
-
-    handleChange: function (field, e) {
-        console.log("MAP fired, field: ", field, "e: ", e);
-        var showmap = e.target.checked ? '(hide map)' : '(show map)';
-        this.setState({
-            showmap: showmap
-        })
-    },
-
     render: function () {
+        console.log("Rendering clinic, ", this.props.data)
         return (
-            <div className="person">
-                <div className="photo">
-                    <Link to={`/clinics/${this.props.data.clinic_id}`}><img className="regular"
-                                                                            src={'/resources/pics/' + this.props.data.image + '.png'}/></Link>
+            <div className="clinica">
+                <div className="photo_container">
+                    <Link to={`/clinics/${this.props.data.clinic_id}`}><img
+                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/></Link>
                 </div>
 
-                <div className="info">
-                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1> {this.props.data.commercial_name}</h1>
-                    </Link>
-                    <br/>
-                    <br/>
-
-
-                    <div className="description">{this.props.data.description}</div>
-
-                    {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
-
-                    <div className="break"></div>
-
-                    <div>
-                        <label className="collapse" htmlFor={this.props.data.clinic_id}><span
-                            className="endereco">{this.props.data.address}</span><span
-                            className="minutes">{this.state.showmap}</span></label>
-                        <input id={this.props.data.clinic_id} type="checkbox"
-                               onChange={this.handleChange.bind(this, 'map')}/>
-
-                        <div>
-                            <iframe
-                                width="520"
-                                height="250"
-                                frameBorder="0" style={{border:0}}
-                                src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-                                allowFullScreen>
-                            </iframe>
+                <div className="info_container">
+                    <div className="ratings">
+                        <div className="name">
+                            <Link to={`/clinics/${this.props.data.clinic_id}`}>
+                                <h1>{this.props.data.commercial_name}</h1></Link>
+                        </div>
+                        <div className="rating">
+                            <div className="title">Rating</div>
+                            <div className="value">{this.props.data.rating}</div>
+                            <div className="total">/10</div>
+                        </div>
+                        <div className="aval">
+                            <div className="title">Avaliações</div>
+                            <div className="value">{this.props.data.reviewsNumber}</div>
                         </div>
                     </div>
 
-                    <div className="rating">
-                        <span className="title"> Rating </span> <span
-                        className="bal"> {this.props.data.rating}</span><span className="total-bal">/10</span></div>
-                    <div className="avaliacoes">
-                        <span className="title">Avaliações</span> <span
-                        className="bal">{this.props.data.reviewsNumber}</span>
+                    <div className="descr">
+                        {this.props.data.description}
                     </div>
+
+                    <div className="buttons">
+                        {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
+                        <div className="worktime">
+                            {this.props.data.schedule}
+                        </div>
+                    </div>
+
+                    <div className="list">
+                        <div className="row">
+                            <div>{this.props.data.address}</div>
+
+                            <div>
+                                <input type="checkbox" id={this.props.data.clinic_id}/><label
+                                htmlFor={this.props.data.clinic_id}>(click to show map)</label>
+
+                                <div className="map brd">
+                                    <iframe
+                                        width="520"
+                                        height="250"
+                                        frameBorder="0" style={{border:0}}
+                                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+                                        allowFullScreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-                <div className="break"></div>
             </div>
         );
     }

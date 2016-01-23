@@ -64,22 +64,26 @@ var SummaryClinics = React.createClass({
             },
         ])
         return (
-            <div className="summary">
-                <span className="total-medicos">{this.props.clinics.totalFound}</span> <span
-                className="title-medicos">clinicas</span>
 
-    <span className="ordenar"><b>Ordenar par:</b> &nbsp;&nbsp;&nbsp;
-        <Link
-            to={`/search/clinics`}
-            query={queryReviews}
-            onClick={this.handleReviews}>Avaliações</Link> &nbsp;&nbsp;&nbsp;
-        <Link
-            to={`/search/clinics`}
-            query={queryRating}
-            onClick={this.handleRating}>Rating</Link> &nbsp;&nbsp;&nbsp;
-</span>
+
+            <div className="head">
+                <div className="medicos"><h1>{this.props.clinics.totalFound}</h1> <h2>clinicas</h2></div>
+                <div className="order">
+                    Ordenar por:
+                    <Link
+                        to={`/search/clinics`}
+                        query={queryRating}
+                        onClick={this.handleRating}>Rating</Link>
+                    <Link
+                        to={`/search/clinics`}
+                        query={queryReviews}
+                        onClick={this.handleReviews}>Avaliações</Link>
+                </div>
                 <RadioClinics {...this.props}/>
             </div>
+
+
+
         );
     }
 });

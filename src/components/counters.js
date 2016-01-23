@@ -27,28 +27,22 @@ var Counters = React.createClass({
 
     render: function () {
         return (
-            <div id="top-counters">
-                <div className="counter">
-                    <div className="count">{this.state.data.quantityOfAppointments}</div>
-                    <div className="title">marcaçoes
-                        por dia
-                    </div>
+            <div id="counters">
+                <div>
+                    <h1>{this.state.data.quantityOfAppointments}</h1>
+                    <h2>marcaçoes por dia</h2>
                 </div>
-                <div className="counter">
-                    <div className="count">{this.state.data.quantityOfClinics}</div>
-                    <div className="title">clinicas em
-                        base
-                    </div>
+                <div>
+                    <h1>{this.state.data.quantityOfClinics}</h1>
+                    <h2>clinicas em base</h2>
                 </div>
-                <div className="counter">
-                    <div className="count">{this.state.data.quantityOfDoctors}</div>
-                    <div className="title">especialistas
-                        em base
-                    </div>
+                <div>
+                    <h1>{this.state.data.quantityOfDoctors}</h1>
+                    <h2>especialistas em base</h2>
                 </div>
-                <div className="counter">
-                    <div className="count">{this.state.data.quantityOfReviews}</div>
-                    <div className="title">avaliaçoes</div>
+                <div>
+                    <h1>{this.state.data.quantityOfReviews}</h1>
+                    <h2>avaliaçoes</h2>
                 </div>
             </div>
         );

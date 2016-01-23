@@ -3,7 +3,6 @@ var React = require('react');
 var ReviewList = React.createClass({
 
 
-
     render: function () {
         var reviewNodes = this.props.data.map(function (review) {
             return (
@@ -12,7 +11,7 @@ var ReviewList = React.createClass({
             );
         });
         return (
-            <div> {reviewNodes}</div>
+            <div className="avaliacoes brd-cyan-top"><h1>Avaliações</h1>{reviewNodes}</div>
         )
     }
 });
@@ -20,13 +19,38 @@ var ReviewList = React.createClass({
 var Review = React.createClass({
     render: function () {
         return (
-            <div className="aval">
-                <span>{this.props.data.authorName}</span><span
-                data-rating={this.props.data.scoreProf}>Profisionalismo</span><span
-                data-rating={this.props.data.scoreAtent}>Atenção</span><span data-rating={this.props.data.scorePrice}>Preço\Qualidade</span>
 
-                <div>{this.props.data.reviewText}</div>
+
+            <div>
+                <div>
+                    <div>{this.props.data.authorName}</div>
+                    <div>
+                        <div>{this.props.data.scoreProf}</div>
+                        <div className={"rating"+this.props.data.scoreProf}>
+                            <div className="rating-static"></div>
+                            Profisionalismo
+                        </div>
+                    </div>
+                    <div>
+                        <div>{this.props.data.scoreAtent}</div>
+                        <div className={"rating"+this.props.data.scoreAtent}>
+                            <div className="rating-static"></div>
+                            Atenção
+                        </div>
+                    </div>
+                    <div>
+                        <div>{this.props.data.scorePrice}</div>
+                        <div className={"rating"+this.props.data.scorePrice}>
+                            <div className="rating-static"></div>
+                            Preço\Qualidade
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    {this.props.data.reviewText}
+                </div>
             </div>
+
         );
     }
 });

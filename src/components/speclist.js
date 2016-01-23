@@ -36,44 +36,54 @@ var Spec = React.createClass({
 
     render: function () {
         var query = this.props.searchType == 'doctors' ? formQuery([
-            {
-                name: 'speciality',
-                value: this.props.data.value
-            },
-            {
-                name: 'kids',
-                value: this.props.kids
-            },
-            {
-                name: 'home',
-                value: this.props.home
-            },
-            {
-                name: 'page',
-                value: 1
-            },
-            {
-                name: 'orderBy',
-                value: this.props.orderBy
-            },
-        ]) : formQuery([
-            {
-                name: 'speciality',
-                value: this.props.data.value
-            },
-            {
-                name: 'network',
-                value: this.props.network
-            },
-            {
-                name: 'page',
-                value: 1
-            },
-            {
-                name: 'orderBy',
-                value: this.props.orderBy
-            },
-        ]);
+                {
+                    name: 'speciality',
+                    value: this.props.data.value
+                },
+                {
+                    name: 'kids',
+                    value: this.props.kids
+                },
+                {
+                    name: 'home',
+                    value: this.props.home
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ]) : this.props.searchType == 'clinics' ? formQuery([
+                {
+                    name: 'speciality',
+                    value: this.props.data.value
+                },
+                {
+                    name: 'network',
+                    value: this.props.network
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+                {
+                    name: 'orderBy',
+                    value: this.props.orderBy
+                },
+            ]) : formQuery([
+                {
+                    name: 'speciality',
+                    value: this.props.data.value
+                },
+                {
+                    name: 'page',
+                    value: 1
+                }
+            ])
+            ;
 
         return (
             <li><Link to={`/search/${this.props.searchType}`}
@@ -84,4 +94,4 @@ var Spec = React.createClass({
     }
 });
 
-module.exports=SpecList;
+module.exports = SpecList;

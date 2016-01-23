@@ -13,8 +13,8 @@ import SpecList from './speclist.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
-
-
+import Footer from './footer.js'
+import PromoList from './promos.js'
 var ClinContainer = React.createClass({
 
     getInitialState: function () {
@@ -22,10 +22,25 @@ var ClinContainer = React.createClass({
             clinTab: 'doctors',
             searchable: true,
             doctors: [],
-            data: []
+            data: [],
+            promos: []
         })
     },
 
+    loadPromosFromServer: function (clinic, specId) {
+        var newurl = '/api/promos/?clinic=' +clinic.clinic_id + '&speciality=' + specId;
+        $.ajax({
+            url: newurl,
+            dataType: 'json',
+            cache: false,
+            success: (function (data) {
+                this.setState({promos: data})
+            }).bind(this),
+            error: (function (xhr, status, err) {
+                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+            }).bind(this)
+        });
+    },
 
     handleTab: function () {
         this.props.dispatch(searchTypeCreator('doctors'))
@@ -59,67 +74,68 @@ var ClinContainer = React.createClass({
     },
 
     clinTabClick: function (value) {
-        console.log("clinTabClick invoked, ", value)
         this.setState({clinTab: value})
+        if (value === 'promos') {
+            this.loadPromosFromServer(this.props.clinic, this.state.specId);
+        }
     },
 
 
     render: function () {
         var index = false;
         var ind = 'clin';
+
+        var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
+
         return (
-            <div>
+            <div id="div_clinicas">
                 <Header />
 
-                <div id="top-menu">
 
-                    <div className="tabs">
-                        <div className="button1active">* Clínicas</div>
-                        <div className="button2notactive" onClick={this.handleTab}>* Médicos</div>
-                        <span className="text">Encontre o seu médico ou clínica preferida</span>
-                        <span className="arrows"></span>
-                        <span className="text">Marque a sua consulta on-line!</span>
-                    </div>
+                <SearchField history={this.context.history} index={index}
+                    {...this.props}/>
 
-                    <SearchField index={index}
-                        {...this.props}/>
-                </div>
-                <div id="body">
-                    <div className="main">
+
+                <div id="main">
+                    <div className="info">
                         <Breadcrumbs ind={ind} {...this.props}/>
+
+                        <h1>{'Clinics ' + district}</h1>
+
+                        <h2 className="brd-cyan-bottom">{this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}</h2>
+
                         <Clinic data={this.props.clinic} ind={ind}/>
 
-                        <div className="break"></div>
-
-
-                        <div id="clinica-menu">
-                            <a className={this.state.clinTab=='doctors'?'current':'no'}
-                               onClick={this.clinTabClick.bind(null, 'doctors')}>Médicos</a> <a
-                            className={this.state.clinTab=='reviews'?'current':'no'}
-                            onClick={this.clinTabClick.bind(null, 'reviews')}>Avaliações</a> <a
-                            className={this.state.clinTab=='deals'?'current':'no'}
-                            onClick={this.clinTabClick.bind(null, 'deals')}>Ações</a>
+                        <div className="completa">
+                            <div className="buttons">
+                                <a className={this.state.clinTab=='doctors'?'green':'cyan'}
+                                   onClick={this.state.clinTab!=='doctors'?this.clinTabClick.bind(null, 'doctors'):''}>Médicos</a>
+                                <a
+                                    className={this.state.clinTab=='reviews'?'green':'cyan'}
+                                    onClick={this.state.clinTab!=='reviews'?this.clinTabClick.bind(null, 'reviews'):''}>Avaliações</a>
+                                <a
+                                    className='red'
+                                    onClick={this.state.clinTab!=='promos'?this.clinTabClick.bind(null, 'promos'):''}>Ações</a>
+                            </div>
                         </div>
 
-                        <div className="break"></div>
-                        <hr />
 
                         {this.state.clinTab == 'doctors' ?
                             <ClinDocList {...this.props}/> : this.state.clinTab == 'reviews' ?
                             <ReviewList data={this.props.clinic.reviews}/> :
-                            <ReviewList data={this.props.clinic.reviews}/>}
+                            <PromoList data={this.state.promos}/>}
                         <hr />
                         <ClinSimList clinic={this.props.clinic}/>
 
-                        <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                            serviço melhor e mais conveniente para si
+                        <div className="main-footer">
+                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
+                                serviço melhor e mais conveniente para si
+                            </div>
                         </div>
                     </div>
                     <SpecList {...this.props}/>
                 </div>
-                <img
-                    id="index-logo"
-                    src="/resources/images/logo.png"/>
+                <Footer />
             </div>
         );
     }
@@ -128,6 +144,7 @@ ClinContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 var Clin = connect(mapStateToProps)(ClinContainer);
+
 
 var ClinDocList = React.createClass({
 
@@ -155,6 +172,7 @@ var ClinDocList = React.createClass({
             }).bind(this)
         });
     },
+
 
     getInitialState: function () {
         return ({
@@ -195,7 +213,7 @@ var ClinDocList = React.createClass({
             );
         })
         return (
-            <div>
+            <div className="persons">
                 <div name="especialidade" id="especialidade">
                     <Select ref="stateSelect"
                             options={this.props.optionsSpec}

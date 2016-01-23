@@ -66,7 +66,7 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
                     },
                 ])
             }));
-            pages.push(new page("previous", "previous", currentPage - 1, {
+            pages.push(new page("previous", "prev", currentPage - 1, {
                 to: pathname,
 
                 query: (searchType == 'doctors') ? formQuery([
@@ -173,7 +173,7 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
                 }));
             }
             if (i == currentPage) {
-                pages.push(new page(i, "current", i, {
+                pages.push(new page(i, "page current", i, {
                     to: pathname,
                     query: (searchType == 'doctors') ? formQuery([
                         {

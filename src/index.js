@@ -23,7 +23,57 @@ function init() {
     loadSpecialitiesFromServer(specDispatcher);
 };
 
-//window.__INITIAL_STATE__ = initialState;
+var initialState = {
+    location: {
+        hash: "",
+        search: "",
+        pathname: "/",
+        port: "8080",
+        hostname: "localhost",
+        host: "localhost:8080",
+        protocol: "http:",
+        origin: "http://localhost:8080",
+        href: "http://localhost:8080/",
+        ancestorOrigins: {}
+    },
+    doctors: {
+        totalFound: 0,
+        currentPage: 0,
+        maxPage: 0,
+        specialityDescription: 0,
+        resultList: []
+    },
+    clinics: {
+        totalFound: 0,
+        currentPage: 0,
+        maxPage: 0,
+        specialityDescription: 0,
+        resultList: []
+    },
+    home: 'all',
+    kids: 'all',
+    searchType: "doctors",
+    orderBy: "rating",
+    network: 'all',
+    region: {
+        region_id: "all",
+        regName: ""
+    },
+    speciality: {
+        speciality_id: "all",
+        specName: "",
+        locale: "pt_PT"
+    },
+    optionsReg: [],
+    optionsSpec: [],
+    doctor: {
+        clinics: [],
+        specialities: [],
+        reviews: []
+    }
+};
+
+window.__INITIAL_STATE__ = initialState;
 
 var history = createBrowserHistory();
 history.listen(() => fetch(location));
