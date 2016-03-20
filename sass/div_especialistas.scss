@@ -160,6 +160,13 @@
 
 						.name {
 							@include flex(1);
+						  a:link {
+							text-decoration: none;
+						  }
+
+						  a:visited {
+							text-decoration: none;
+						  }
 							h1 {
 								color: $darkgreen;
 								font: 500 16px $font-norm;

@@ -19,3 +19,4 @@ var ClinicsList = React.createClass({
 
 
 module.exports = ClinicsList;
+

@@ -4,7 +4,7 @@ var ReviewList = React.createClass({
 
 
     render: function () {
-        var reviewNodes = this.props.data.map(function (review) {
+        var reviewNodes = this.props.data===null?null:this.props.data.map(function (review) {
             return (
                 <Review key={review.review_id} data={review}>
                 </Review>

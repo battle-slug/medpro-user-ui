@@ -1,6 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
 import {formQuery} from './utils.js'
+import {currentSpecIdCreator,specNameCreator} from './actions.js'
 
 var SpecList = React.createClass({
     render: function () {
@@ -86,9 +87,8 @@ var Spec = React.createClass({
             ;
 
         return (
-            <li><Link to={`/search/${this.props.searchType}`}
-                      query={query}
-                      onClick={this.handleClick}>{this.props.data.label}
+            <li onClick={this.handleClick}><Link to={this.props.searchType==='promos'?`/promos`:`/search/${this.props.searchType}`}
+                      query={query}>{this.props.data.label}
             </Link></li>
         );
     }

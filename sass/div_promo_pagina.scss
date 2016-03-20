@@ -153,6 +153,13 @@
 				border-bottom: 1px solid $cyan;
 
 				.title {
+				  a:link {
+					text-decoration: none;
+				  }
+
+				  a:visited {
+					text-decoration: none;
+				  }
 					h1 {
 						color: $darkgreen;
 						font: 500 16px $font-norm;
@@ -218,6 +225,7 @@
 						margin-left: 10px;
 						margin-right: 10px;
 						font: 500 9px $font-norm;
+					  color: $green;
 					}
 
 					.page {
@@ -230,6 +238,7 @@
 						line-height: 20px;
 						display: block;
 						cursor: pointer;
+					  color: $green;
 					}
 
 					.current {

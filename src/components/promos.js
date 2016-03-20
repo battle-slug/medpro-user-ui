@@ -1,5 +1,6 @@
 var React = require('react');
 var moment = require('moment');
+var Link = require('react-router').Link;
 import SpecialityList from './specialitylist.js'
 
 var PromoList = React.createClass({
@@ -26,7 +27,7 @@ var Promo = React.createClass({
         return (
             <div className="promo">
                 <div className="title">
-                    <h1>{this.props.data.name}</h1>
+                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1>{this.props.data.name}</h1></Link>
 
                     <SpecialityList data={this.props.data.specialities}/>
                 </div>
@@ -39,7 +40,8 @@ var Promo = React.createClass({
                         <h2>{validity.format("MMMM YYYY")}</h2>
                     </div>
                     <div className="banner">
-                        <img src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/>
+                        <Link to={`/clinics/${this.props.data.clinic_id}`}><img
+                            src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/></Link>
                     </div>
                 </div>
                 <div className="description">

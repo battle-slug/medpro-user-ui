@@ -9,7 +9,7 @@ import SearchField from './searchfield.js'
 import Clinic from './clinic.js'
 import Doctor from './doctor.js'
 import ClinSimList from './similarsclins.js'
-import SpecList from './speclist.js'
+import SpecList from './rightbarspeclist.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
@@ -23,12 +23,12 @@ var ClinContainer = React.createClass({
             searchable: true,
             doctors: [],
             data: [],
-            promos: []
+            promos: {resultList: []}
         })
     },
 
     loadPromosFromServer: function (clinic, specId) {
-        var newurl = '/api/promos/?clinic=' +clinic.clinic_id + '&speciality=' + specId;
+        var newurl = '/api/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
         $.ajax({
             url: newurl,
             dataType: 'json',
@@ -123,7 +123,7 @@ var ClinContainer = React.createClass({
                         {this.state.clinTab == 'doctors' ?
                             <ClinDocList {...this.props}/> : this.state.clinTab == 'reviews' ?
                             <ReviewList data={this.props.clinic.reviews}/> :
-                            <PromoList data={this.state.promos}/>}
+                            <PromoList data={this.state.promos.resultList}/>}
                         <hr />
                         <ClinSimList clinic={this.props.clinic}/>
 
@@ -205,7 +205,7 @@ var ClinDocList = React.createClass({
     },
 
     render: function () {
-        var ind = true
+        var ind = 'clin';
         var docNodes = this.props.clindocs.map(function (doc) {
             return (
                 <Doctor key={doc.doctor_id} data={doc} ind={ind}>

@@ -12,9 +12,14 @@ $white: #FFFFFF;
 $darkgreen: #006838;
 $grey: #A7A9AC;
 $darkgrey: #6D6E71;
+$lightgreen: #C6E5CF;
 
 .text-darkgreen { color: $darkgreen; }
 .text-green { color: $green; }
+
+.bg-lightgreen {
+background-color: $lightgreen;
+}
 
 .brd { border: 1px solid $green; }
 .brd-top { border-top: 1px solid $green; }
@@ -306,16 +311,24 @@ body {
 			}
 
 			.pesquisar {
-				font: 500 14px $font-norm;
-				color: $green;
-				height: 28px;
-				padding-right: 35px;
-				line-height: 28px;
-				text-transform: uppercase;
-				border: 0;
-				/*background: none;*/
-				background: url(../images/pesquisar-icon.svg) no-repeat right center;
-				margin-top: 11px;
+
+			  color: #6bb476;
+			  font: 500 14.28px Korolev;
+			  border: 0;
+			  background-color: white;
+			  margin-top: 12px;
+			  background-image: url(../images/pesquisar-icon.svg);
+			  background-repeat: no-repeat;
+			  background-position: center right;
+			  height: 28px;
+			  width: 100px;
+			  line-height: 28px;
+			  padding: 0;
+			  text-align: left;
+			  cursor: pointer;
+			  vertical-align: middle;
+			  display: inline-block;
+			  text-decoration: none;
 			}
 		}
 	}

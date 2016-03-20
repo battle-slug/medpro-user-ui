@@ -498,6 +498,16 @@
           margin: 5px 0;
         }
 
+        a:link {
+          color: $darkgreen;
+          text-decoration: none;
+        }
+
+        a:visited {
+          color: $darkgreen;
+          text-decoration: none;
+        }
+
         .name {
           color: $darkgreen;
           font: 600 20px $font-norm;

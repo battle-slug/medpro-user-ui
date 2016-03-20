@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 var Link = require('react-router').Link;
-import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCreator, searchTypeCreator} from './actions.js'
+import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCreator, searchTypeCreator, setPromosCreator} from './actions.js'
 import {formQuery, formUrl} from './utils.js'
 
 var Tabs = React.createClass({
@@ -176,6 +176,22 @@ var SearchField = React.createClass({
                 },
             ])
             this.props.history.pushState(null, url)
+        } else {
+            var url = formUrl('/promos', [
+                {
+                    name: 'speciality',
+                    value: tempValue
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'page',
+                    value: 1
+                },
+            ])
+            this.props.history.pushState(null, url)
         }
 
         this.setState({
@@ -238,6 +254,22 @@ var SearchField = React.createClass({
                 },
             ])
             this.props.history.pushState(null, url)
+        } else {
+            var url = formUrl('/promos', [
+                {
+                    name: 'speciality',
+                    value: tempValue
+                },
+                {
+                    name: 'region',
+                    value: this.props.regionId
+                },
+                {
+                    name: 'page',
+                    value: 1
+                }
+            ])
+            this.props.history.pushState(null, url)
         }
         this.setState({
             selectRegValue: newValue
@@ -252,6 +284,10 @@ var SearchField = React.createClass({
                 return this.props.optionsSpec[i].label
             }
         }
+    },
+
+    handlePromos: function () {
+        this.props.dispatch(searchTypeCreator('promos'))
     },
 
 
@@ -281,7 +317,7 @@ var SearchField = React.createClass({
                 name: 'orderBy',
                 value: this.props.orderBy
             },
-        ]) : formQuery([
+        ]) : this.props.searchType == 'clinics' ? formQuery([
             {
                 name: 'speciality',
                 value: this.props.specialityId
@@ -301,16 +337,41 @@ var SearchField = React.createClass({
             {
                 name: 'orderBy',
                 value: this.props.orderBy
+            }
+        ]) : formQuery([{
+            name: 'speciality',
+            value: this.props.specialityId
+        },
+            {
+                name: 'region',
+                value: this.props.regionId
             },
-        ]);
+            {
+                name: 'page',
+                value: 1
+            }]);
+
+        var promoQuery = formQuery([{
+            name: 'speciality',
+            value: this.props.specialityId
+        },
+            {
+                name: 'region',
+                value: this.props.regionId
+            },
+            {
+                name: 'page',
+                value: 1
+            }]);
 
         var tabs = this.props.index ? null : <Tabs {...this.props}/>
+
         return (
 
             <div id="search">
                 <div id="search-container">
 
-                    <a href="#" className="promocoes">Promoções</a>
+                    <Link to="/promos" query={promoQuery} className="promocoes" onClick={this.handlePromos}>Promoções</Link>
 
                     {tabs}
 

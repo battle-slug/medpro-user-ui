@@ -8,24 +8,36 @@ var moment = require('moment');
 import SpecialityList from './specialitylist.js'
 
 
-var ClinicSelect = React.createClass({
-
+var SimilarClinics = React.createClass({
     render: function () {
-        if (this.props.data === undefined) return (null)
-        else
-            var clinicNodes = this.props.data.map(function (clinic) {
-                return (
-                    <div className="sb-item" key={clinic.value} data-value={clinic.value}>{clinic.label}</div>
-                );
-            });
-        return (
-            <div className="sb-items sb-close">
-                {clinicNodes}
+        var selectSimilar = this.props.selectSimilar;
+        var selectUseMain = this.props.selectUseMain;
+        var similarNodes = this.props.data.map(function (similarSchedule) {
+            return (
+                <div className="row" key={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}>
+                    <div><input type="radio" name="clinica"
+                                id={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}
+                                onClick={selectSimilar.bind(null, similarSchedule)}/><label
+                        htmlFor={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}>{similarSchedule.clinic.commercial_name}
+                        -
+                        {similarSchedule.specialityName} -
+                        {similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName},
+                        price: {similarSchedule.clinic.price.toFixed(2) + ' €'}</label></div>
+                    <div>{moment(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</div>
+                </div>
+            );
+        });
+        return (<div className="clinica-container">
+            <div className="row">
+                <div><input type="radio" name="clinica"
+                            id='useMain' defaultChecked onClick={selectUseMain}/><label
+                    htmlFor='useMain'>Choose another date and time for current doctor</label></div>
+                <div></div>
             </div>
-        )
+            {similarNodes}</div> )
     }
-});
 
+});
 
 var ScheduleContainer = React.createClass({
 
@@ -41,7 +53,10 @@ var ScheduleContainer = React.createClass({
             clearable: false,
             clinic: {},
             firstConsultation: true,
-            similarSchedules: []
+            similarSchedules: [],
+            specName: this.props.specName,
+            doctor: this.props.doctor,
+            agreed: false
         })
     },
 
@@ -66,7 +81,9 @@ var ScheduleContainer = React.createClass({
             {
                 clinicsSelect: clinicsSelect,
                 clinic_id: this.props.clinic == undefined || this.props.clinic == null ? {} : this.props.clinic.clinic_id,
-                clinic: clinic
+                clinic: clinic,
+                price: clinic.price
+
             }
         )
 
@@ -83,7 +100,6 @@ var ScheduleContainer = React.createClass({
 
 
     updateValue (newValue) {
-        console.log("New value is ", newValue)
         var clinic = {}
         for (var i = 0; i < this.state.clinicsSelect.length; i++) {
             if (this.state.clinicsSelect[i].value == newValue) {
@@ -94,21 +110,39 @@ var ScheduleContainer = React.createClass({
         this.setState({
             clinic_id: newValue,
             clinic: clinic,
-            day: undefined,
+            dateTime: undefined,
             hour: undefined,
-            clinicWrong: false
+            specName: this.props.specName,
 
+            clinicWrong: false
         });
-        console.log("Clinic is", clinic)
     },
 
     componentDidMount: function () {
-
         this.mapForSelect(this.props.doctor.clinics)
     },
 
-    selectDate: function (day, hour) {
-        this.setState({day: day, hour: hour})
+    selectSimilar: function (similarSchedule) {
+        this.setState({
+            similarClinic: similarSchedule.clinic,
+            doctor: similarSchedule.doctor,
+            similarDateTime: moment(similarSchedule.freeDate),
+            similarEndTime: moment(similarSchedule.endDate)
+        })
+    },
+
+    selectUseMain: function () {
+        this.setState({
+            doctor: this.props.doctor,
+            specName: this.props.specName,
+            similarDateTime: undefined,
+            similarClinic: undefined,
+
+        })
+    },
+
+    selectDate: function (dateTime, endTime) {
+        this.setState({dateTime: dateTime, endTime: endTime})
     },
 
     loadSimilars: function (date) {
@@ -124,11 +158,6 @@ var ScheduleContainer = React.createClass({
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });
-    },
-
-    selectDateOfBusy: function (day, hour) {
-        var selectedDate = this.state.day.format("YYYY-MM-DD") + '-' + hour.start;
-        this.loadSimilars(selectedDate)
     },
 
     onChangeName: function (event) {
@@ -147,7 +176,7 @@ var ScheduleContainer = React.createClass({
 
     onChangeInsuraceNumber: function (event) {
         var value = event.target.value.trim();
-        this.setState({insuraceNumber: value})
+        this.setState({insuranceNumber: value})
     },
 
     onChangeBirthDay: function (event) {
@@ -185,7 +214,7 @@ var ScheduleContainer = React.createClass({
     },
 
     onClickMarcar: function () {
-        var date = moment([this.state.birthYear, this.state.birthMonth-1, this.state.birthDay]);
+        var date = moment([this.state.birthYear, this.state.birthMonth - 1, this.state.birthDay]);
         if (!date.isValid() || date.isAfter(moment())) {
             this.setState({birthDateWrong: true})
         }
@@ -198,7 +227,7 @@ var ScheduleContainer = React.createClass({
         else {
             this.setState({nameWrong: false})
         }
-        if ( !/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(this.state.phone)) {
+        if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(this.state.phone)) {
             this.setState({phoneWrong: true})
         }
         else {
@@ -210,18 +239,57 @@ var ScheduleContainer = React.createClass({
         else {
             this.setState({emailWrong: false})
         }
-        if (this.state.day === undefined) {
+        if (this.state.dateTime === undefined && this.state.similarDateTime) {
             this.setState({dateWrong: true})
         }
         else {
             this.setState({dateWrong: false})
         }
-        if (this.state.clinic_id === undefined  || this.state.clinic_id === null) {
+        if ((this.state.clinic_id === undefined || this.state.clinic_id === null) && this.state.similarClinic === undefined) {
             this.setState({clinicWrong: true})
         }
         else {
             this.setState({clinicWrong: false})
         }
+
+        var insurNumber = this.state.insuranceNumber.replace(new RegExp("[^0-9]",'g') ,"");
+
+        if (this.state.agreed && !this.state.birthDateWrong && !this.state.nameWrong && !this.state.phoneWrong && !this.state.emailWrong && !this.state.dateWrong && !this.state.clinicWrong) {
+            var appointment = {
+                "startTime": this.state.similarDateTime !== undefined ? this.state.similarDateTime.format("YYYY-MM-DD-HH:mm:ss") : this.state.dateTime.format("YYYY-MM-DD-HH:mm:ss"),
+                "endTime": this.state.similarEndTime !== undefined ? this.state.similarEndTime.format("YYYY-MM-DD-HH:mm:ss") : this.state.endTime.format("YYYY-MM-DD-HH:mm:ss"),
+                "firstConsultation": this.state.firstConsultation,
+                "clinic_id": this.state.similarClinic !== undefined ? this.state.similarClinic.id.clinic_id : this.state.clinic_id,
+                "doctor_id": this.state.doctor.doctor_id,
+                "obcervacoes": this.state.obcervacoes,
+                "patient": {
+                    "patientEmail": this.state.email,
+                    "patientName": this.state.name,
+                    "patientPhone": this.state.phone,
+                    "patientAddress": this.state.address,
+                    "insuranceNumber": insurNumber,
+                    "birthDate": moment([this.state.birthYear, this.state.birthMonth - 1, this.state.birthDay]).format("YYYY-MM-DD-HH:mm:ss"),
+                }
+            }
+            $.ajax({
+                url: "/api/schedule_appointment",
+                dataType: 'json',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                type: 'POST',
+                data: JSON.stringify(appointment),
+                success: function(data) {
+                    this.setState({data: data});
+                }.bind(this),
+                error: function(xhr, status, err) {
+                    console.error(this.props.url, status, err.toString());
+                }.bind(this)
+            });
+        }
+
+
     },
 
     render: function () {
@@ -256,7 +324,7 @@ var ScheduleContainer = React.createClass({
                                                 onChange={this.onChangeName}
                                                 style={this.state.nameWrong?redBorder:{}}></input>
                             </div>
-                            
+
                             <div><label htmlFor="marada">Marada</label><input type="text" name="marada"
                                                                               id="marada"
                                                                               onChange={this.onChangeAddress}></input>
@@ -345,7 +413,7 @@ var ScheduleContainer = React.createClass({
                                                                                         id="numero"></input></div>
                         </div>
                         <div className="column2">
-                            <Calendar selectDate={this.selectDate} selectDateOfBusy={this.selectDateOfBusy}
+                            <Calendar selectDate={this.selectDate} loadSimilars={this.loadSimilars}
                                       doctor_id={this.props.doctor.doctor_id} clinic_id={this.state.clinic_id}
                                       selected={moment().startOf("day")}/>
                         </div>
@@ -354,71 +422,52 @@ var ScheduleContainer = React.createClass({
                     <h3><b>MEDPro oferece consulta vasia em outras clínicas</b> (verificar se você quer escolher uma
                         clínica)</h3>
 
-                    <div className="clinica-container">
-                        <div className="row">
-                            <div><input type="radio" name="clinica" id="c1" defaultChecked/><label htmlFor="c1">Clínica
-                                1 -
-                                Especialidade - Médico</label></div>
-                            <div>consulta vasia na sua data e horário escolhido</div>
-                        </div>
-                        <div className="row">
-                            <div><input type="radio" name="clinica" id="c2"/><label htmlFor="c2">Clínica 1 -
-                                Especialidade -
-                                Médico</label></div>
-                            <div>consulta vasia na sua data e horário escolhido</div>
-                        </div>
-                        <div className="row">
-                            <div><input type="radio" name="clinica" id="c3"/><label htmlFor="c3">Clínica 1 -
-                                Especialidade -
-                                Médico</label></div>
-                            <div>consulta vasia na sua data e horário escolhido</div>
-                        </div>
-                        <div className="row">
-                            <div><input type="radio" name="clinica" id="c4"/><label htmlFor="c4">Clínica 1 -
-                                Especialidade -
-                                Médico</label></div>
-                            <div>consulta vasia na sua data e horário escolhido</div>
-                        </div>
-                    </div>
+                    <SimilarClinics selectSimilar={this.selectSimilar} selectUseMain={this.selectUseMain}
+                                    data={this.state.similarSchedules}/>
                 </div>
+
                 <div className="confirmacao">
                     <h2><b>3. Confirmação</b> e outros informações</h2>
 
                     <h3><b>A sua escolha é</b></h3>
 
                     <div className="person">
-                        <Link to={`/doctors/${this.props.doctor.doctor_id}`}><img
-                            src={'/resources/pics/' + this.props.doctor.image + '.png'}/></Link>
+                        <Link to={`/doctors/${this.state.doctor.doctor_id}`}><img
+                            src={'/resources/pics/' + this.state.doctor.image + '.png'}
+                            className="photo_circular"/></Link>
 
                         <div>
                             <div className="name"><Link
-                                to={`/doctors/${this.props.doctor.doctor_id}`}>{this.props.doctor.firstName} {this.props.doctor.lastName}</Link>
+                                to={`/doctors/${this.state.doctor.doctor_id}`}>{this.state.doctor.firstName} {this.state.doctor.lastName}</Link>
                             </div>
-                            <div className="specs">{this.props.specName}</div>
+                            <div className="specs">{this.state.specName}</div>
                             <div className="price">Preço por consulta</div>
                             <div className="price">
-                                <span>{this.state.clinic.price == undefined ? null : this.state.clinic.price.toFixed(2) + ' €'}</span>
+                                <span>{this.state.similarClinic !== undefined ? this.state.similarClinic.price.toFixed(2) + ' €' : this.state.clinic.price == undefined ? null : this.state.clinic.price.toFixed(2) + ' €'}</span>
                             </div>
                         </div>
                         <div className="additional">
                             <div>
                                 <div style={this.state.clinicWrong?redText:{}}>Clinica</div>
-                                <div style={this.state.clinicWrong?redText:{}}>{this.state.clinic.commercial_name}</div>
+                                <div
+                                    style={this.state.clinicWrong?redText:{}}>{this.state.similarClinic === undefined ? this.state.clinic.commercial_name : this.state.similarClinic.commercial_name}</div>
                             </div>
                             <div>
                                 <div style={this.state.clinicWrong?redText:{}}>Address</div>
-                                <div style={this.state.clinicWrong?redText:{}}>{this.state.clinic.address}</div>
+                                <div
+                                    style={this.state.clinicWrong?redText:{}}>{this.state.similarClinic === undefined ? this.state.clinic.address : this.state.similarClinic.address}</div>
                             </div>
                             <div>
                                 <div style={this.state.dateWrong?redText:{}}>Hora escolhida</div>
                                 <div
-                                    style={this.state.dateWrong?redText:{}}>{this.state.day == undefined ? "Date not selected" : this.state.day.format('MMMM Do YYYY') + ', ' + this.state.hour}</div>
+                                    style={this.state.dateWrong?redText:{}}>{this.state.similarDateTime !== undefined ? this.state.similarDateTime.format('MMMM Do YYYY, HH:mm') : this.state.dateTime === undefined ? "Date not selected" : this.state.dateTime.format('MMMM Do YYYY, HH:mm')}</div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="agree">
-                    <div><input type="checkbox" id="agr" onChange={this.onChangeAgree}></input><label htmlFor="agr">Li e
+                    <div><input type="checkbox" id="agr" onChange={this.onChangeAgree}></input><label htmlFor="agr">Li
+                        e
                         aceito os <Link to="#">termos
                             e
                             condições</Link> do MedPRO</label></div>

@@ -15,8 +15,12 @@ var Doctor = React.createClass({
         return (
             <div className="person">
                 <div className="photo_container">
-                    <Link to={`/doctors/${this.props.data.doctor_id}`}><img
-                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/></Link>
+                    {this.props.ind === 'doc' ? <img
+                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
+                        <Link to={`/doctors/${this.props.data.doctor_id}`}><img
+                            src={'/resources/pics/' + this.props.data.image + '.png'}
+                            className="photo_circular"/></Link>}
+
 
                     <div>esperiençia</div>
                     <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
@@ -26,9 +30,11 @@ var Doctor = React.createClass({
                 <div className="info_container">
                     <div className="ratings">
                         <div className="name">
-                            <Link to={`/doctors/${this.props.data.doctor_id}`}>
-                                <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>
-                            <SpecialityList data={this.props.data.specialities}/>
+                            {this.props.ind === 'doc' ? null :
+                                <Link to={`/doctors/${this.props.data.doctor_id}`}>
+                                    <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
+
+                            {this.props.ind === 'doc' ? null : <SpecialityList data={this.props.data.specialities}/>}
                         </div>
                         <div className="rating">
                             <div className="title">Rating</div>
@@ -50,13 +56,13 @@ var Doctor = React.createClass({
 
                         <div className="price">
                             <div
-                                className="title">{this.props.data.price == null && !this.props.ind ? null : 'Preço: '}</div>
+                                className="title">{this.props.data.price == null && this.props.ind ? null : 'Preço: '}</div>
                             <div
-                                className="value">{this.props.data.price == null && !this.props.ind ? null : this.props.data.price == null && this.props.ind ? this.props.data.clinics[0].price.toFixed(2) + ' €' : this.props.data.price.toFixed(2) + ' €'}</div>
+                                className="value">{this.props.data.price != null && !this.props.ind ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='doc' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
                         </div>
                     </div>
 
-                    {this.props.ind ? null :
+                    {this.props.ind ==='clin' ? null :
                         <DoctorClinicsList data={this.props.data.clinics} doctor={this.props.data}/>}
                 </div>
             </div>

@@ -5,7 +5,7 @@ var Header = React.createClass({
     render: function () {
         return (
             <div id="header">
-                <a href="/" className="search">Pesquisa livre</a>
+                <Link to="/register" className="search">Register clinic</Link>
                 <Link to="/" className="logo"></Link>
 
                 <div className="lang">

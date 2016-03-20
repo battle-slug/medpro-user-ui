@@ -117,3 +117,10 @@ export function specNameCreator(specName) {
         data: specName
     }
 };
+
+export function setPromosCreator(promos) {
+    return {
+        type: 'PROMOS',
+        data: promos
+    }
+};

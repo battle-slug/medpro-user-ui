@@ -8,11 +8,12 @@ import Header from './header.js'
 import SearchField from './searchfield.js'
 import Doctor from './doctor.js'
 import DocSimList from './similarsdocs.js'
-import SpecList from './speclist.js'
+import SpecList from './rightbarspeclist.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './footer.js'
+import SpecialityList from './specialitylist.js'
 var DocContainer = React.createClass({
 
     render: function () {
@@ -29,7 +30,11 @@ var DocContainer = React.createClass({
                 <div id="main">
                     <div className="info">
                         <Breadcrumbs ind={ind} {...this.props}/>
-                        <Doctor data={this.props.doctor}/>
+
+                        <h1>{this.props.doctor.firstName} {this.props.doctor.lastName}</h1>
+                        <SpecialityList data={this.props.doctor.specialities}/>
+
+                        <Doctor ind={ind} data={this.props.doctor}/>
 
                         <div className="especialidades brd-cyan-top">
                             <div>

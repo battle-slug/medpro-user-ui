@@ -17,6 +17,7 @@ export function mapStateToProps(state) {
         doctor: state.doctor,
         clinic: state.clinic,
         clindocs: state.clindocs,
-        schedule: state.schedule
+        schedule: state.schedule,
+        promos: state.promos
     };
 };

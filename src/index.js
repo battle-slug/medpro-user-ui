@@ -13,6 +13,8 @@ import Clin from './components/clinicpage.js'
 import Doc from './components/doctorpage.js'
 import Clinics from './components/clinicssearch.js'
 import Doctors from './components/doctorssearch.js'
+import Promos from './components/promospage.js'
+import Register from './components/register.js'
 import {fetch, loadRegionsFromServer, loadSpecialitiesFromServer} from './components/utils.js'
 import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
@@ -44,6 +46,13 @@ var initialState = {
         resultList: []
     },
     clinics: {
+        totalFound: 0,
+        currentPage: 0,
+        maxPage: 0,
+        specialityDescription: 0,
+        resultList: []
+    },
+    promos: {
         totalFound: 0,
         currentPage: 0,
         maxPage: 0,
@@ -87,6 +96,8 @@ ReactDOM.render(
             <Route path="/clinics/:clinic_id" component={Clin}/>
             <Route path="/doctors/:doctor_id" component={Doc}/>
             <Route path="/schedule" component={Schedule}/>
+            <Route path="/promos" component={Promos}/>
+            <Route path="/register" component={Register}/>
         </Router>
     </Provider>,
     document.getElementById("container")

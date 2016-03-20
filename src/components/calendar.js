@@ -43,7 +43,7 @@ var Calendar = React.createClass({
     },
 
     componentWillReceiveProps: function (nextProps) {
-        if (nextProps.clinic_id != null) {
+        if (nextProps.clinic_id != null && nextProps.clinic_id!=this.props.clinic_id) {
             this.getData(nextProps.clinic_id, nextProps.doctor_id, this.state.month.month(), this.state.month.year());
         }
         if (nextProps.clinic_id != this.props.clinic_id) {
@@ -70,9 +70,16 @@ var Calendar = React.createClass({
     },
 
     selectHours: function (hour) {
-        this.props.selectDate(this.state.selected, hour.start);
+        var selectedDate = moment(this.state.selected.format("YYYY-MM-DD")+'-'+hour.start, "YYYY-MM-DD-hh:mm");
+        var endDate = moment(this.state.selected.format("YYYY-MM-DD")+'-'+hour.end, "YYYY-MM-DD-hh:mm");
+        this.props.selectDate(selectedDate, endDate);
         this.setState({selectedHour: hour.start})
 
+    },
+
+    selectBusyHours: function (hour) {
+        var selectedDate = this.state.selected.format("YYYY-MM-DD") + '-' + hour.start;
+        this.props.loadSimilars(selectedDate)
     },
 
     render: function () {
@@ -97,7 +104,7 @@ var Calendar = React.createClass({
             </div>
             <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
                    selectDate={this.props.selectDate}
-                   selectDateOfBusy={this.props.selectDateOfBusy} selected={this.state.selectedHour}/>
+                   selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
 
             <div className="legend">
                 <span className="marca">A sua marcação</span>
@@ -146,14 +153,16 @@ var DayNames = React.createClass({
     }
 });
 
+
 var Times = React.createClass({
 
     render: function () {
         var handleClick = this.props.selectHours;
+        var handleBusy = this.props.selectBusyHours;
         var selected = this.props.selected;
         var hourNodes = this.props.hours.map(function (hour) {
             return (
-                hour.busy ? <div key={hour.text} className="time bred">{hour.text}</div> :
+                hour.busy ? <div key={hour.text} className="time bred" onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
                     <div key={hour.text} className={"time" + (hour.start===selected? " greenyellow":"")}
                          onClick={handleClick.bind(null, hour)}>{hour.text}</div>
             );

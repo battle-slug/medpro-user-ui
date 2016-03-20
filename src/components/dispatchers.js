@@ -1,5 +1,5 @@
 import store from './store.js'
-import {setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator} from './actions.js'
+import {setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, setPromosCreator, searchTypeCreator} from './actions.js'
 
 
 export function  regDispatcher(optionsReg) {
@@ -28,5 +28,13 @@ export function clinIndDispatcher(clinic) {
 
 export function locationDispatcher(location) {
     store.dispatch(locationCreator(location));
+};
+
+export function promosDispatcher(promos) {
+    store.dispatch(setPromosCreator(promos));
+};
+
+export function searchTypeDispatcher(searchType) {
+    store.dispatch(searchTypeCreator(searchType));
 };
 

@@ -1,5 +1,5 @@
-import {regDispatcher, docDispatcher, specDispatcher, clinDispatcher, docIndDispatcher, clinIndDispatcher, locationDispatcher} from './dispatchers.js'
-import {currentRegIdCreator, setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, orderByCreator, setClinDocsCreator, searchTypeCreator} from './actions.js'
+import {regDispatcher, docDispatcher, specDispatcher, clinDispatcher, docIndDispatcher, clinIndDispatcher, locationDispatcher, promosDispatcher, searchTypeDispatcher} from './dispatchers.js'
+import {currentRegIdCreator, setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, orderByCreator, setClinDocsCreator, searchTypeCreator, setPromosCreator} from './actions.js'
 export function formQuery(parameters) {
     var query = {};
     for (var i = 0; i < parameters.length; i++) {
@@ -103,19 +103,27 @@ export function fetch(location) {
     locationDispatcher(locationCreator(location));
     var url = "/api" + location.pathname + location.search;
     if (location.pathname.indexOf("search/doctors") > -1) {
-        loadResultsFromServer(url, docDispatcher)
+        loadResultsFromServer(url, docDispatcher);
+        searchTypeDispatcher('doctors')
     }
     else if (location.pathname.indexOf("search/clinics") > -1) {
-        loadResultsFromServer(url, clinDispatcher)
+        loadResultsFromServer(url, clinDispatcher);
+        searchTypeDispatcher('clinics')
     }
     else if (location.pathname.indexOf("/doctors/") == 0) {
-        loadResultsFromServer(url, docIndDispatcher)
+        loadResultsFromServer(url, docIndDispatcher);
+        searchTypeDispatcher('doctors')
     }
     else if (location.pathname.indexOf("/clinics/") == 0) {
-        loadResultsFromServer(url, clinIndDispatcher)
+        loadResultsFromServer(url, clinIndDispatcher);
+        searchTypeDispatcher('clinics')
     }
     else if (location.pathname.indexOf("/schedule/") == 0) {
         loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), docIndDispatcher)
+    }
+    else if (location.pathname.indexOf("/promos") == 0) {
+        loadResultsFromServer(url, promosDispatcher);
+        searchTypeDispatcher('promos')
     }
 
 }

@@ -88,6 +88,11 @@ export function setOptReducer(state = initialState, action = {}) {
                 ...state,
                 clindocs: action.data
             }
+        case 'PROMOS':
+            return {
+                ...state,
+                promos: action.data
+            }
         default:
             return state;
     }
