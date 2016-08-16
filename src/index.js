@@ -15,6 +15,8 @@ import Clinics from './components/clinicssearch.js'
 import Doctors from './components/doctorssearch.js'
 import Promos from './components/promospage.js'
 import Register from './components/register.js'
+import RegistrationSuccessful from './components/registrationSuccessful.js'
+import SchedulingSuccessful from './components/schedulingSuccessful.js'
 import {fetch, loadRegionsFromServer, loadSpecialitiesFromServer} from './components/utils.js'
 import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
@@ -96,8 +98,10 @@ ReactDOM.render(
             <Route path="/clinics/:clinic_id" component={Clin}/>
             <Route path="/doctors/:doctor_id" component={Doc}/>
             <Route path="/schedule" component={Schedule}/>
+            <Route path="/scheduling_successful" component={SchedulingSuccessful}/>
             <Route path="/promos" component={Promos}/>
             <Route path="/register" component={Register}/>
+            <Route path="/registration_successful" component={RegistrationSuccessful}/>
         </Router>
     </Provider>,
     document.getElementById("container")

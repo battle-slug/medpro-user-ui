@@ -34,7 +34,7 @@ var Doctor = React.createClass({
                                 <Link to={`/doctors/${this.props.data.doctor_id}`}>
                                     <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
 
-                            {this.props.ind === 'doc' ? null : <SpecialityList data={this.props.data.specialities}/>}
+                            {this.props.ind === 'doc' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
                         </div>
                         <div className="rating">
                             <div className="title">Rating</div>
@@ -56,9 +56,9 @@ var Doctor = React.createClass({
 
                         <div className="price">
                             <div
-                                className="title">{this.props.data.price == null && this.props.ind ? null : 'Preço: '}</div>
+                                className="title">{this.props.data.price == null || this.props.ind  === 'doc' ? null : 'Preço: '}</div>
                             <div
-                                className="value">{this.props.data.price != null && !this.props.ind ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='doc' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
+                                className="value">{this.props.data.price != null && this.props.ind != 'doc' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='doc' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
                         </div>
                     </div>
 

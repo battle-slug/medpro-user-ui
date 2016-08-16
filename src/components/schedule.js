@@ -68,8 +68,8 @@ var ScheduleContainer = React.createClass({
             this.data = clin;
         }
 
-        var clinic = {}
-        var clinicsSelect = []
+        var clinic = {};
+        var clinicsSelect = [];
         for (var i = 0; i < data.length; i++) {
             var opt = new option(data[i].id.clinic_id, data[i].commercial_name, data[i]);
             clinicsSelect.push(opt);
@@ -100,11 +100,11 @@ var ScheduleContainer = React.createClass({
 
 
     updateValue (newValue) {
-        var clinic = {}
+        var clinic = {};
         for (var i = 0; i < this.state.clinicsSelect.length; i++) {
             if (this.state.clinicsSelect[i].value == newValue) {
-                clinic = this.state.clinicsSelect[i].data
-                break
+                clinic = this.state.clinicsSelect[i].data;
+                break;
             }
         }
         this.setState({
@@ -136,7 +136,7 @@ var ScheduleContainer = React.createClass({
             doctor: this.props.doctor,
             specName: this.props.specName,
             similarDateTime: undefined,
-            similarClinic: undefined,
+            similarClinic: undefined
 
         })
     },
@@ -209,7 +209,7 @@ var ScheduleContainer = React.createClass({
     },
 
     onChangeAgree: function (event) {
-        this.setState({agreed: event.target.checked})
+        this.setState({agreed: event.target.checked});
         console.log("Agreed:", event.target.checked)
     },
 
@@ -260,7 +260,7 @@ var ScheduleContainer = React.createClass({
                 "endTime": this.state.similarEndTime !== undefined ? this.state.similarEndTime.format("YYYY-MM-DD-HH:mm:ss") : this.state.endTime.format("YYYY-MM-DD-HH:mm:ss"),
                 "firstConsultation": this.state.firstConsultation,
                 "clinic_id": this.state.similarClinic !== undefined ? this.state.similarClinic.id.clinic_id : this.state.clinic_id,
-                "doctor_id": this.state.doctor.doctor_id,
+                "doctorprofile_id": this.state.doctor.doctorprofile_id,
                 "obcervacoes": this.state.obcervacoes,
                 "patient": {
                     "patientEmail": this.state.email,
@@ -270,18 +270,21 @@ var ScheduleContainer = React.createClass({
                     "insuranceNumber": insurNumber,
                     "birthDate": moment([this.state.birthYear, this.state.birthMonth - 1, this.state.birthDay]).format("YYYY-MM-DD-HH:mm:ss"),
                 }
-            }
+            };
+            var tokenValue = $("meta[name='_csrf']").attr("content");
             $.ajax({
                 url: "/api/schedule_appointment",
                 dataType: 'json',
                 headers: {
                     'Accept': 'application/json',
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': tokenValue
                 },
                 type: 'POST',
                 data: JSON.stringify(appointment),
                 success: function(data) {
                     this.setState({data: data});
+                    this.context.history.pushState(null, '/scheduling_successful')
                 }.bind(this),
                 error: function(xhr, status, err) {
                     console.error(this.props.url, status, err.toString());
@@ -293,11 +296,6 @@ var ScheduleContainer = React.createClass({
     },
 
     render: function () {
-        console.log("THIS CLINIC_ID", this.state.clinic_id);
-
-        var redText = {
-            color: 'red'
-        };
 
         var redBorder = {
             color: 'red',
@@ -318,7 +316,7 @@ var ScheduleContainer = React.createClass({
 
                     <div className="container">
                         <div className="column1">
-                            <div><label htmlFor="nome" style={this.state.nameWrong?redText:{}}>Nome completo
+                            <div><label htmlFor="nome">Nome completo
                                 *</label><input type="text" name="nome"
                                                 id="nome"
                                                 onChange={this.onChangeName}
@@ -336,7 +334,7 @@ var ScheduleContainer = React.createClass({
                             </div>
                         </div>
                         <div className="column2">
-                            <div><label htmlFor="data" style={this.state.birthDateWrong?redText:{}}>Data
+                            <div><label htmlFor="data">Data
                                 nascimento</label>
 
                                 <div><input type="text" name="day" placeholder="Dia" onChange={this.onChangeBirthDay}
@@ -349,13 +347,13 @@ var ScheduleContainer = React.createClass({
                                     style={this.state.birthDateWrong?redBorder:{}}></input>
                                 </div>
                             </div>
-                            <div><label htmlFor="phone" style={this.state.phoneWrong?redText:{}}>Contacto telefónico
+                            <div><label htmlFor="phone">Contacto telefónico
                                 *</label><input type="text" name="phone"
                                                 id="phone"
                                                 onChange={this.onChangePhone}
                                                 style={this.state.phoneWrong?redBorder:{}}></input>
                             </div>
-                            <div><label htmlFor="email" style={this.state.emailWrong?redText:{}}>E-mail *</label><input
+                            <div><label htmlFor="email" >E-mail *</label><input
                                 type="text" name="email"
                                 id="email"
                                 onChange={this.onChangeEmail} style={this.state.emailWrong?redBorder:{}}></input>
@@ -448,19 +446,16 @@ var ScheduleContainer = React.createClass({
                         </div>
                         <div className="additional">
                             <div>
-                                <div style={this.state.clinicWrong?redText:{}}>Clinica</div>
-                                <div
-                                    style={this.state.clinicWrong?redText:{}}>{this.state.similarClinic === undefined ? this.state.clinic.commercial_name : this.state.similarClinic.commercial_name}</div>
+                                <div>Clinica</div>
+                                <div>{this.state.similarClinic === undefined ? this.state.clinic.commercial_name : this.state.similarClinic.commercial_name}</div>
                             </div>
                             <div>
-                                <div style={this.state.clinicWrong?redText:{}}>Address</div>
-                                <div
-                                    style={this.state.clinicWrong?redText:{}}>{this.state.similarClinic === undefined ? this.state.clinic.address : this.state.similarClinic.address}</div>
+                                <div>Address</div>
+                                <div>{this.state.similarClinic === undefined ? this.state.clinic.address : this.state.similarClinic.address}</div>
                             </div>
                             <div>
-                                <div style={this.state.dateWrong?redText:{}}>Hora escolhida</div>
-                                <div
-                                    style={this.state.dateWrong?redText:{}}>{this.state.similarDateTime !== undefined ? this.state.similarDateTime.format('MMMM Do YYYY, HH:mm') : this.state.dateTime === undefined ? "Date not selected" : this.state.dateTime.format('MMMM Do YYYY, HH:mm')}</div>
+                                <div>Hora escolhida</div>
+                                <div>{this.state.similarDateTime !== undefined ? this.state.similarDateTime.format('MMMM Do YYYY, HH:mm') : this.state.dateTime === undefined ? "Date not selected" : this.state.dateTime.format('MMMM Do YYYY, HH:mm')}</div>
                             </div>
                         </div>
                     </div>
@@ -477,6 +472,10 @@ var ScheduleContainer = React.createClass({
         )
     }
 });
+
+ScheduleContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
 
 var Schedule = connect(mapStateToProps)(ScheduleContainer);
 

@@ -1,6 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 var connect = require('react-redux').connect;
+var Link = require('react-router').Link;
 import {mapStateToProps} from './mapstatetoprops.js';
 
 
@@ -437,6 +438,8 @@ var RegisterContainer = React.createClass({
                 data: JSON.stringify(registerDTO),
                 success: function (data) {
                     this.setState({data: data});
+                    this.context.history.pushState(null, '/registration_successful')
+
                 }.bind(this),
                 error: function (xhr, status, err) {
                     console.error(this.props.url, status, err, xhr);
@@ -463,6 +466,10 @@ var RegisterContainer = React.createClass({
             color: 'red',
             border: '1px solid red'
 
+        };
+
+        var logoLabel = {
+          width: '400px'
         };
 
         return (
@@ -511,7 +518,7 @@ var RegisterContainer = React.createClass({
                                        accept="image/gif, image/jpeg, image/png"/>
                             </form>
                         </div>
-                        <label>{this.state.logoName}</label>
+                        <label style={logoLabel}>{this.state.logoName}</label>
                     </div>
 
                     <div><h1>Liste das especialidades</h1></div>
@@ -609,6 +616,10 @@ var RegisterContainer = React.createClass({
         )
     }
 });
+
+RegisterContainer.contextTypes = {
+    history: React.PropTypes.object.isRequired
+};
 
 var Register = connect(mapStateToProps)(RegisterContainer);
 

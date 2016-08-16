@@ -32,7 +32,7 @@ var DocContainer = React.createClass({
                         <Breadcrumbs ind={ind} {...this.props}/>
 
                         <h1>{this.props.doctor.firstName} {this.props.doctor.lastName}</h1>
-                        <SpecialityList data={this.props.doctor.specialities}/>
+                        <h2>{this.props.doctor.specialitiesInString}</h2>
 
                         <Doctor ind={ind} data={this.props.doctor}/>
 

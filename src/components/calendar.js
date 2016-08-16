@@ -25,10 +25,15 @@ var Calendar = React.createClass({
         };
     },
 
-    getData: function (clinic_id, doctor_id, month, year) {
+    getData: function (clinicId, doctorId, month, year) {
         $.ajax({
-            url: "/api/schedule?doctor=" + doctor_id + "&clinic=" + clinic_id + "&month=" + month + "&year=" + year,
+            url: "/api/getScheduleForClinicDoctor?clinicId=" + clinicId + '&doctorId=' + doctorId + "&month=" + month + "&year=" + year,
             dataType: 'json',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            type: 'GET',
             cache: false,
             success: function (data) {
 
