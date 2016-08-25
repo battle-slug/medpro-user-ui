@@ -75,8 +75,8 @@ var Calendar = React.createClass({
     },
 
     selectHours: function (hour) {
-        var selectedDate = moment(this.state.selected.format("YYYY-MM-DD")+'-'+hour.start, "YYYY-MM-DD-hh:mm");
-        var endDate = moment(this.state.selected.format("YYYY-MM-DD")+'-'+hour.end, "YYYY-MM-DD-hh:mm");
+        var selectedDate = moment.utc(this.state.selected.format("YYYY-MM-DD")+'-'+hour.start, "YYYY-MM-DD-hh:mm");
+        var endDate = moment.utc(this.state.selected.format("YYYY-MM-DD")+'-'+hour.end, "YYYY-MM-DD-hh:mm");
         this.props.selectDate(selectedDate, endDate);
         this.setState({selectedHour: hour.start})
 
