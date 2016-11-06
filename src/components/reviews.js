@@ -25,26 +25,13 @@ var Review = React.createClass({
                 <div>
                     <div>{this.props.data.authorName}</div>
                     <div>
-                        <div>{this.props.data.scoreProf}</div>
-                        <div className={"rating"+this.props.data.scoreProf}>
+                        <div>{this.props.data.score}</div>
+                        <div className={"rating"+this.props.data.score*2}>
                             <div className="rating-static"></div>
-                            Profisionalismo
+                            Score
                         </div>
                     </div>
-                    <div>
-                        <div>{this.props.data.scoreAtent}</div>
-                        <div className={"rating"+this.props.data.scoreAtent}>
-                            <div className="rating-static"></div>
-                            Atenção
-                        </div>
-                    </div>
-                    <div>
-                        <div>{this.props.data.scorePrice}</div>
-                        <div className={"rating"+this.props.data.scorePrice}>
-                            <div className="rating-static"></div>
-                            Preço\Qualidade
-                        </div>
-                    </div>
+
                 </div>
                 <div>
                     {this.props.data.reviewText}

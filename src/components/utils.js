@@ -23,7 +23,7 @@ export function formUrl(pathname, parameters) {
             url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
         }
     }
-    console.log('FormUrl final url is ', url)
+    console.log('FormUrl final url is ', url);
     return url
 }
 

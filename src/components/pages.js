@@ -220,7 +220,7 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
                         {
                             name: 'orderBy',
                             value: orderBy
-                        },
+                        }
                     ])
                 }));
             }

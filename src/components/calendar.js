@@ -31,7 +31,7 @@ var Calendar = React.createClass({
             dataType: 'json',
             headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json'
             },
             type: 'GET',
             cache: false,
