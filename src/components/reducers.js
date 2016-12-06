@@ -1,4 +1,4 @@
-export function setOptReducer(state = initialState, action = {}) {
+export function setOptReducer(state = {}, action = {}) {
     switch (action.type) {
 
         case 'SCHEDULE':

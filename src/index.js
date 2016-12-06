@@ -5,8 +5,10 @@ var Route = require('react-router').Route;
 var createBrowserHistory = require('history/lib/createBrowserHistory');
 var Provider = require('react-redux').Provider;
 
+//import {setOptReducer} from './components/reducers.js'// comment when
+//var createStore = require('redux').createStore;// served from tomcat
 
-import store from './components/store.js'
+import store from './components/store.js' // uncomment when served from tomcat
 import Index from './components/index.js'
 import Schedule from './components/schedule.js'
 import Clin from './components/clinicpage.js'
@@ -22,10 +24,7 @@ import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
 window.onload = init;
 
-function init() {
-    loadRegionsFromServer(regDispatcher);
-    loadSpecialitiesFromServer(specDispatcher);
-};
+
 
 var initialState = {
     location: {
@@ -84,6 +83,12 @@ var initialState = {
     }
 };
 
+//const store = createStore(setOptReducer, initialState); // comment when served from tomcat
+
+function init() {
+    loadRegionsFromServer(regDispatcher);
+    loadSpecialitiesFromServer(specDispatcher);
+};
 window.__INITIAL_STATE__ = initialState;
 
 var history = createBrowserHistory();
@@ -104,5 +109,5 @@ ReactDOM.render(
             <Route path="/registration_successful" component={RegistrationSuccessful}/>
         </Router>
     </Provider>,
-    document.getElementById("container")
-)
+    document.getElementById("react_target")
+);

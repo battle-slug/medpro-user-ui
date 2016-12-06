@@ -1,7 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
 import SpecialityList from './specialitylist.js'
-
+import {PIC_PATH} from './env_variables.js'
 
 var ClinMarcar = React.createClass({
     render: function () {
@@ -19,7 +19,7 @@ var Clinic = React.createClass({
             <div className="clinica">
                 <div className="photo_container">
                     <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/></Link>
+                        src={PIC_PATH+this.props.data.image} className="photo_circular"/></Link>
                 </div>
 
                 <div className="info_container">

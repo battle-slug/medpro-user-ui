@@ -11,10 +11,8 @@ var IndexContainer = React.createClass({
     render: function () {
         var index = true;
         return (
-
             <div id="div_index">
                 <Counters />
-
                 <div id="baloon">
                     <SearchField index={index}
                         {...this.props}
@@ -33,4 +31,4 @@ IndexContainer.contextTypes = {
 
 var Index = connect(mapStateToProps)(IndexContainer);
 
-module.exports = Index
+module.exports = Index;
