@@ -4,6 +4,8 @@ import DoctorClinicsList from './doctorclinicslist.js'
 import SpecialityList from './specialitylist.js'
 import {docIndDispatcher} from './dispatchers.js'
 
+import {PIC_PATH} from './env_variables.js'
+
 var Doctor = React.createClass({
 
     handleSchedule: function () {
@@ -11,14 +13,13 @@ var Doctor = React.createClass({
     },
 
     render: function () {
-        console.log("Doctor in Doctor is ", this.props.data)
         return (
             <div className="person">
                 <div className="photo_container">
                     {this.props.ind === 'doc' ? <img
                         src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
                         <Link to={`/doctors/${this.props.data.doctor_id}`}><img
-                            src={'/resources/pics/' + this.props.data.image + '.png'}
+                            src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
                             className="photo_circular"/></Link>}
 
 

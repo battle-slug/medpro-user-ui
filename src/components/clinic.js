@@ -19,7 +19,7 @@ var Clinic = React.createClass({
             <div className="clinica">
                 <div className="photo_container">
                     <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-                        src={PIC_PATH+this.props.data.image} className="photo_circular"/></Link>
+                        src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_logo.png'} className="photo_circular"/></Link>
                 </div>
 
                 <div className="info_container">
