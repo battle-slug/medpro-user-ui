@@ -1,0 +1,70 @@
+@charset "UTF-8";
+
+.promotion {
+  &__item {
+    padding: 10px 0; //Based on the maket
+  }
+  &__block {
+    display: flex;
+    // justify-content: space-between;
+  }
+  &__valid {
+    align-self: center;
+    min-width: 20%;
+    margin-right: 10px;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+    &-text {
+      display: block;
+
+      text-align: center;
+      &--date {
+        font-size: 30px;
+      }
+    }
+  }
+  &__banner {
+    width: 100%;
+    text-align: right;
+    img {
+      width: 100%;
+      height: 150px;
+    }
+  }
+  &__header {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  &__title {
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-20, $dark-green);
+  }
+  &__specs {
+    text-transform: lowercase;
+
+    @include font-color($font-light, $font-14, $green);
+  }
+
+  &__describe {
+    margin-top: 10px;
+
+    @include font-color($font-light, $font-14, $dark-grey-text);
+  }
+  &--user {
+    .promotion__item {
+      border-top: 1px solid $dark-cyan;
+      &:last-of-type {
+        border-bottom: 1px solid $dark-cyan;
+      }
+    }
+  }
+  &--admin {
+    .promotion__item {
+      border-top: 1px solid $green;
+      &:last-of-type {
+        border-bottom: 1px solid $green;
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+// Search selectboxes
+
+.select {
+  position: relative;
+  // Selects in the search field
+  &__tabs {
+    display: flex;
+    // Because we need to see green border on the bottom
+    margin-bottom: 1px;
+    // Hide the strange left margin
+
+    box-shadow: -1px 0 0 0 $green;
+
+    &-item {
+      &:first-of-type {
+        padding-left: 8px;
+
+        background: $green;
+        cursor: pointer;
+
+        @include smooth-hover(all);
+        .select__tabs-link {
+          border-right: 2px solid $white;
+        }
+        &:hover {
+          background: $dark-green;
+          box-shadow: -1px 0 0 0 $dark-green;
+          .select__tabs-link {
+            background: $dark-green;
+          }
+        }
+        &:active {
+          background: $cyan;
+          box-shadow: -1px 0 0 0 $cyan;
+          .select__tabs-link {
+            color: $green;
+
+            background: $cyan;
+          }
+        }
+      }
+      &--active {
+        .select__tabs-link {
+          color: $green;
+
+          background: $cyan;
+          &:hover,
+          &:active {
+            color: $green;
+
+            background: $cyan;
+            cursor: default;
+          }
+        }
+        &:first-of-type {
+          background: $cyan;
+          box-shadow: -1px 0 0 0 $cyan;
+          cursor: default;
+          &:hover,
+          &:active {
+            background: $cyan;
+            box-shadow: -1px 0 0 0 $cyan;
+            .select__tabs-link {
+              color: $green;
+
+              background: $cyan;
+            }
+          }
+        }
+      }
+    }
+    &-link {
+      display: block;
+      width: 100%;
+      padding: 0 20px;
+
+      line-height: 30px;
+      text-decoration: none;
+
+      background: $green;
+      transform: skewX(30deg);
+
+      @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
+      &-text {
+        display: block;
+
+        transform: skewX(-30deg);
+      }
+      &:hover {
+        background: $dark-green;
+      }
+      &:active {
+        color: $green;
+
+        background: $cyan;
+      }
+    }
+  }
+  &__search {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 15px 10px;
+
+    background: $white;
+    box-shadow: 0 0 0 1px $green;
+    .Select {
+      min-width: 10%; //Experiment
+      margin-right: 5px; //Experiment
+
+      line-height: 1.5;
+      &:first-child,
+      &:nth-child(2) {
+        // flex-grow: 1;
+        flex-basis: 50%;
+      }
+      &:last-child {
+        margin-right: 0;
+        .Select-menu-outer {
+          right: 0;
+
+          width: 200%;
+        }
+      }
+      &-control {
+        box-shadow: 0 1px 0 0 $cyan;
+        &:hover {
+          box-shadow: 0 1px 0 0 $green;
+        }
+      }
+      &-placeholder,
+      &-value {
+        @include overflow(90%);
+      }
+      &-arrow-zone {
+        padding-top: 2px; //Experiment
+      }
+      &-clear-zone {
+        &:before {
+          top: 0;
+        }
+      }
+      &-menu-outer {
+        width: 150%;
+      }
+    }
+    &-btn {
+      min-width: 15%;
+      background: $green;
+      @include font-color($font-light, $font-16, $white);
+      border-radius: 3px;
+      @include smooth-hover(background);
+      i {
+        margin-right: 2px;
+      }
+      &:hover {
+        background: $dark-green;
+      }
+      &:active {
+        background: $cyan;
+      }
+    }
+    &--index {
+      .select__form {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        line-height: 2;
+      }
+    }
+  }
+  &__period {
+    display: flex;
+    &-label {
+      display: inline-block;
+
+      line-height: $common-form-input-height;
+
+      @include font-color($font-medium, $font-16, $dark-green);
+    }
+    .rdt {
+      input[type="text"] {
+        width: 145px; //Not like in maket
+        margin-left: 15px; //Not like in maket
+      }
+      &:first-of-type {
+        .rdtPicker {
+          left: 15px; //Because of the margin-left
+        }
+      }
+      &:last-of-type {
+        .rdtPicker {
+          right: 0; //Otherwise it's beyound the content area
+        }
+      }
+    }
+  }
+
+  .cancel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    margin: 0; //Reset styles
+  }
+}

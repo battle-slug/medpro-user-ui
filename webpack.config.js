@@ -5,7 +5,8 @@ var webpack = require('webpack');
 var config = {
     entry: path.resolve(__dirname, 'src/index.js'),
     output: {
-        path: '/Users/alex/git/medpro/med/src/main/webapp/WEB-INF/resources/js/',
+        // path: '/Users/alex/git/medpro/med/src/main/webapp/WEB-INF/resources/js/',
+        path: '',
         filename: 'main.js'
     },
     module: {

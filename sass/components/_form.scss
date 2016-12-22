@@ -1,0 +1,472 @@
+@charset "UTF-8";
+
+// Common styles for forms
+.form {
+  width: 100%; //It's necessary to stretch the element
+  padding: 10px 0;
+
+  fieldset {
+    padding: 10px 0;
+    // margin-bottom: 10px;
+    & > * {
+      &:not(:last-child) {
+        margin-bottom: 10px;
+      }
+    }
+  }
+  &__options {
+    display: flex;
+    &--radio {
+      width: $common-form-input-width;
+      .form__item {
+        flex-grow: 1;
+        margin-bottom: 0; //Reset .form styles
+
+        @include smooth-hover(all);
+      }
+    }
+  }
+  &__title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    // line-height: 2;
+
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-20, $green);
+  }
+  &__header {
+    position: relative;
+
+    display: block;
+    // Display-flex doesn't work in Mozilla and Edge
+    // display: flex;
+    // justify-content: space-between;
+    // align-items: center;
+    width: 100%; //Otherwise the flexbox doesn't work
+    // margin-bottom: 10px;
+
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-20, $grey);
+    &--lower {
+      text-transform: lowercase;
+    }
+    .edit {
+      position: absolute;
+      top: 4px; //Experiment
+      right: 0;
+
+      text-transform: none;
+    }
+  }
+  &__label {
+    min-width: 20%;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+  }
+
+  &__item {
+    display: flex;
+    // margin-bottom: 10px;
+
+    line-height: $common-form-input-height;
+
+    label {
+      @extend .form__label;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: $common-form-input-width;
+      max-height: $common-form-input-height;
+      padding: 0 10px;
+    }
+
+    textarea {
+      flex-grow: 1;
+      width: 100%;
+      min-height: 150px; //Experiment
+    }
+    sup {
+      top: -5px; //Experiment
+
+      color: $red;
+    }
+
+    // Checkboxes and radiobuttons for forms
+    input[type="checkbox"] {
+      & + label {
+        position: relative;
+
+        padding-left: 20px; //It gives margin 10px for label
+
+        cursor: pointer;
+
+        @extend .mixin-inline-block;
+        &:before {
+          top: ($common-form-input-height - 15px)/2;
+          left: 0;
+
+          width: $common-form-checkbox-width-height;
+          height: $common-form-checkbox-width-height;
+
+          box-shadow: inset 0 0 0 1px $green;
+
+          @extend .mixin-pseudo;
+        }
+      }
+      &:checked + label:after {
+        top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
+        ($common-form-input-height - $common-form-checkbox-width-height)/2;
+        left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+
+        width: $common-form-checkbox-pseudo-width-height;
+        height: $common-form-checkbox-pseudo-width-height;
+
+        background: $green;
+
+        @extend .mixin-pseudo;
+      }
+    }
+    input[type="radio"] {
+      & + label {
+        width: 100%;
+
+        text-align: center;
+
+        background: $white;
+        cursor: pointer;
+
+        box-shadow: inset 0 0 0 1px $green;
+        @include smooth-hover(box-shadow);
+        @include font-color($font-light, $font-14, $dark-grey-text);
+      }
+      &:checked + label {
+        color: $white;
+
+        background: $green;
+      }
+    }
+    input[type="radio"] {
+      & + label {
+        &:before {
+          border-radius: 50%;
+        }
+      }
+      &:checked + label:after {
+        border-radius: 50%;
+      }
+    }
+    // Tips in forms
+    .tip {
+      &:hover {
+        outline: none;
+        i {
+          color: $green;
+        }
+        .tip__text {
+          display: block;
+        }
+      }
+    }
+    &--notice {
+      line-height: 1.2; //Experiment
+      color: $grey;
+    }
+    &--image {
+      align-items: center;
+      img,
+      .no-image {
+        border-radius: 50%;
+
+        @extend .mixin-image-forms;
+      }
+      &-logo {
+        img,
+        .no-image {
+          border-radius: 0;
+        }
+      }
+    }
+    &--full-width {
+      input,
+      input[type="text"],
+      textarea {
+        flex-grow: 1;
+        // To be 100% sure
+        width: 100%;
+      }
+    }
+    &--terms-checkbox {
+      justify-content: center;
+      margin: 20px 0;
+
+      font-style: italic;
+
+      @include font($font-light, $font-16);
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        border-bottom: 1px dashed $dark-green;
+        &:hover,
+        &:active {
+          color: $green;
+
+          border-color: $green;
+        }
+      }
+    }
+  }
+  // For the pages without inputs and other form's stuff
+  &__value {
+    @include font-color($font-light, $font-16, $dark-grey-text);
+    &--info {
+      line-height: 1.5;
+    }
+  }
+  // Upload image to the promotion block
+  &__upload-promo-image {
+    margin-bottom: 10px;
+    .upload-image {
+      margin-left: 20%;
+    }
+    .no-image {
+      flex-grow: 1;
+      height: 150px;
+      // Reset some styles
+      margin-right: 0;
+
+      border-radius: 0;
+      & > * {
+        font-size: 100px;
+      }
+    }
+  }
+  // For the telephones and emails lists
+  &__list {
+    margin-top: -10px;
+    .form__item {
+      margin-bottom: 0;
+      span {
+        width: $common-form-input-width;
+
+        text-align: center;
+
+        border-bottom: 1px solid $green;
+        @include font-color($font-light, $font-14, $dark-grey-text);
+      }
+      &:last-of-type {
+        span {
+          border: 0; 
+        }
+      }
+    }
+  }
+  &__login-help-block {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+
+    font-style: italic;
+    & > * {
+      @include font-color($font-light, $font-14, $dark-green);
+    }
+  }
+  &__btn {
+    margin: 0 auto;
+  }
+  &--user-login {
+    width: 50%; //Experiment
+    margin: 0 auto;
+
+    border-top: 0; //Reset style
+
+    .form {
+      &__item {
+        display: block;
+        margin-bottom: 10px;
+      }
+    }
+  }
+  // For the doctors-page
+  &--doctors-page {
+    border-top: 1px solid $green;
+    .form {
+      &__item {
+        label {
+          &.or {
+            color: $green;
+            text-transform: uppercase;
+          }
+        }
+        &--name {
+          .rating {
+            margin-left: auto;
+          }
+        }
+      }
+      &__options {
+        justify-content: space-between;
+      }
+    }
+    .calendar {
+      margin: 50px auto 15px;
+    }
+  }
+  &--info-page {
+    section:first-of-type {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+
+      border-bottom: 1px solid $green;
+    }
+    .form__item {
+      margin-bottom: 10px;
+    }
+  }
+  &--modal {
+    position: relative;
+
+    border-top: 0;
+    fieldset {
+      &:not(:last-of-type) {
+        border-bottom: 1px solid $green;
+      }
+    }
+    .form {
+      &__item {
+        .add-new-line {
+          width: $schedule-block-item-width; //Experiment
+          margin-left: 10px; //Experiment
+        }
+      }
+      &__login-help-block {
+        justify-content: flex-end;
+        margin-bottom: 10px;
+      }
+    }
+  }
+  // For the promo-page
+  &--promo-page {
+    .form__item {
+      .rdt {
+        input[type="text"] {
+          width: $common-form-input-width/2;
+        }
+      }
+      &--image {
+        img {
+          // width: 100%; //Based on the maket
+          flex-grow: 1;
+          height: 150px; //Based on the maket
+          margin-right: 0; //Reset styles
+
+          border-radius: 0;
+        }
+        .upload-image {
+          margin-left: 20%;
+        }
+      }
+    }
+  }
+  // For the appointments-page
+  &--appointments-page {
+    border-top: 1px solid $green;
+    .calendar {
+      margin: 0 auto;
+      // Clickable time
+      &-times__time .status {
+        cursor: pointer;
+      }
+    }
+  }
+  &--make-appointment {
+    .calendar {
+      margin: 0 auto;
+      margin-bottom: 10px;
+    }
+    .suggestion {
+      padding: 10px;
+
+      border: 1px dotted $green;
+
+      @include font($font-medium, $font-16);
+      &__title {
+        // @include font-color($font-medium, $font-16, $dark-green);
+        margin-bottom: 10px;
+
+        color: $dark-green;
+      }
+      &__item {
+        display: flex;
+        margin-bottom: 10px;
+
+        line-height: 1.5;
+        color: $dark-grey-text;
+        // line-height: $common-form-input-height;
+        // @include font-color($font-medium, $font-16, $dark-grey-text);
+        label {
+          max-width: 85%;
+          & > * {
+            display: inline-block;
+
+            color: $dark-grey-text;
+
+            @include hover-active-text($green);
+          }
+        }
+        input[type="radio"] {
+          & + label {
+            position: relative;
+
+            padding-left: 20px; //It gives margin 10px for label
+
+            cursor: pointer;
+
+            @extend .mixin-inline-block;
+            &:before {
+              top: ($font-16*1.5 - $common-form-checkbox-width-height)/2;
+              left: 0;
+
+              width: $common-form-checkbox-width-height;
+              height: $common-form-checkbox-width-height;
+
+              border-radius: 50%;
+              box-shadow: inset 0 0 0 1px $green;
+
+              @extend .mixin-pseudo;
+            }
+          }
+          &:checked + label:after {
+            top: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2 +
+            ($font-16*1.5 - $common-form-checkbox-width-height)/2;
+            left: ($common-form-checkbox-width-height - $common-form-checkbox-pseudo-width-height)/2;
+
+            width: $common-form-checkbox-pseudo-width-height;
+            height: $common-form-checkbox-pseudo-width-height;
+
+            background: $green;
+            border-radius: 50%;
+
+            @extend .mixin-pseudo;
+          }
+        }
+      }
+      &__clinic {
+        margin-right: 10px;
+      }
+      &__info {
+        display: flex;
+        flex-grow: 1;
+        justify-content: flex-end;
+
+        text-align: right;
+      }
+      &__time {
+        margin-left: 10px;
+      }
+    }
+  }
+}

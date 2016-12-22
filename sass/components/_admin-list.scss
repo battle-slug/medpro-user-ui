@@ -1,0 +1,185 @@
+@charset "UTF-8";
+
+// General style for the lists in the admin
+.admin-list {
+  margin-bottom: 10px;
+  &__line {
+    display: flex;
+    flex-wrap: wrap; //We need to use this property because of the admin-reviews page
+
+    background: $white;
+    border-bottom: 1px solid $cyan;
+
+    // Deleted appointment
+    &.disabled {
+      position: relative;
+
+      opacity: 1;
+      &:before {
+        content: "Eliminado";
+        top: 68px; //Experiment
+        left: -18px; //Experiment
+
+        text-transform: uppercase;
+
+        transform: rotate(-90deg);
+        transform-origin: top left;
+        opacity: 0.5;
+
+        @extend .mixin-pseudo;
+        @include font-color($font-medium, $font-12, $dark-grey-text);
+      }
+      & > * {
+        &:not(:last-of-type) {
+          opacity: 0.5;
+        }
+        a {
+          visibility: visible;
+
+          @include font-color($font-light, $font-14, $green);
+        }
+      }
+      &--expired {
+        &:before {
+          content: "Pasado";
+          top: 60px; //Experiment
+        }
+      }
+    }
+    &--labels {
+      background: $cyan;
+      border-top: 1px solid $green;
+    }
+  }
+  &__block {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
+    width: 20%;
+    padding: 0 10px;
+
+    text-align: center;
+
+    border-left: 1px solid $cyan;
+    // background: $white;
+    &:first-of-type,
+    &:nth-of-type(2) {
+      align-self: flex-start;
+
+      text-align: left;
+      .admin-list__item {
+        margin-top: 10px; //Experiment
+        margin-bottom: 5px; //Experiment
+      }
+    }
+    &:first-of-type {
+      // padding-left: 10px;
+      border-left: 0;
+    }
+  }
+  // All the sizes are experimental!
+  &--reviews {
+    .admin-list__block {
+      &:nth-of-type(3) {
+        max-width: 10%;
+      }
+      &:nth-of-type(4) {
+        max-width: 15%;
+      }
+      &:last-of-type {
+        min-width: 20%;
+      }
+
+      .rating__block {
+        margin-left: 0; //Reset style
+
+        color: $green;
+        font-style: italic;
+      }
+    }
+  }
+  &--appointments {
+    .admin-list__block {
+      &:nth-of-type(2) {
+        min-width: 30%;
+      }
+      &:nth-of-type(3) {
+        min-width: 15%;
+        & > * {
+          display: flex;
+          justify-content: space-around;
+          span {
+            &:last-of-type {
+              color: $dark-grey-edit;
+            }
+          }
+        }
+      }
+      &:last-of-type {
+        max-width: 20%;
+      }
+    }
+  }
+  &--registered-clinics {
+    .admin-list {
+      &__line {
+        flex-wrap: nowrap;
+        &--labels {
+          border-bottom: 0;
+        }
+      }
+      &__block {
+        &:first-of-type {
+          width: 30%;
+
+          border-right: 1px solid $cyan;
+        }
+        &:nth-of-type(2) {
+          width: 20%;
+
+          border-left: 0;
+        }
+        &:nth-of-type(3),
+        &:nth-of-type(4),
+        &:nth-of-type(5) {
+          width: 15%;
+        }
+        &.status {
+          max-width: 5%;
+          padding: 0 5px;
+        }
+        &:last-of-type {
+          width: 5%;
+        }
+      }
+    }
+  }
+  &__title {
+    height: 32px; //Important for the padding on top, when title is empty
+
+    line-height: 2;
+
+    background: $cyan;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+  }
+  &__item {
+    // We don't like overflow
+    max-width: 100%;
+    overflow: hidden;
+
+    line-height: 1.2; //Experiment
+    text-overflow: ellipsis;
+
+    @include font-color($font-medium, $font-16, $dark-grey-text);
+  }
+  &__additional {
+    line-height: 1.5;
+
+    @include font-color($font-light, $font-12, $dark-grey-text);
+    &:last-of-type {
+      margin-bottom: 10px; //Experiment
+    }
+  }
+}

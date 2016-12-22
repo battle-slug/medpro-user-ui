@@ -1,0 +1,82 @@
+@charset "UTF-8";
+
+.show {
+  &-label {
+    display: block;
+    // width: 0; //Hack
+    width: 20%;
+    margin-bottom: 10px;
+
+    cursor: pointer;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+    &:after {
+      border-bottom: 1px dashed $dark-green;
+    }
+    &:hover:after {
+      border-bottom: 1px dashed $green;
+    }
+    &--vacation {
+      &:after {
+        content: "Choose vacation";
+      }
+    }
+    &--schedule {
+      &:after {
+        content: "Mostrar hórario";
+      }
+    }
+    &--map {
+      &:after {
+        content: "Show map";
+      }
+    }
+    &:hover {
+      color: $green;
+    }
+  }
+  &-input {
+    display: none;
+    &:not(checked) ~ .schedule,
+    &:not(checked) ~ .vacation,
+    &:not(checked) ~ .map {
+      display: none;
+    }
+    &--vacation {
+      &:checked {
+        & ~ .vacation {
+          display: flex;
+        }
+        & ~ .show-label--vacation {
+          &:after {
+            content: "Hide vacation";
+          }
+        }
+      }
+    }
+    &--schedule {
+      &:checked {
+        & ~ .schedule {
+          display: flex;
+        }
+        & ~ .show-label--schedule {
+          &:after {
+            content: "Fechar hórario";
+          }
+        }
+      }
+    }
+    &--map {
+      &:checked {
+        & ~ .map {
+          display: block;
+        }
+        & ~ .show-label--map {
+          &:after {
+            content: "Hide map";
+          }
+        }
+      }
+    }
+  }
+}

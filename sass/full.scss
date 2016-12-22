@@ -1,6 +1,71 @@
 @charset "UTF-8";
 
-@import "common";
+@import "common-old";
+
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Common styles
+@import "utils/common";
+// Forms
+@import "components/form";
+// Score points
+@import "components/score-points";
+// Selectboxes
+@import "components/selectboxes";
+// Selectboxes in forms
+@import "components/selectboxes-forms";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Header navigation
+@import "components/header-navigation";
+// Search selectboxes
+@import "components/search-line";
+// Breadcrumbs
+@import "components/breadcrumbs";
+// Filters on the user pages
+@import "components/filters";
+// Filters in the side-block
+@import "components/side-filters";
+// Common big green button
+@import "components/btn";
+// Schedule in the form
+@import "components/schedule";
+// Calendar
+@import "components/calendar";
+// Chosen specialities
+@import "components/chosen-specs";
+//Datepicker
+@import "components/react-datetime";
+// Vacation
+@import "components/vacation";
+// Links that opens schedule and vacation blocks
+@import "components/links-show-hide-blocks";
+// Generic lists
+@import "components/admin-list";
+//Promotion block
+@import "components/promotion-block";
+//Doctor block
+@import "components/doctor-block";
+// Review block in the admin part
+@import "components/review-block";
+// Calendar
+@import "components/index-counter";
+// Pagination
+@import "components/pagination";
+// Footer on the user pages
+@import "components/footer";
+// User
+@import "components/errors-404-500";
+// Stats blocks in the admin part
+@import "components/statistics-block";
+// Superuser
+@import "components/superuser-legend";
 
 @import "div_marcar_consulta";
 @import "div_login";

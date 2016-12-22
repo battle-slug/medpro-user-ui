@@ -2,3 +2,5 @@
 .sass-cache/
 build/
 node_modules/
+.gitignore
+webpack.config.js

@@ -16,5 +16,4 @@ var DoctorsList = React.createClass({
     }
 });
 
-
 module.exports = DoctorsList;

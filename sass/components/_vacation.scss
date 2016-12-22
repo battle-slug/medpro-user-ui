@@ -1,0 +1,46 @@
+.vacation {
+  width: 50%;
+  &.schedule {
+    &:before {
+      width: 95%;
+    }
+  }
+  .schedule {
+    &__block {
+      width: 100%;
+    }
+    &__day {
+      div {
+        &:after {
+          display: none;
+        }
+      }
+    }
+    &__item {
+      width: 150px; //Adapting size
+      input[type="text"] {
+        width: inherit;
+      }
+    }
+    &__time {
+      &-line {
+        * {
+          border-bottom: 1px solid $green;
+        }
+        // Delete the green line in the last time line
+        &:last-of-type {
+          * {
+            border: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .rdtPicker {
+    width: 250px;
+  }
+  .rdtDays {
+    width: auto;
+  }
+}

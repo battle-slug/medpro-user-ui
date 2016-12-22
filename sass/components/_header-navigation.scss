@@ -1,0 +1,139 @@
+// Header navigation
+
+.header-nav {
+  display: flex;
+  align-items: flex-end;
+  padding-right: 25px;
+  // For red underline on the PromosPage
+  &--promo-active {
+    position: relative;
+    &:after {
+      bottom: -8px;
+      left: 0;
+      z-index: 10;
+
+      width: 100%;
+      height: 8px;
+
+      background: $red;
+
+      @extend .mixin-pseudo;
+    }
+  }
+  // The ul element
+  &__list {
+    display: flex;
+    flex-grow: 1;
+  }
+  // The li element
+  &__item {
+    max-width: 130px;
+    &:first-of-type {
+      max-width: 230px; //Based on the maket
+      padding-left: 12px; //Experiment
+
+      background: $white;
+      border-left: 1px solid $dark-cyan;
+
+      @include smooth-hover(background);
+      &:hover {
+        background: $dark-green;
+        cursor: pointer;
+        .header-nav__link {
+          color: $white;
+
+          background: $dark-green;
+        }
+      }
+      &:active {
+        color: $green;
+
+        background: $cyan;
+        cursor: pointer;
+        .header-nav__link {
+          color: $green;
+
+          background: $cyan;
+        }
+      }
+    }
+    // Active tab
+    &--active {
+      .header-nav__link {
+        background: $cyan;
+        box-shadow: 0 1px 0 0 $cyan;
+        cursor: default;
+        &:hover,
+        &:active {
+          color: $green;
+
+          background: $cyan;
+        }
+      }
+      &:first-of-type {
+        background: $cyan;
+        box-shadow: 0 1px 0 0 $cyan;
+        cursor: default;
+        &:hover {
+          color: $green;
+
+          background: $cyan;
+          cursor: default;
+          .header-nav__link {
+            color: $green;
+
+            background: $cyan;
+          }
+        }
+      }
+    }
+  }
+  // The a element
+  &__link {
+    display: block;
+    width: 100%;
+    padding: 0 15px;
+
+    line-height: 40px;
+    text-decoration: none;
+
+    background: $white;
+    border-top: 1px solid $dark-cyan;
+    border-right: 1px solid $dark-cyan;
+    transform: skewX(30deg);
+
+    @include smooth-hover(all);
+    @include font-color($font-bold, $font-20, $green);
+    &-text {
+      display: block;
+
+      text-overflow: clip;
+
+      transform: skewX(-30deg);
+
+      @include overflow(100%);
+    }
+    &:hover {
+      color: $white;
+
+      background: $dark-green;
+    }
+    &:active {
+      color: $green;
+
+      background: $cyan;
+    }
+  }
+  &__promo {
+    @extend .promo-btn;
+  }
+  &__sign-out {
+    margin-left: 15px;
+
+    font-size: $font-26;
+    line-height: 1;
+    color: $green;
+
+    cursor: pointer;
+  }
+}

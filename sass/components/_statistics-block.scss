@@ -1,0 +1,111 @@
+@charset "UTF-8";
+// Statistics in admin area
+.stats {
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    padding-right: 20px;
+
+    line-height: 1; //Otherwise browser makes huge line-height
+
+    border-bottom: 1px solid $green;
+    &:last-of-type {
+      box-shadow: none;
+    }
+    // Styles for graph block
+    &--graph {
+      display: block;
+      .stats {
+        &__title {
+          margin-bottom: 10px;
+        }
+        &-rating {
+          display: flex;
+          align-items: baseline;
+        }
+        &__current-month {
+          flex-grow: 1;
+        }
+      }
+    }
+  }
+  &__block {
+    &-name {
+      margin-left: 60px; //Based on maket
+
+      line-height: 1.2;
+    }
+  }
+  &__title {
+    margin-bottom: 50px; //Based on maket
+
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-22, $green);
+    .usual-font {
+      color: $dark-grey-edit;
+    }
+  }
+  &__name {
+    @include font-color($font-medium, $font-16, $dark-green);
+  }
+  &__spec {
+    @include font-color($font-light, $font-12, $green);
+  }
+  // Current month in graph
+  &__current-month {
+    @include font-color($font-medium, 45px, $green);
+  }
+  // Place for graph
+  &__graph {
+    height: 360px;
+    margin-right: -20px; //For 100% width in block
+
+    line-height: 360px;
+    text-align: center;
+
+    box-shadow: inset 0 0 0 1px $green;
+    @include font-color($font-medium, 50px, $dark-green);
+  }
+  &-rating {
+    font-style: italic;
+    & > * {
+      // display: inline-block;
+      position: relative;
+    }
+    //All font-sizes and distanses are based on maket
+    &__title,
+    &__value,
+    &__overall,
+    &__period {
+      color: $dark-green;
+    }
+    &__title {
+      bottom: 20px;
+
+      @include font($font-light, 18px);
+    }
+    &__value {
+      @include font($font-medium, 110px);
+    }
+    &__overall,
+    &__period {
+      bottom: 50px;
+
+      @include font($font-light, 34px);
+    }
+    &__reviews-title {
+      bottom: 70px;
+
+      margin-left: 15px;
+
+      @include font-color($font-light, $font-8, $light-grey);
+    }
+    &__reviews-number {
+      bottom: 60px;
+
+      @include font-color($font-medium, 26px, $light-grey);
+    }
+  }
+}

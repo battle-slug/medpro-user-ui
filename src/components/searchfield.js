@@ -68,19 +68,30 @@ var Tabs = React.createClass({
 
     render: function () {
         return (
-            <div className="buttons">
-                {this.props.searchType === 'doctors' ? <a className="first current">Doctors</a> :
-                    <a className="first" onClick={this.handleDoctorTab}>Doctors</a>}
-                {this.props.searchType === 'clinics' ? <a className="other current">Clinics</a> :
-                    <a className="other" onClick={this.handleClinicTab}>Clinics</a>}
-
-
-                <span>Encontre o seu médico ou clínica preferida</span>
-                <img src="/resources/images/submenu-close-icon.svg"/>
-                <img src="/resources/images/submenu-close-icon.svg"/>
-                <img src="/resources/images/submenu-close-icon.svg"/>
-                <span>Marque a sua consulta on-line!</span>
-            </div>
+          <ul className="select__tabs">
+            {this.props.searchType === 'clinics' ?
+            <li className="select__tabs-item select__tabs-item--active">
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Clínicas</span>
+              </a>
+            </li> :
+            <li className="select__tabs-item" onClick={this.handleDoctorTab}>
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Clínicas</span>
+              </a>
+            </li>}
+            {this.props.searchType === 'doctors' ?
+            <li className="select__tabs-item select__tabs-item--active">
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Medicos</span>
+              </a>
+            </li> :
+            <li className="select__tabs-item" onClick={this.handleClinicTab}>
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Medicos</span>
+              </a>
+            </li>}
+          </ul>
         )
     }
 });
@@ -364,51 +375,36 @@ var SearchField = React.createClass({
                 value: 1
             }]);
 
-        var tabs = this.props.index ? null : <Tabs {...this.props}/>
-
         return (
+          <div className="select">
+              <Tabs {...this.props}/>
+              <div className="select__search">
+                <Select ref="stateSelect" autofocus
+                  options={this.props.optionsSpec}
+                  optionRenderer={this.renderOption}
+                  value={this.props.specialityId == 'all' ? undefined : this.props.specialityId}
+                  onChange={this.updateSpecValue}
+                  valueRenderer={this.renderSpecValue}
+                  searchable={this.state.searchable}
+                  placeholder="enter speciality"/>
 
-            <div id="search">
-                <div id="search-container">
+                <Select ref="stateSelect"
+                  options={this.props.optionsReg}
+                  optionRenderer={this.renderOption}
+                  value={this.state.selectRegValue}
+                  onChange={this.updateRegValue}
+                  valueRenderer={this.renderRegValue}
+                  searchable={this.state.searchable}
+                  placeholder="enter region"/>
 
-                    <Link to="/promos" query={promoQuery} className="promocoes" onClick={this.handlePromos}>Promoções</Link>
-
-                    {tabs}
-
-                    <div id="search-bar">
-                        <div className="selectbox specs">
-                            <label>Especialidade:&nbsp;</label>
-                            <Select ref="stateSelect" autofocus
-                                    options={this.props.optionsSpec}
-                                    optionRenderer={this.renderOption}
-                                    value={this.props.specialityId == 'all' ? undefined : this.props.specialityId}
-                                    onChange={this.updateSpecValue}
-                                    valueRenderer={this.renderSpecValue}
-                                    searchable={this.state.searchable}
-                                    placeholder="enter speciality"/>
-
-                        </div>
-
-                        <div className="selectbox location">
-                            <label>Localização:&nbsp;</label>
-                            <Select ref="stateSelect"
-                                    options={this.props.optionsReg}
-                                    optionRenderer={this.renderOption}
-                                    value={this.state.selectRegValue}
-                                    onChange={this.updateRegValue}
-                                    valueRenderer={this.renderRegValue}
-                                    searchable={this.state.searchable}
-                                    placeholder="enter region"/>
-
-                        </div>
-
-                        <Link className="pesquisar"
-                              to={`/search/${this.props.searchType}`}
-                              query={query}>Pesquisar</Link>
-
-                    </div>
-                </div>
-            </div>
+                <Link className="select__search-btn"
+                  to={`/search/${this.props.searchType}`}
+                  query={query}>
+                  <i className="fa fa-search" aria-hidden="true"></i>
+                  <span>Pesquisar</span>
+                </Link>
+              </div>
+          </div>
         );
     }
 });

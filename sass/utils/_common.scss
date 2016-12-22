@@ -1,0 +1,534 @@
+@charset "UTF-8";
+// Common styles
+html {
+  min-height: 100vh;
+  overflow-y: scroll;
+}
+body {
+  position: relative;
+  // For the 100% height
+
+  height: 100vh;
+
+  background-color: $white;
+  background-image: url("../images/main_bg.png");
+}
+* {
+  font-family: $font-norm;
+}
+p {
+  line-height: normal;
+}
+
+// Hiding default inputs
+input[type="checkbox"],
+input[type="radio"] {
+  @extend .invisible;
+}
+button {
+  background: none;
+  cursor: pointer;
+}
+
+// Basic style for textarea and text inputs
+input,
+textarea {
+  display: block;
+}
+input[type="password"],
+input[type="text"],
+textarea {
+  background: $white;
+  border: 1px solid $green;
+
+  @include font-color($font-light, $font-14, $dark-grey-text);
+  @include smooth-hover(box-shadow);
+  &:hover {
+    box-shadow: inset 0 0 0 1px $green;
+  }
+  &:focus {
+    box-shadow: inset 0 0 0 1px $green;
+  }
+}
+input[type="password"],
+input[type="text"] {
+  height: $common-form-input-height; //For IE
+
+  line-height: $common-form-input-height;
+  text-align: center;
+}
+textarea {
+  margin: 0;
+  padding: 10px; //Based on maket
+
+  line-height: 1.5; //Experiment
+
+  resize: vertical;
+}
+
+.container {
+  width: $content-width;
+
+  // Trash with the borders
+  .main,
+  .page-footer {
+    padding: 20px 25px;
+  }
+
+  &--user {
+    // For making the sticky footer
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0 auto;
+
+    background: $white;
+    .page-header {
+      display: flex;
+      align-items: center;
+      min-height: 100px;
+      padding: 20px 25px;
+    }
+    .page-header,
+    .page-footer {
+      background: $cyan;
+    }
+    .main {
+      position: relative;
+      flex-grow: 1;
+      &__content {
+        display: flex;
+        &-wrapper {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        &-header {
+          max-width: 75%;
+          text-transform: uppercase;
+          @include font-color($font-medium, $font-30, $green);
+        }
+        &-additional {
+          & > * {
+            @include font-color($font-light, $font-16, $green);
+          }
+        }
+        &-block {
+          flex-grow: 1;
+          flex-basis: 75%;
+        }
+      }
+      &__side-block {
+        flex-basis: 20%;
+        margin-left: 10px;
+        padding-left: 10px;
+
+        border-left: 1px solid $green;
+      }
+      .select {
+        margin-top: 30px;
+        margin-bottom: 50px;
+      }
+    }
+    .promo-btn {
+      position: absolute;
+      top: 0;
+      right: 25px;
+    }
+  }
+  &--admin {
+    margin: 30px auto;
+
+    .main {
+      background: $cyan;
+      &__header {
+        margin-bottom: 10px;
+        .logo {
+          margin-bottom: 10px;
+          margin-left: auto;
+        }
+      }
+    }
+    .page-footer {
+      background: darken($cyan, 5%);
+    }
+  }
+}
+
+.promo-btn {
+  padding: 0 10px;
+
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  background: $red;
+
+  @include smooth-hover(background);
+  @include font-color($font-bold, $font-20, $white);
+  &:hover {
+    background: $green;
+  }
+  &:active {
+    background: $cyan;
+  }
+}
+
+.index-header {
+  margin-top: 20px;
+  margin-bottom: 50px;
+  &__item {
+    text-align: center;
+    text-transform: uppercase;
+
+    @include font-color($font-light, $font-40, $green);
+    &:last-of-type {
+      font-size: 30px;
+    }
+  }
+}
+
+// Add-edit-close link
+.add-edit {
+  display: block;
+  margin-bottom: 10px;
+
+  line-height: 40px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  background: $green;
+
+  @include smooth-hover(background);
+  @include font-color($font-medium, $font-24, $white);
+  &:hover {
+    background: $dark-green;
+  }
+  &:active {
+    background: darken($cyan, 10%);
+  }
+  i {
+    margin-right: 5px;
+  }
+}
+// Button for adding the new lines
+.add-new-line {
+  text-align: center;
+
+  @include hover-active-text($dark-green);
+  @include font-color($font-light, $font-14, $green);
+  i {
+    @include hover-active-text($red);
+  }
+}
+//Cancel and close form
+.cancel {
+  margin-bottom: 10px;
+  padding: 0 10px; //Experiment
+
+  line-height: $common-form-input-height;
+  text-decoration: none;
+
+  background: $red;
+  border-radius: 3px; //Experiment
+
+  @extend .mixin-inline-block;
+  @include smooth-hover(background);
+  @include font-color($font-medium, $font-16, $white);
+  i {
+    margin-right: 3px;
+  }
+  &:hover,
+  &:active {
+    background: $dark-red;
+  }
+}
+
+// For styling disabled elements
+.disabled {
+  opacity: 0.5;
+  * {
+    cursor: default;
+  }
+  a {
+    visibility: hidden;
+  }
+}
+// Small edit-button
+.edit {
+  cursor: pointer;
+
+  @include smooth-hover(all);
+  @include hover-active-text($dark-green);
+  @include font-color($font-light, $font-14, $green); //Not maket style, experiment
+  i {
+    margin-right: 2px; //На глаз
+  }
+  &--cancel {
+    color: $red;
+
+    @include hover-active-text(darken($red, 10%));
+  }
+}
+// Logos
+.logo {
+  display: block;
+  width: 100px;
+  height: 30px;
+
+  background: url("../images/logo.svg") no-repeat center center;
+  background-size: contain;
+}
+
+// Style for invalid inputs
+.invalid-input {
+  input[type="text"],
+  input[type="password"],
+  .Select {
+    color: $red;
+    // box-shadow: inset 0 0 0 1px $red;
+
+    border: 1px solid $red;
+
+    @include hover-active-text($red);
+    &:hover {
+      box-shadow: inset 0 0 0 1px $red;
+    }
+    &:focus {
+      color: $red;
+
+      box-shadow: inset 0 0 0 1px $red;
+    }
+  }
+  .Select {
+    input {
+      // box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
+      border-top: 1px solid $red;
+      border-bottom: 1px solid $red;
+    }
+    &:hover {
+      .Select-input {
+        & > input {
+          box-shadow: inset 0 1px 0 0 $red, inset 0 -1px 0 0 $red;
+        }
+      }
+    }
+  }
+  &.calendar {
+    box-shadow: inset 0 0 0 1px $red;
+  }
+}
+
+// Upload image link
+.upload-image {
+  i {
+    margin-right: 2px;
+  }
+  input[type="file"] {
+    display: none;
+    & + label {
+      @extend .edit;
+    }
+  }
+  label {
+    margin-right: 65px;
+
+    text-decoration: underline;
+  }
+  &__file-name {
+    white-space: nowrap;
+
+    cursor: default;
+
+    @include font-color($font-light, $font-14, $green); //Experiment
+  }
+}
+// Showing tip while clicking on the question sign
+.tip {
+  position: relative;
+  i {
+    position: relative; //Нужно только, чтобы задать элементу z-index повыше
+    z-index: 110;
+
+    margin-left: 5px; //Experiment
+
+    color: darken($cyan, 10%);
+
+    cursor: pointer;
+    &:hover {
+      color: $green;
+    }
+  }
+  &__text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    display: none;
+    width: 250px;
+    padding: 20px 12px 15px;
+
+    line-height: 1.5;
+
+    background: $white;
+    border-radius: 3px;
+
+    box-shadow: inset 0 0 0 1px $green;
+    @include font-color($font-light, $font-13, $dark-grey-text);
+  }
+  // Click shows tip
+  &:focus {
+    outline: none;
+    i {
+      color: $green;
+    }
+    .tip__text {
+      display: block;
+    }
+  }
+}
+.no-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: inset 0 0 0 1px $green;
+  @extend .mixin-image-forms;
+
+  & > * {
+    @include font-color($font-medium, $font-30, $green);
+  }
+}
+// Captcha block
+.captcha {
+  width: 185px;
+  height: 75px;
+  margin: 0 auto;
+
+  line-height: 75px;
+  text-align: center;
+
+  box-shadow: inset 0 0 0 1px $green;
+}
+
+// Warning text in the forms
+.warning-text {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding: 10px;
+
+  line-height: 1.5; //Experiment
+
+  border: 1px solid $red;
+
+  @include font-color($font-light, $font-14, $dark-grey-text);
+  i {
+    margin-right: 5px;
+
+    color: $red;
+  }
+}
+// Terms link
+.terms {
+  position: absolute;
+  bottom: 0;
+
+  text-decoration: none;
+  font-style: italic;
+
+  border-bottom: 1px dashed $dark-green;
+
+  @include hover-active-text($green);
+  @include font-color($font-light, $font-12, $dark-green);
+  &:hover {
+    border-color: $green;
+  }
+}
+.map {
+  width: 100%;
+  height: 260px;
+
+  line-height: 260px;
+  text-align: center;
+
+  box-shadow: inset 0 0 0 1px $green;
+  & > * {
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+  }
+}
+.icon {
+  &-paid {
+    color: $yellow;
+  }
+  &-in-search,
+  &-edit {
+    color: $green;
+  }
+  &-not-in-search {
+    color: $red;
+  }
+}
+
+.status {
+  &--paid {
+    &:before {
+      color: $yellow;
+
+      @include pseudo-icon("\f153");
+    }
+  }
+  &--in-search {
+    &:before {
+      color: $green;
+
+      @include pseudo-icon("\f00c");
+    }
+  }
+  &--not-in-search {
+    &:before {
+      color: $red;
+
+      @include pseudo-icon("\f00d");
+    }
+  }
+  &--paid,
+  &--in-search,
+  &--not-in-search {
+    &:before {
+      position: static;
+    }
+  }
+  &-clinic {
+    & > * {
+      width: 16px;
+      height: 16px;
+      margin: 0 auto;
+    }
+    &--inactive {
+      & > * {
+        background: url("../images/icon-status-inactive.svg");
+      }
+    }
+    &--completed {
+      & > * {
+        background: url("../images/icon-status-completed.svg");
+      }
+    }
+    &--registered {
+      & > * {
+        background: url("../images/icon-status-registered.svg");
+      }
+    }
+    &--visited {
+      & > * {
+        background: url("../images/icon-status-visited.svg");
+      }
+    }
+  }
+}

@@ -4,8 +4,8 @@ var Select = require('react-select');
 var connect = require('react-redux').connect;
 import {setClinDocsCreator, searchTypeCreator} from './actions.js'
 import Breadcrumbs from './breadcrumbs.js'
-import Header from './header.js'
-import SearchField from './searchfield.js'
+import Header from './Header.js'
+import SearchField from './SearchField.js'
 import Clinic from './clinic.js'
 import Doctor from './doctor.js'
 import ClinSimList from './similarsclins.js'
@@ -13,7 +13,7 @@ import SpecList from './rightbarspeclist.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
-import Footer from './footer.js'
+import Footer from './Footer.js'
 import PromoList from './promos.js'
 var ClinContainer = React.createClass({
 

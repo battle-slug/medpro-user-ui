@@ -1,8 +1,9 @@
 var React = require('react');
 var connect = require('react-redux').connect;
-import Counters from './counters.js'
-import SearchField from './searchfield.js'
-import Footer from './footer.js'
+import Header from './Header.js'
+import Counters from './Counters.js'
+import SearchField from './SearchField.js'
+import Footer from './Footer.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 
 require("../../sass/full.scss");
@@ -11,15 +12,24 @@ var IndexContainer = React.createClass({
     render: function () {
         var index = true;
         return (
-            <div id="div_index">
-                <Counters />
-                <div id="baloon">
-                    <SearchField index={index}
-                        {...this.props}
-                                 history={this.context.history}/>
+          <div className="container container--user">
+            <Header/>
+            <section className="main">
+              <a href="#" className="promo-btn">Promoções</a>
+              <h1 className="index-header">
+                <div className="index-header__item">
+                  Encontre o seu médico ou clínica preferida
                 </div>
-                <Footer />
-            </div>
+                <div className="index-header__item">
+                  Marque a sua consulta on-line!
+                </div>
+              </h1>
+              <SearchField index={index}
+                {...this.props} history={this.context.history}/>
+              <Counters/>
+            </section>
+            <Footer/>
+          </div>
         );
     }
 });

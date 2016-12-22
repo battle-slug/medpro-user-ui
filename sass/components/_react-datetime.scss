@@ -1,0 +1,282 @@
+// Datepicker
+
+.rdt {
+  position: relative;
+
+  color: $dark-green;
+}
+
+.rdtPicker {
+  position: absolute;
+  z-index: 99999 !important;
+
+  display: none;
+  width: 250px;
+  margin-top: 1px;
+  padding: 4px;
+
+  background: #ffffff;
+  border: 1px solid #f9f9f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.rdtOpen .rdtPicker {
+  display: block;
+}
+
+.rdtStatic .rdtPicker {
+  position: static;
+
+  box-shadow: none;
+}
+
+.rdtPicker {
+  .rdtTimeToggle {
+    display: none; //Hide time
+
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    margin: 0;
+  }
+  td,
+  th {
+    height: 28px;
+
+    text-align: center;
+  }
+  td {
+    cursor: pointer;
+    &.rdtDay:hover,
+    &.rdtToday:hover,
+    &.rdtHour:hover,
+    &.rdtMinute:hover,
+    &.rdtSecond:hover {
+      background: #eeeeee;
+      cursor: pointer;
+    }
+  }
+  .rdtTimeToggle:hover {
+    background: #eeeeee;
+    cursor: pointer;
+  }
+  td {
+    &.rdtOld,
+    &.rdtNew {
+      color: #999999;
+    }
+    &.rdtToday {
+      position: relative;
+      &:before {
+        content: "";
+        position: absolute;
+        right: 4px;
+        bottom: 4px;
+
+        display: inline-block;
+
+        border-top-color: rgba(0, 0, 0, 0.2);
+        // border-bottom: 7px solid #428bca;
+        border-bottom: 8px solid $green;
+        border-left: 8px solid transparent;
+      }
+    }
+    &.rdtActive {
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+
+      background-color: $green; //Added green bg
+      &:hover {
+        color: #ffffff;
+        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+
+        background-color: $green;
+      }
+      &.rdtToday:before {
+        border-bottom-color: #ffffff;
+      }
+    }
+    &.rdtDisabled {
+      color: #999999;
+
+      background: none;
+      cursor: not-allowed;
+      &:hover {
+        color: #999999;
+
+        background: none;
+        cursor: not-allowed;
+      }
+    }
+    span {
+      &.rdtOld {
+        color: #999999;
+      }
+      &.rdtDisabled {
+        color: #999999;
+
+        background: none;
+        cursor: not-allowed;
+        &:hover {
+          color: #999999;
+
+          background: none;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+  th {
+    border-bottom: 1px solid #f9f9f9;
+  }
+  .dow {
+    width: 14.2857%;
+
+    border-bottom: none;
+  }
+  th {
+    &.rdtSwitch {
+      width: 100px;
+    }
+    &.rdtNext,
+    &.rdtPrev {
+      font-size: 21px;
+      vertical-align: top;
+    }
+  }
+}
+
+.rdtPrev span,
+.rdtNext span {
+  display: block;
+  // This property doesn't exist
+
+  // -webkit-touch-callout: none;
+  // /* iOS Safari */
+  // -webkit-user-select: none;
+  // /* Chrome/Safari/Opera */
+  // -khtml-user-select: none;
+  // /* Konqueror */
+  // -moz-user-select: none;
+  // /* Firefox */
+  // -ms-user-select: none;
+  // /* Internet Explorer/Edge */
+  // user-select: none;
+}
+
+.rdtPicker {
+  th.rdtDisabled {
+    color: #999999;
+
+    background: none;
+    cursor: not-allowed;
+    &:hover {
+      color: #999999;
+
+      background: none;
+      cursor: not-allowed;
+    }
+  }
+  thead tr:first-child th {
+    cursor: pointer;
+    &:hover {
+      background: #eeeeee;
+    }
+  }
+  tfoot {
+    border-top: 1px solid #f9f9f9;
+  }
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    &:hover {
+      background-color: #eeeeee;
+    }
+  }
+  thead button {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+td {
+  &.rdtMonth,
+  &.rdtYear {
+    width: 25%;
+    height: 50px;
+
+    cursor: pointer;
+  }
+  &.rdtMonth:hover,
+  &.rdtYear:hover {
+    background: #eeeeee;
+  }
+}
+
+.rdtCounters {
+  display: inline-block;
+  > div {
+    float: left;
+  }
+}
+
+.rdtCounter {
+  width: 40px;
+  height: 100px;
+}
+
+.rdtCounterSeparator {
+  line-height: 100px;
+}
+
+.rdtCounter {
+  .rdtBtn {
+    display: block;
+    height: 40%;
+
+    line-height: 40px;
+
+    cursor: pointer;
+
+    -webkit-touch-callout: none;
+    // This property doesn't exist
+
+    /* iOS Safari */
+    // -webkit-user-select: none;
+    // /* Chrome/Safari/Opera */
+    // -khtml-user-select: none;
+    // /* Konqueror */
+    // -moz-user-select: none;
+    // /* Firefox */
+    // -ms-user-select: none;
+    // /* Internet Explorer/Edge */
+    // user-select: none;
+    &:hover {
+      background: #eeeeee;
+    }
+  }
+  .rdtCount {
+    height: 20%;
+
+    font-size: 1.2em;
+  }
+}
+
+.rdtMilli {
+  width: 48px;
+  padding-left: 8px;
+
+  vertical-align: middle;
+  input {
+    width: 100%;
+    margin-top: 37px;
+
+    font-size: 1.2em;
+  }
+}
+
+.rdtDayPart {
+  margin-top: 43px;
+}

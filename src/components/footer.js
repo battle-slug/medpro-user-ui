@@ -4,32 +4,52 @@ var Link = require('react-router').Link;
 var Footer = React.createClass({
     render: function () {
         return (
-
-
-            <div id="footer-container">
-                <Link to="/" className="logo"></Link>
-
-                <div className="links">
-                    <Link to="#">Sobre nos</Link> |
-                    <Link to="#">FAQ</Link> |
-                    <Link to="#">Termos e condições</Link> |
-                    <Link to="#">Programma dos parceiros</Link> |
-                    <Link to="#">Contatos</Link>
-                </div>
-
-                <div className="socials">
-                    <Link to="#"><img src="/resources/images/facebook31.svg"/></Link>
-                    <Link to="#"><img src="/resources/images/twitter21.svg"/></Link>
-                    <Link to="#"><img src="/resources/images/linkedin24.svg"/></Link>
-                    <Link to="#"><img src="/resources/images/google120.svg"/></Link>
-                </div>
-
-                <div className="copyright">All rights reserved. Copyright © 2016 - MedPRO LDA.</div>
+          <footer className="page-footer">
+            <Link to="/" className="logo"></Link>
+            <ul className="page-footer__block">
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Registar clinica</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Login</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Sobre nos</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">FAQ</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Termos e condições</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Programma dos parceiros</Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__link">Contatos</Link>
+              </li>
+            </ul>
+            <ul className="page-footer__block">
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__social page-footer__social--facebook"></Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__social page-footer__social--twitter"></Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__social page-footer__social--linkedin"></Link>
+              </li>
+              <li className="page-footer__item">
+                <Link to="#" className="page-footer__social page-footer__social--google"></Link>
+              </li>
+            </ul>
+            <div className="page-footer__block">
+              <span className="page-footer__copyright">All rights reserved. Copyright © 2016 — MedPRO LDA.</span>
             </div>
-
+          </footer>
         )
     }
 });
 
 
-module.exports = Footer
+module.exports = Footer;

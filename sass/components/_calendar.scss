@@ -1,0 +1,180 @@
+// Стили для календаря
+.calendar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: $calendar-width;
+  padding: 10px;
+
+  box-shadow: 0 0 0 1px darken($cyan, 10%);
+  // background: $white;
+
+  @include font($font-bold, $font-14);
+  // Оформление сегодняшнего дня
+  .today {
+    box-shadow: inset 0 0 0 2px darken($grey, 20%);
+  }
+  // Фон для занятого дня
+  .busy {
+    background-color: $red;
+    cursor: default;
+    &.today {
+      box-shadow: inset 0 0 0 2px darken($red, 20%);
+    }
+  }
+  // Фон для выбранного дня
+  .chosen {
+    background-color: $dark-green;
+    &.today {
+      box-shadow: inset 0 0 0 2px darken($dark-green, 10%);
+    }
+  }
+  // Дни предыдущего или следующего месяца
+  .another-month {
+    cursor: default;
+    opacity: 0.5;
+  }
+  &__title {
+    text-align: center;
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-16, $dark-green);
+    .tip {
+      text-align: left;
+      text-transform: none;
+    }
+  }
+  &-legend > span,
+  &-month,
+  &__caption {
+    color: $green;
+  }
+  &-legend > span,
+  &__caption {
+    @include font($font-light, $font-12);
+  }
+  &-month {
+    position: relative;
+
+    min-width: 40%;
+    margin: 0 auto;
+
+    line-height: 3;
+    text-align: center;
+
+    cursor: pointer;
+    &__arrow-left,
+    &__arrow-right {
+      // display: block;
+      position: absolute;
+      top: 15px; //Подгонка
+
+      width: 0;
+      height: 0;
+
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      cursor: pointer;
+    }
+    &__arrow-left {
+      left: 0;
+
+      border-right: 7px solid $green;
+    }
+    &__arrow-right {
+      right: 0;
+
+      border-left: 7px solid $green;
+    }
+  }
+  &-week {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    &__day {
+      width: $calendar-item-width;
+      height: 40px;
+      margin-bottom: ($calendar-width - 10*2 - $calendar-item-width*7)/6; //Для равномерных отступов по бокам каждого дня
+      padding-top: 40px - $font-14 - 5px; //Из высоты блока вычитаем размер шрифта и отступ снизу
+      padding-right: 5px;
+
+      text-align: right;
+      color: $white;
+
+      background: $grey;
+      cursor: pointer;
+    }
+  }
+  &__caption {
+    line-height: 3;
+    text-align: center;
+  }
+  &-times {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    &__time {
+      margin-right: ($calendar-width - 10*2 - $calendar-item-width*7)/6;
+      margin-bottom: 5px;
+      // cursor: pointer;
+      .status {
+        width: $calendar-item-width;
+        height: 15px;
+
+        background: $grey;
+        // Кривота
+        &.busy {
+          @extend .busy;
+        }
+        &.chosen {
+          @extend .chosen;
+        }
+      }
+      .period {
+        line-height: 2;
+
+        @include font-color($font-light, $font-8, $dark-grey-edit);
+      }
+    }
+  }
+  &-legend {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+
+    text-align: right;
+    span {
+      position: relative;
+
+      margin-left: 25px;
+      padding-right: 15px;
+    }
+    &__chosen {
+      color: $dark-green;
+    }
+    &__busy {
+      color: $red;
+    }
+    &__empty {
+      color: $grey;
+    }
+    span:after {
+      top: 5px;
+      right: 0;
+
+      width: 7px;
+      height: 7px;
+
+      @extend .mixin-pseudo;
+    }
+    &__chosen:after {
+      background-color: $dark-green;
+    }
+    &__busy:after {
+      background-color: $red;
+    }
+    &__empty:after {
+      background-color: $grey;
+    }
+  }
+}

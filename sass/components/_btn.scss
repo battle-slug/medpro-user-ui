@@ -1,0 +1,48 @@
+// Стили для кнопки общие
+.btn {
+  display: block;
+  max-width: 30%;
+
+  line-height: 44px;
+  color: $white;
+
+  background: $green;
+  border: 0;
+  transform: skewX(30deg);
+
+  @include smooth-hover(background);
+  @include font($font-bold, $font-19);
+  & > * {
+    display: block;
+    padding: 0 30px;
+
+    text-overflow: clip;
+
+    transform: skewX(-30deg);
+
+    @include overflow(100%);
+  }
+
+  &:hover {
+    background: $dark-green;
+  }
+  &:active {
+    background: darken($cyan, 10%);
+  }
+  &--small {
+    line-height: $common-form-input-height;
+
+    @include font($font-light, $font-14);
+  }
+  &--right {
+    margin-right: 10px;
+    margin-left: auto;
+
+    line-height: $common-form-input-height;
+
+    @include font($font-light, $font-14);
+  }
+  &--center {
+    margin: 0 auto;
+  }
+}

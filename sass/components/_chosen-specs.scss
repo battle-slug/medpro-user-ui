@@ -1,0 +1,46 @@
+// Выбранные из селектбоксов специальности или подсистемы
+// Выбранные из селектбокса значения
+.chosen-specs {
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  @include font-color($font-light, $font-12, $green);
+  &__item {
+    margin-bottom: 10px;
+    margin-left: 10px;
+    padding-right: 15px;
+    padding-left: 8px; //Подгонка
+
+    line-height: $common-form-input-height;
+
+    cursor: pointer;
+
+    box-shadow: inset 0 0 0 1px $green;
+    @include smooth-hover(all);
+    &:last-child {
+      margin-right: 0;
+    }
+    &:hover {
+      color: $red;
+
+      box-shadow: inset 0 0 0 1px $red;
+      .Select-clear-zone {
+        &:before {
+          color: $red;
+        }
+      }
+    }
+    span:not(.Select-clear-zone) {
+      padding-right: 5px;
+    }
+    .Select-clear-zone {
+      &:before {
+        top: 2px; //Experiment
+
+        color: $green;
+      }
+    }
+  }
+}

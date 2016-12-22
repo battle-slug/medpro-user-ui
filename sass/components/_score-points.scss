@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+// Style for score points
+.score-points {
+  display: flex;
+  justify-content: space-between;
+  width: 30%; //Experiment
+  & > input[type="radio"] + label {
+    display: block;
+    width: 38px;
+    min-width: 0; //Reset styles
+    height: 38px;
+
+    background: $green;
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  & > input[type="radio"]:checked ~ label {
+    background: $white;
+    border: 1px solid $green;
+  }
+  & > input[type="radio"]:checked + label {
+    background: $green;
+  }
+}
