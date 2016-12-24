@@ -38,7 +38,6 @@ IndexContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-
 var Index = connect(mapStateToProps)(IndexContainer);
 
 module.exports = Index;

@@ -27,7 +27,7 @@ background-color: $lightgreen;
 .brd-left { border-left: 1px solid $green; }
 .brd-right { border-right: 1px solid $green; }
 
-.brd-cyan { border: 1px solid $cyan; }  
+.brd-cyan { border: 1px solid $cyan; }
 .brd-cyan-top { border-top: 1px solid $cyan; }
 .brd-cyan-bottom { border-bottom: 1px solid $cyan; }
 .brd-cyan-left { border-left: 1px solid $cyan; }
@@ -334,19 +334,19 @@ body {
 	}
 }
 
-input[type="checkbox"], input[type="radio"] { display: none; }
-input[type="checkbox"] + label {
-	background: url(../images/checkbox-off.svg) no-repeat right center;
-	padding-right: 15px;
-}
-input[type="checkbox"]:checked + label { background: url(../images/checkbox-on.svg) no-repeat right center; }
-
-
-input[type="radio"] + label {
-	background: url(../images/radio-off.svg) no-repeat right center;
-	padding-right: 15px;
-}
-input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no-repeat right center; }
+// input[type="checkbox"], input[type="radio"] { display: none; }
+// input[type="checkbox"] + label {
+// 	background: url(../images/checkbox-off.svg) no-repeat right center;
+// 	padding-right: 15px;
+// }
+// input[type="checkbox"]:checked + label { background: url(../images/checkbox-on.svg) no-repeat right center; }
+//
+//
+// input[type="radio"] + label {
+// 	background: url(../images/radio-off.svg) no-repeat right center;
+// 	padding-right: 15px;
+// }
+// input[type="radio"]:checked + label { background: url(../images/radio-on.svg) no-repeat right center; }
 
 .rating-stars {
 	@include display-flex;

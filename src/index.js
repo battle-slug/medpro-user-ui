@@ -9,22 +9,20 @@ var Provider = require('react-redux').Provider;
 //var createStore = require('redux').createStore;// served from tomcat
 
 import store from './components/store.js' // uncomment when served from tomcat
-import Index from './components/index.js'
+import Index from './components/IndexPage.js'
 import Schedule from './components/schedule.js'
 import Clin from './components/clinicpage.js'
 import Doc from './components/doctorpage.js'
 import Clinics from './components/clinicssearch.js'
 import Doctors from './components/doctorssearch.js'
 import Promos from './components/promospage.js'
-import Register from './components/register.js'
+import RegisterClinicPage from './components/RegisterClinicPage.js'
 import RegistrationSuccessful from './components/registrationSuccessful.js'
 import SchedulingSuccessful from './components/schedulingSuccessful.js'
 import {fetch, loadRegionsFromServer, loadSpecialitiesFromServer} from './components/utils.js'
 import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
 window.onload = init;
-
-
 
 var initialState = {
     location: {
@@ -105,7 +103,7 @@ ReactDOM.render(
             <Route path="/schedule" component={Schedule}/>
             <Route path="/scheduling_successful" component={SchedulingSuccessful}/>
             <Route path="/promos" component={Promos}/>
-            <Route path="/register" component={Register}/>
+            <Route path="/register" component={RegisterClinicPage}/>
             <Route path="/registration_successful" component={RegistrationSuccessful}/>
         </Router>
     </Provider>,

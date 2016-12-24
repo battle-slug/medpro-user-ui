@@ -5,8 +5,7 @@ import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCrea
 import {formQuery, formUrl} from './utils.js'
 
 var Tabs = React.createClass({
-
-
+  
     handleDoctorTab: function () {
         this.props.dispatch(searchTypeCreator('doctors'))
         var url = formUrl('/search/doctors', [

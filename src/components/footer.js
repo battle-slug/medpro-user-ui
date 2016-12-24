@@ -8,7 +8,7 @@ var Footer = React.createClass({
             <Link to="/" className="logo"></Link>
             <ul className="page-footer__block">
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__link">Registar clinica</Link>
+                <Link to="/register" className="page-footer__link">Registar clinica</Link>
               </li>
               <li className="page-footer__item">
                 <Link to="#" className="page-footer__link">Login</Link>
@@ -50,6 +50,5 @@ var Footer = React.createClass({
         )
     }
 });
-
 
 module.exports = Footer;
