@@ -5,13 +5,17 @@ var moment = require('moment');
 var LeftArrow = React.createClass({
     render: function () {
 
-        return <span className="outobro_before" onClick={this.props.previous}></span>
+        return
+        /*<span className='outobro_before' onClick={this.props.previous}></span>*/
+        <span className='calendar-month__arrow-left' onClick={this.props.previous}></span>
     }
 });
 
 var LeftArrowEmpty = React.createClass({
     render: function () {
-        return <span className="outobro_before_off"></span>
+        return
+        // <span className='outobro_before_off'></span>
+        <span className='calendar-month__arrow-left invisible'></span>
     }
 });
 
@@ -27,7 +31,7 @@ var Calendar = React.createClass({
 
     getData: function (clinicId, doctorId, month, year) {
         $.ajax({
-            url: "/api/getScheduleForClinicDoctor?clinicId=" + clinicId + '&doctorId=' + doctorId + "&month=" + month + "&year=" + year,
+            url: '/api/getScheduleForClinicDoctor?clinicId=' + clinicId + '&doctorId=' + doctorId + '&month=' + month + '&year=' + year,
             dataType: 'json',
             headers: {
                 'Accept': 'application/json',
@@ -59,13 +63,13 @@ var Calendar = React.createClass({
     },
 
     previous: function () {
-        var month = this.state.month.add(-1, "M");
+        var month = this.state.month.add(-1, 'M');
         this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
 
     next: function () {
-        var month = this.state.month.add(1, "M");
+        var month = this.state.month.add(1, 'M');
         this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
         this.setState({month: month, hours: []});
     },
@@ -75,15 +79,15 @@ var Calendar = React.createClass({
     },
 
     selectHours: function (hour) {
-        var selectedDate = moment.utc(this.state.selected.format("YYYY-MM-DD")+'-'+hour.start, "YYYY-MM-DD-hh:mm");
-        var endDate = moment.utc(this.state.selected.format("YYYY-MM-DD")+'-'+hour.end, "YYYY-MM-DD-hh:mm");
+        var selectedDate = moment.utc(this.state.selected.format('YYYY-MM-DD')+'-'+hour.start, 'YYYY-MM-DD-hh:mm');
+        var endDate = moment.utc(this.state.selected.format('YYYY-MM-DD')+'-'+hour.end, 'YYYY-MM-DD-hh:mm');
         this.props.selectDate(selectedDate, endDate);
         this.setState({selectedHour: hour.start})
 
     },
 
     selectBusyHours: function (hour) {
-        var selectedDate = this.state.selected.format("YYYY-MM-DD") + '-' + hour.start;
+        var selectedDate = this.state.selected.format('YYYY-MM-DD') + '-' + hour.start;
         this.props.loadSimilars(selectedDate)
     },
 
@@ -96,13 +100,14 @@ var Calendar = React.createClass({
             leftArr = <LeftArrowEmpty />
         }
 
-        return <div id="calendar">
-            <div className="top">
+        return (
+          /*<div id='calendar'>
+            <div className='top'>
                 {leftArr}
-                <span className="outobro">{this.renderMonthLabel()}</span>
-                <span className="outobro_after" onClick={this.next}></span>
+                <span className='outobro'>{this.renderMonthLabel()}</span>
+                <span className='outobro_after' onClick={this.next}></span>
             </div>
-            <div className="days">
+            <div className='days'>
                 <DayNames />
 
                 {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
@@ -111,27 +116,55 @@ var Calendar = React.createClass({
                    selectDate={this.props.selectDate}
                    selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
 
-            <div className="legend">
-                <span className="marca">A sua marcação</span>
-                <span className="ocupado">Ocupado</span>
-                <span className="vasio">Vasio</span>
+            <div className='legend'>
+                <span className='marca'>A sua marcação</span>
+                <span className='ocupado'>Ocupado</span>
+                <span className='vasio'>Vasio</span>
             </div>
-        </div>;
+          </div>*/
+
+					<article className='calendar'>
+						<div className='calendar__title'>
+							<span>o seu calendário terá este aspeto</span>
+							<a className='tip' tabindex='0'>
+								<i className='fa fa-question-circle' aria-hidden='true'></i>
+								<span className='tip__text'>Write your tip here</span>
+							</a>
+						</div>
+						<div className='calendar-month'>
+              {leftArr}
+							<span className='calendar-month__value'>{this.renderMonthLabel()}</span>
+							<span className='calendar-month__arrow-right' onClick={this.next}></span>
+						</div>
+
+						<DayNames/>
+					  {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
+
+						<div className='calendar__caption'>Horário</div>
+            <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
+                   selectDate={this.props.selectDate}
+                   selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
+
+						<div className='calendar-legend'>
+							<span className='calendar-legend__chosen'>A sua marcação</span>
+							<span className='calendar-legend__busy'>Ocupado</span>
+							<span className='calendar-legend__empty'>Vasio</span>
+						</div>
+					</article>
+        );
     },
 
     renderWeeks: function () {
-
-
         var weeks = [],
             done = false,
-            date = this.state.month.clone().startOf("month").add("w" - 1).startOf('isoWeek'),
+            date = this.state.month.clone().startOf('month').add('w' - 1).startOf('isoWeek'),
 
             monthIndex = date.month(),
             count = 0;
         while (!done) {
             weeks.push(<Week key={date.toString()} date={date.clone()} month={this.state.month} select={this.select}
                              selected={this.state.selected} schedule={this.state.schedule}/>);
-            date.add(1, "w");
+            date.add(1, 'w');
             done = count++ > 2 && monthIndex !== date.month();
             monthIndex = date.month();
         }
@@ -140,21 +173,33 @@ var Calendar = React.createClass({
     },
 
     renderMonthLabel: function () {
-        return <span>{this.state.month.format("MMMM, YYYY")}</span>;
+        return <span>{this.state.month.format('MMMM, YYYY')}</span>;
     }
 });
 
 var DayNames = React.createClass({
     render: function () {
-        return <div className="week">
-            <div className="day sandybrown">{moment.weekdaysShort()[1]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[2]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[3]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[4]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[5]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[6]}</div>
-            <div className="day sandybrown">{moment.weekdaysShort()[0]}</div>
-        </div>;
+        return (
+          /*<div className='week'>
+              <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
+              <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
+          </div>*/
+
+          <div className='calendar-week'>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[1]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[2]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[3]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[4]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[5]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[6]}</div>
+            <div className='calendar-week__day'>{moment.weekdaysShort()[0]}</div>
+          </div>
+        );
     }
 });
 
@@ -167,21 +212,39 @@ var Times = React.createClass({
         var selected = this.props.selected;
         var hourNodes = this.props.hours.map(function (hour) {
             return (
-                hour.busy ? <div key={hour.text} className="time bred" onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-                    <div key={hour.text} className={"time" + (hour.start===selected? " greenyellow":"")}
-                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>
+                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
+                    <div key={hour.text} className={'time' + (hour.start===selected? ' greenyellow':'')}
+                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
+
+              hour.busy ?
+              <div key={hour.text}
+                   className='calendar-times__time'
+                   onClick={handleBusy.bind(null, hour)}>
+                <div className='status busy'></div>
+                <div className='period'>{hour.text}</div>
+              </div> :
+              <div key={hour.text}
+                 className='calendar-times__time'
+                 onClick={handleClick.bind(null, hour)}>
+                <div className={selectedTime==hour.start? 'status chosen':'status'}></div>
+                <div className='period'>{hour.text}</div>
+              </div>
             );
         });
 
         return (
-            <div className="times">
-                <span className="title">Horário</span>
+          /*<div className='times'>
+                <span className='title'>Horário</span>
 
-                <div className="times-container">
-                    <div className="row">
+                <div className='times-container'>
+                    <div className='row'>
                         {hourNodes}
                     </div>
                 </div>
+            </div>*/
+
+            <div className='calendar-times'>
+              {hourNodes}
             </div>
         );
     }
@@ -199,24 +262,24 @@ var Week = React.createClass({
 
         for (var i = 0; i < 7; i++) {
             var day = {
-                name: date.format("dd").substring(0, 1),
+                name: date.format('dd').substring(0, 1),
                 number: date.date(),
-                isPast: date.isBefore(new Date(), "day"),
+                isPast: date.isBefore(new Date(), 'day'),
                 isCurrentMonth: date.month() === month.month(),
-                isToday: date.isSame(new Date(), "day"),
+                isToday: date.isSame(new Date(), 'day'),
                 date: date
             };
 
             if (this.props.schedule.length == 0 || day.number > this.props.schedule.length) {
 
                 days.push(<div key={day.date.toString()}
-                               className="day red">{day.number}</div>);
+                               className='calendar-week__day busy'>{day.number}</div>);
             }
             else if
             (day.isCurrentMonth && day.isPast) {
 
                 days.push(<div key={day.date.toString()}
-                               className="day red">{day.number}</div>);
+                               className='calendar-week__day busy'>{day.number}</div>);
             }
 
             else if (this.props.schedule.length > 0) {
@@ -224,31 +287,36 @@ var Week = React.createClass({
                 if (this.props.schedule[day.number - 1].spans.length == 0 && day.isCurrentMonth) {
 
                     days.push(<div key={day.date.toString()}
-                                   className={"day red"  + (day.isToday ? " green" : "")}>{day.number}</div>);
+                                   className={'calendar-week__day busy' + (day.isToday ? ' today' : '')}>{day.number}</div>);
                 }
 
                 else if (!day.isCurrentMonth) {
                     days.push(<div key={day.date.toString()}
-                                   className="day lightgrey">{day.number}</div>);
+                                   className='calendar-week__day another-month'>{day.number}</div>);
                 }
 
                 else {
                     day.hours = this.props.schedule[day.number - 1].spans;
                     days.push(<div key={day.date.toString()}
-                                   className={"day" + (day.isToday ? " green" : "") + (day.isCurrentMonth ? "" : " lightgrey") + (day.date.isSame(this.props.selected) ? " greenyellow" : "")}
+                                   className={'calendar-week__day' + (day.isToday ? ' today' : '') + (day.isCurrentMonth ? '' : ' another-month') + (day.date.isSame(this.props.selected) ? ' chosen' : '')}
                                    onClick={this.props.select.bind(null, day)}>{day.number}</div>);
                 }
             }
 
 
             date = date.clone();
-            date.add(1, "d");
+            date.add(1, 'd');
 
         }
 
 
-        return <div className="week" key={days[0].toString()}>
-            {days}
+        return
+        /*<div className='week' key={days[0].toString()}>
+          {days}
+        </div>*/
+
+        <div className='calendar-week' key={days[0].toString()}>
+          {days}
         </div>
     }
 });

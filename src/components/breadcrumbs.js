@@ -66,16 +66,42 @@ var Breadcrumbs = React.createClass({
         ]);
         console.log("this.props.ind = ", this.props.ind)
         return (
-            <div className="breadcrumbs">
-                <Link to="/"> Home </Link> / <Link to={`/search/${this.props.searchType}`}
-                                                   query={query}
-                                                   onClick={this.handleClick}>{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
-                {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
-                <Link to={`/search/${this.props.searchType}`}
-                      query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+          <nav className="breadcrumbs">
+						<ul className="breadcrumbs__list">
+							<li className="breadcrumbs__item">
+								<Link to="/" className="breadcrumbs__link">Home</Link>
+							</li>
+							<li className="breadcrumbs__item">
+								<Link to={`/search/${this.props.searchType}`}
+                      query={query}
+                      onClick={this.handleClick}
+                      className="breadcrumbs__link">{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
+							</li>
+              <li className="breadcrumbs__item">
+								<Link to={`/search/${this.props.searchType}`}
+                      query={{speciality: this.props.specialityId}}
+                      className="breadcrumbs__link">{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+							</li>
+              <li className="breadcrumbs__item">
+								<span className="breadcrumbs__link">
                 {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
-            </div>
+                </span>
+							</li>
+						</ul>
+					</nav>
 
+          /*<div className="breadcrumbs">
+              <Link to="/"> Home </Link> /
+              <Link to={`/search/${this.props.searchType}`}
+                    query={query}
+                    onClick={this.handleClick}>
+                    {this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
+              </Link>
+              {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
+              <Link to={`/search/${this.props.searchType}`}
+                    query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+              {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+          </div>*/
         );
     }
 });

@@ -3,7 +3,7 @@ var Link = require('react-router').Link;
 var Select = require('react-select');
 var connect = require('react-redux').connect;
 import {searchTypeCreator} from './actions.js'
-import Breadcrumbs from './breadcrumbs.js'
+import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
 import Doctor from './doctor.js'
@@ -24,7 +24,7 @@ var PromosContainer = React.createClass({
 
         return (
             <div id="div_promo_pagina">
-                <Header />
+                <Header/>
                 <SearchField history={this.context.history} index={index}
                     {...this.props}/>
 

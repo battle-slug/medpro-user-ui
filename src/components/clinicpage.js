@@ -3,7 +3,7 @@ var Link = require('react-router').Link;
 var Select = require('react-select');
 var connect = require('react-redux').connect;
 import {setClinDocsCreator, searchTypeCreator} from './actions.js'
-import Breadcrumbs from './breadcrumbs.js'
+import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
 import Clinic from './clinic.js'

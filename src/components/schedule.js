@@ -1,6 +1,6 @@
 var React = require('react');
 var Link = require('react-router').Link;
-import Calendar from './calendar.js'
+import Calendar from './Calendar.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 var connect = require('react-redux').connect;
 var Select = require('react-select');

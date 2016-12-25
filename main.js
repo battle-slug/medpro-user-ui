@@ -29992,7 +29992,9 @@
 
 	    render: function render() {
 
-	        return React.createElement('span', { className: 'outobro_before', onClick: this.props.previous });
+	        return;
+	        /*<span className="outobro_before" onClick={this.props.previous}></span>*/
+	        React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previous });
 	    }
 	});
 
@@ -30000,7 +30002,9 @@
 	    displayName: 'LeftArrowEmpty',
 
 	    render: function render() {
-	        return React.createElement('span', { className: 'outobro_before_off' });
+	        return;
+	        // <span className="outobro_before_off"></span>
+	        React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
 	    }
 	});
 
@@ -30085,53 +30089,95 @@
 	            leftArr = React.createElement(LeftArrowEmpty, null);
 	        }
 
-	        return React.createElement(
-	            'div',
-	            { id: 'calendar' },
+	        return (
+	            /*<div id="calendar">
+	              <div className="top">
+	                  {leftArr}
+	                  <span className="outobro">{this.renderMonthLabel()}</span>
+	                  <span className="outobro_after" onClick={this.next}></span>
+	              </div>
+	              <div className="days">
+	                  <DayNames />
+	                    {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
+	              </div>
+	              <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
+	                     selectDate={this.props.selectDate}
+	                     selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
+	                <div className="legend">
+	                  <span className="marca">A sua marcação</span>
+	                  <span className="ocupado">Ocupado</span>
+	                  <span className="vasio">Vasio</span>
+	              </div>
+	            </div>*/
+
+	            /*New markup*/
 	            React.createElement(
-	                'div',
-	                { className: 'top' },
-	                leftArr,
+	                'article',
+	                { className: 'calendar' },
 	                React.createElement(
-	                    'span',
-	                    { className: 'outobro' },
-	                    this.renderMonthLabel()
+	                    'div',
+	                    { className: 'calendar__title' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'o seu calend\xE1rio ter\xE1 este aspeto'
+	                    ),
+	                    React.createElement(
+	                        'a',
+	                        { className: 'tip', tabindex: '0' },
+	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'tip__text' },
+	                            'Write your tip here'
+	                        )
+	                    )
 	                ),
-	                React.createElement('span', { className: 'outobro_after', onClick: this.next })
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'days' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-month' },
+	                    leftArr,
+	                    React.createElement(
+	                        'span',
+	                        { className: 'calendar-month__value' },
+	                        this.renderMonthLabel()
+	                    ),
+	                    React.createElement('span', { className: 'calendar-month__arrow-right', onClick: this.next })
+	                ),
 	                React.createElement(DayNames, null),
-	                this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()
-	            ),
-	            React.createElement(Times, { selectHours: this.selectHours, day: this.state.selected, hours: this.state.hours,
-	                selectDate: this.props.selectDate,
-	                selectBusyHours: this.selectBusyHours, selected: this.state.selectedHour }),
-	            React.createElement(
-	                'div',
-	                { className: 'legend' },
+	                this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks(),
 	                React.createElement(
-	                    'span',
-	                    { className: 'marca' },
-	                    'A sua marca\xE7\xE3o'
+	                    'div',
+	                    { className: 'calendar__caption' },
+	                    'Hor\xE1rio'
 	                ),
+	                React.createElement(Times, { selectHours: this.selectHours, day: this.state.selected, hours: this.state.hours,
+	                    selectDate: this.props.selectDate,
+	                    selectBusyHours: this.selectBusyHours, selected: this.state.selectedHour }),
 	                React.createElement(
-	                    'span',
-	                    { className: 'ocupado' },
-	                    'Ocupado'
-	                ),
-	                React.createElement(
-	                    'span',
-	                    { className: 'vasio' },
-	                    'Vasio'
+	                    'div',
+	                    { className: 'calendar-legend' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'calendar-legend__chosen' },
+	                        'A sua marca\xE7\xE3o'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'calendar-legend__busy' },
+	                        'Ocupado'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'calendar-legend__empty' },
+	                        'Vasio'
+	                    )
 	                )
 	            )
 	        );
 	    },
 
 	    renderWeeks: function renderWeeks() {
-
 	        var weeks = [],
 	            done = false,
 	            date = this.state.month.clone().startOf("month").add("w" - 1).startOf('isoWeek'),
@@ -30161,43 +30207,55 @@
 	    displayName: 'DayNames',
 
 	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'week' },
+	        return (
+	            /*<div className="week">
+	                <div className="day sandybrown">{moment.weekdaysShort()[1]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[2]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[3]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[4]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[5]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[6]}</div>
+	                <div className="day sandybrown">{moment.weekdaysShort()[0]}</div>
+	            </div>*/
+
 	            React.createElement(
 	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[1]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[2]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[3]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[4]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[5]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[6]
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'day sandybrown' },
-	                moment.weekdaysShort()[0]
+	                { className: 'calendar-week' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[1]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[2]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[3]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[4]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[5]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[6]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[0]
+	                )
 	            )
 	        );
 	    }
@@ -30212,34 +30270,51 @@
 	        var handleBusy = this.props.selectBusyHours;
 	        var selected = this.props.selected;
 	        var hourNodes = this.props.hours.map(function (hour) {
-	            return hour.busy ? React.createElement(
-	                'div',
-	                { key: hour.text, className: 'time bred', onClick: handleBusy.bind(null, hour) },
-	                hour.text
-	            ) : React.createElement(
-	                'div',
-	                { key: hour.text, className: "time" + (hour.start === selected ? " greenyellow" : ""),
-	                    onClick: handleClick.bind(null, hour) },
-	                hour.text
+	            return (
+	                /*hour.busy ? <div key={hour.text} className="time bred" onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
+	                    <div key={hour.text} className={"time" + (hour.start===selected? " greenyellow":"")}
+	                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
+
+	                hour.busy ? React.createElement(
+	                    'div',
+	                    { key: hour.text,
+	                        className: 'calendar-times__time',
+	                        onClick: handleBusy.bind(null, hour) },
+	                    React.createElement('div', { className: 'status busy' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'period' },
+	                        hour.text
+	                    )
+	                ) : React.createElement(
+	                    'div',
+	                    { key: hour.text,
+	                        className: 'calendar-times__time',
+	                        onClick: handleClick.bind(null, hour) },
+	                    React.createElement('div', { className: selectedTime == hour.start ? 'status chosen' : 'status' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'period' },
+	                        hour.text
+	                    )
+	                )
 	            );
 	        });
 
-	        return React.createElement(
-	            'div',
-	            { className: 'times' },
-	            React.createElement(
-	                'span',
-	                { className: 'title' },
-	                'Hor\xE1rio'
-	            ),
+	        return (
+	            /*<div className="times">
+	                  <span className="title">Horário</span>
+	                    <div className="times-container">
+	                      <div className="row">
+	                          {hourNodes}
+	                      </div>
+	                  </div>
+	              </div>*/
+
 	            React.createElement(
 	                'div',
-	                { className: 'times-container' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'row' },
-	                    hourNodes
-	                )
+	                { className: 'calendar-times' },
+	                hourNodes
 	            )
 	        );
 	    }
@@ -30272,7 +30347,7 @@
 	                days.push(React.createElement(
 	                    'div',
 	                    { key: day.date.toString(),
-	                        className: 'day red' },
+	                        className: 'calendar-week__day busy' },
 	                    day.number
 	                ));
 	            } else if (day.isCurrentMonth && day.isPast) {
@@ -30280,7 +30355,7 @@
 	                days.push(React.createElement(
 	                    'div',
 	                    { key: day.date.toString(),
-	                        className: 'day red' },
+	                        className: 'calendar-week__day busy' },
 	                    day.number
 	                ));
 	            } else if (this.props.schedule.length > 0) {
@@ -30290,14 +30365,14 @@
 	                    days.push(React.createElement(
 	                        'div',
 	                        { key: day.date.toString(),
-	                            className: "day red" + (day.isToday ? " green" : "") },
+	                            className: "calendar-week__day busy" + (day.isToday ? " today" : "") },
 	                        day.number
 	                    ));
 	                } else if (!day.isCurrentMonth) {
 	                    days.push(React.createElement(
 	                        'div',
 	                        { key: day.date.toString(),
-	                            className: 'day lightgrey' },
+	                            className: 'calendar-week__day another-month' },
 	                        day.number
 	                    ));
 	                } else {
@@ -30305,7 +30380,7 @@
 	                    days.push(React.createElement(
 	                        'div',
 	                        { key: day.date.toString(),
-	                            className: "day" + (day.isToday ? " green" : "") + (day.isCurrentMonth ? "" : " lightgrey") + (day.date.isSame(this.props.selected) ? " greenyellow" : ""),
+	                            className: "calendar-week__day" + (day.isToday ? " today" : "") + (day.isCurrentMonth ? "" : " another-month") + (day.date.isSame(this.props.selected) ? " chosen" : ""),
 	                            onClick: this.props.select.bind(null, day) },
 	                        day.number
 	                    ));
@@ -30316,9 +30391,14 @@
 	            date.add(1, "d");
 	        }
 
-	        return React.createElement(
+	        return;
+	        /*<div className="week" key={days[0].toString()}>
+	          {days}
+	        </div>*/
+
+	        React.createElement(
 	            'div',
-	            { className: 'week', key: days[0].toString() },
+	            { className: 'calendar-week', key: days[0].toString() },
 	            days
 	        );
 	    }
@@ -45262,9 +45342,9 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _breadcrumbs = __webpack_require__(410);
+	var _Breadcrumbs = __webpack_require__(410);
 
-	var _breadcrumbs2 = _interopRequireDefault(_breadcrumbs);
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
 	var _Header = __webpack_require__(26);
 
@@ -45391,7 +45471,7 @@
 	                React.createElement(
 	                    'div',
 	                    { className: 'info' },
-	                    React.createElement(_breadcrumbs2.default, _extends({ ind: ind }, this.props)),
+	                    React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
 	                    React.createElement(
 	                        'h1',
 	                        null,
@@ -45623,30 +45703,68 @@
 	        }]);
 	        console.log("this.props.ind = ", this.props.ind);
 	        return React.createElement(
-	            'div',
+	            'nav',
 	            { className: 'breadcrumbs' },
 	            React.createElement(
-	                Link,
-	                { to: '/' },
-	                ' Home '
-	            ),
-	            ' / ',
-	            React.createElement(
-	                Link,
-	                { to: '/search/' + this.props.searchType,
-	                    query: query,
-	                    onClick: this.handleClick },
-	                this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'
-	            ),
-	            this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ',
-	            React.createElement(
-	                Link,
-	                { to: '/search/' + this.props.searchType,
-	                    query: { speciality: this.props.specialityId } },
-	                this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName
-	            ),
-	            this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
-	        );
+	                'ul',
+	                { className: 'breadcrumbs__list' },
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/', className: 'breadcrumbs__link' },
+	                        'Home'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/search/' + this.props.searchType,
+	                            query: query,
+	                            onClick: this.handleClick,
+	                            className: 'breadcrumbs__link' },
+	                        this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/search/' + this.props.searchType,
+	                            query: { speciality: this.props.specialityId },
+	                            className: 'breadcrumbs__link' },
+	                        this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'breadcrumbs__link' },
+	                        this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
+	                    )
+	                )
+	            )
+	        )
+
+	        /*<div className="breadcrumbs">
+	            <Link to="/"> Home </Link> /
+	            <Link to={`/search/${this.props.searchType}`}
+	                  query={query}
+	                  onClick={this.handleClick}>
+	                  {this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
+	            </Link>
+	            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
+	            <Link to={`/search/${this.props.searchType}`}
+	                  query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+	            {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+	        </div>*/
+	        ;
 	    }
 	});
 
@@ -46435,9 +46553,9 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _breadcrumbs = __webpack_require__(410);
+	var _Breadcrumbs = __webpack_require__(410);
 
-	var _breadcrumbs2 = _interopRequireDefault(_breadcrumbs);
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
 	var _Header = __webpack_require__(26);
 
@@ -46503,7 +46621,7 @@
 	                React.createElement(
 	                    'div',
 	                    { className: 'info' },
-	                    React.createElement(_breadcrumbs2.default, _extends({ ind: ind }, this.props)),
+	                    React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
 	                    React.createElement(
 	                        'h1',
 	                        null,
@@ -46722,9 +46840,9 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _breadcrumbs = __webpack_require__(410);
+	var _Breadcrumbs = __webpack_require__(410);
 
-	var _breadcrumbs2 = _interopRequireDefault(_breadcrumbs);
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
 	var _Header = __webpack_require__(26);
 
@@ -46783,7 +46901,7 @@
 	                React.createElement(
 	                    'div',
 	                    { className: 'info' },
-	                    React.createElement(_breadcrumbs2.default, this.props),
+	                    React.createElement(_Breadcrumbs2.default, this.props),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'note' },
@@ -47357,9 +47475,9 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _breadcrumbs = __webpack_require__(410);
+	var _Breadcrumbs = __webpack_require__(410);
 
-	var _breadcrumbs2 = _interopRequireDefault(_breadcrumbs);
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
 	var _Header = __webpack_require__(26);
 
@@ -47423,7 +47541,7 @@
 	                React.createElement(
 	                    'div',
 	                    { className: 'info' },
-	                    React.createElement(_breadcrumbs2.default, this.props),
+	                    React.createElement(_Breadcrumbs2.default, this.props),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'note' },
@@ -47749,9 +47867,9 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _breadcrumbs = __webpack_require__(410);
+	var _Breadcrumbs = __webpack_require__(410);
 
-	var _breadcrumbs2 = _interopRequireDefault(_breadcrumbs);
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
 	var _Header = __webpack_require__(26);
 
