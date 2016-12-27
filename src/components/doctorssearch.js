@@ -6,7 +6,7 @@ import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
 import Doctor from './doctor.js'
-import SpecList from './rightbarspeclist.js'
+import SideBar from './SideBar.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import SummaryMedicos from './summarymedicos.js'
 import DoctorsList from './doctorslist.js'
@@ -47,7 +47,7 @@ var DoctorsContainer = React.createClass({
                             </div>
                         </div>
                     </div>
-                    <SpecList {...this.props}/>
+                    <SideBar {...this.props}/>
                 </div>
                 <Footer />
             </div>

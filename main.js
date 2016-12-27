@@ -29092,9 +29092,9 @@
 
 	var _mapstatetoprops = __webpack_require__(243);
 
-	var _specialitylist = __webpack_require__(408);
+	var _SpecialityList = __webpack_require__(408);
 
-	var _specialitylist2 = _interopRequireDefault(_specialitylist);
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -45360,9 +45360,9 @@
 
 	var _similarsclins2 = _interopRequireDefault(_similarsclins);
 
-	var _rightbarspeclist = __webpack_require__(416);
+	var _SideBar = __webpack_require__(416);
 
-	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
+	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _reviews = __webpack_require__(417);
 
@@ -45518,7 +45518,7 @@
 	                        )
 	                    )
 	                ),
-	                React.createElement(_rightbarspeclist2.default, this.props)
+	                React.createElement(_SideBar2.default, this.props)
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );
@@ -45770,9 +45770,9 @@
 
 	'use strict';
 
-	var _specialitylist = __webpack_require__(408);
+	var _SpecialityList = __webpack_require__(408);
 
-	var _specialitylist2 = _interopRequireDefault(_specialitylist);
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
 	var _env_variables = __webpack_require__(412);
 
@@ -45943,9 +45943,9 @@
 
 	var _doctorclinicslist2 = _interopRequireDefault(_doctorclinicslist);
 
-	var _specialitylist = __webpack_require__(408);
+	var _SpecialityList = __webpack_require__(408);
 
-	var _specialitylist2 = _interopRequireDefault(_specialitylist);
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
 	var _dispatchers = __webpack_require__(234);
 
@@ -46273,8 +46273,8 @@
 	var Link = __webpack_require__(183).Link;
 
 
-	var SpecList = React.createClass({
-	    displayName: 'SpecList',
+	var SideBar = React.createClass({
+	    displayName: 'SideBar',
 
 	    render: function render() {
 	        var specNodes = [];
@@ -46292,19 +46292,31 @@
 	        ;
 
 	        return React.createElement(
-	            'div',
-	            { className: 'specs' },
+	            'section',
+	            { className: 'main__side-block' },
 	            React.createElement(
-	                'h1',
-	                null,
-	                'Todas as especialidades'
-	            ),
-	            React.createElement(
-	                'ul',
-	                null,
-	                specNodes
+	                'div',
+	                { className: 'side-filters' },
+	                React.createElement(
+	                    'h2',
+	                    { className: 'side-filters__header' },
+	                    'Todas as especialidades'
+	                ),
+	                React.createElement(
+	                    'ul',
+	                    { className: 'side-filters__list' },
+	                    specNodes
+	                )
 	            )
-	        );
+	        )
+
+	        /*<div className='specs'>
+	          <h2>Todas as especialidades</h2>
+	          <ul>
+	            {specNodes}
+	          </ul>
+	        </div>*/
+	        ;
 	    }
 	});
 
@@ -46354,18 +46366,20 @@
 
 	        return React.createElement(
 	            'li',
-	            { onClick: this.handleClick },
+	            { onClick: this.handleClick,
+	                className: 'side-filters__item' },
 	            React.createElement(
 	                Link,
 	                { to: this.props.searchType === 'promos' ? '/promos' : '/search/' + this.props.searchType,
-	                    query: query },
+	                    query: query,
+	                    className: 'side-filters__link' },
 	                this.props.data.label
 	            )
 	        );
 	    }
 	});
 
-	module.exports = SpecList;
+	module.exports = SideBar;
 
 /***/ },
 /* 417 */
@@ -46444,9 +46458,9 @@
 
 	'use strict';
 
-	var _specialitylist = __webpack_require__(408);
+	var _SpecialityList = __webpack_require__(408);
 
-	var _specialitylist2 = _interopRequireDefault(_specialitylist);
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -46491,7 +46505,7 @@
 	                        this.props.data.name
 	                    )
 	                ),
-	                React.createElement(_specialitylist2.default, { data: this.props.data.specialities })
+	                React.createElement(_SpecialityList2.default, { data: this.props.data.specialities })
 	            ),
 	            React.createElement(
 	                'div',
@@ -46567,9 +46581,9 @@
 
 	var _similarsdocs2 = _interopRequireDefault(_similarsdocs);
 
-	var _rightbarspeclist = __webpack_require__(416);
+	var _SideBar = __webpack_require__(416);
 
-	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
+	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _reviews = __webpack_require__(417);
 
@@ -46583,9 +46597,9 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _specialitylist = __webpack_require__(408);
+	var _SpecialityList = __webpack_require__(408);
 
-	var _specialitylist2 = _interopRequireDefault(_specialitylist);
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -46683,7 +46697,7 @@
 	                        )
 	                    )
 	                ),
-	                React.createElement(_rightbarspeclist2.default, this.props)
+	                React.createElement(_SideBar2.default, this.props)
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );
@@ -46854,9 +46868,9 @@
 
 	var _summaryclinics2 = _interopRequireDefault(_summaryclinics);
 
-	var _rightbarspeclist = __webpack_require__(416);
+	var _SideBar = __webpack_require__(416);
 
-	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
+	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _mapstatetoprops = __webpack_require__(243);
 
@@ -46920,7 +46934,7 @@
 	                        )
 	                    )
 	                ),
-	                React.createElement(_rightbarspeclist2.default, this.props)
+	                React.createElement(_SideBar2.default, this.props)
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );
@@ -47544,9 +47558,9 @@
 
 	var _doctor2 = _interopRequireDefault(_doctor);
 
-	var _rightbarspeclist = __webpack_require__(416);
+	var _SideBar = __webpack_require__(416);
 
-	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
+	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _mapstatetoprops = __webpack_require__(243);
 
@@ -47619,7 +47633,7 @@
 	                        )
 	                    )
 	                ),
-	                React.createElement(_rightbarspeclist2.default, this.props)
+	                React.createElement(_SideBar2.default, this.props)
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );
@@ -47940,9 +47954,9 @@
 
 	var _similarsdocs2 = _interopRequireDefault(_similarsdocs);
 
-	var _rightbarspeclist = __webpack_require__(416);
+	var _SideBar = __webpack_require__(416);
 
-	var _rightbarspeclist2 = _interopRequireDefault(_rightbarspeclist);
+	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _reviews = __webpack_require__(417);
 
@@ -48033,7 +48047,7 @@
 	                        )
 	                    )
 	                ),
-	                React.createElement(_rightbarspeclist2.default, this.props)
+	                React.createElement(_SideBar2.default, this.props)
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );

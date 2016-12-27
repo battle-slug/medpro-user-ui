@@ -1,7 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
 import DoctorClinicsList from './doctorclinicslist.js'
-import SpecialityList from './specialitylist.js'
+import SpecialityList from './SpecialityList.js'
 import {docIndDispatcher} from './dispatchers.js'
 
 import {PIC_PATH} from './env_variables.js'

@@ -1,6 +1,6 @@
 var React = require('react');
 var Link = require('react-router').Link;
-import SpecialityList from './specialitylist.js'
+import SpecialityList from './SpecialityList.js'
 import {PIC_PATH} from './env_variables.js'
 
 var ClinMarcar = React.createClass({

@@ -3,7 +3,7 @@ var Link = require('react-router').Link;
 import {formQuery} from './utils.js'
 import {currentSpecIdCreator,specNameCreator} from './actions.js'
 
-var SpecList = React.createClass({
+var SideBar = React.createClass({
     render: function () {
         var specNodes = [];
 
@@ -19,13 +19,23 @@ var SpecList = React.createClass({
         }
         ;
 
-        return ( <div className="specs">
-            <h1>Todas as especialidades</h1>
-            <ul>
+        return (
+          <section className='main__side-block'>
+					  <div className='side-filters'>
+  						<h2 className='side-filters__header'>Todas as especialidades</h2>
+  						<ul className='side-filters__list'>
                 {specNodes}
-            </ul>
+  						</ul>
+  					</div>
+				  </section>
 
-        </div>);
+        /*<div className='specs'>
+          <h2>Todas as especialidades</h2>
+          <ul>
+            {specNodes}
+          </ul>
+        </div>*/
+      );
     }
 });
 
@@ -87,11 +97,16 @@ var Spec = React.createClass({
             ;
 
         return (
-            <li onClick={this.handleClick}><Link to={this.props.searchType==='promos'?`/promos`:`/search/${this.props.searchType}`}
-                      query={query}>{this.props.data.label}
-            </Link></li>
+          <li onClick={this.handleClick}
+              className='side-filters__item'>
+            <Link to={this.props.searchType==='promos'?`/promos`:`/search/${this.props.searchType}`}
+                  query={query}
+                  className='side-filters__link'>
+                  {this.props.data.label}
+            </Link>
+          </li>
         );
     }
 });
 
-module.exports = SpecList;
+module.exports = SideBar;

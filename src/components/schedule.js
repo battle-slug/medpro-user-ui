@@ -5,7 +5,7 @@ import {mapStateToProps} from './mapstatetoprops.js'
 var connect = require('react-redux').connect;
 var Select = require('react-select');
 var moment = require('moment');
-import SpecialityList from './specialitylist.js'
+import SpecialityList from './SpecialityList.js'
 
 var SimilarClinics = React.createClass({
     render: function () {

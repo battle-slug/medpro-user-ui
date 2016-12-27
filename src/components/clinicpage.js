@@ -9,7 +9,7 @@ import SearchField from './SearchField.js'
 import Clinic from './clinic.js'
 import Doctor from './doctor.js'
 import ClinSimList from './similarsclins.js'
-import SpecList from './rightbarspeclist.js'
+import SideBar from './SideBar.js'
 import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
@@ -133,7 +133,7 @@ var ClinContainer = React.createClass({
                             </div>
                         </div>
                     </div>
-                    <SpecList {...this.props}/>
+                    <SideBar {...this.props}/>
                 </div>
                 <Footer />
             </div>

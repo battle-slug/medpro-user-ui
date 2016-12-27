@@ -7,7 +7,7 @@ import Header from './Header.js'
 import SearchField from './SearchField.js'
 import ClinicsList from './clinicslist.js'
 import SummaryClinics from './summaryclinics.js'
-import SpecList from './rightbarspeclist.js'
+import SideBar from './SideBar.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import PageList from './PageList.js'
 import {formQuery, formUrl} from './utils.js'
@@ -49,7 +49,7 @@ var ClinicsContainer = React.createClass({
                             </div>
                         </div>
                     </div>
-                    <SpecList {...this.props}/>
+                    <SideBar {...this.props}/>
                 </div>
                 <Footer />
             </div>

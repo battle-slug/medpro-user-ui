@@ -1,7 +1,7 @@
 var React = require('react');
 var moment = require('moment');
 var Link = require('react-router').Link;
-import SpecialityList from './specialitylist.js'
+import SpecialityList from './SpecialityList.js'
 
 var PromoList = React.createClass({
     render: function () {
