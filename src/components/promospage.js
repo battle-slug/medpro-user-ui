@@ -13,7 +13,7 @@ import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
-import PageList from './pages.js'
+import PageList from './PageList.js'
 import PromoList from './promos.js'
 
 var PromosContainer = React.createClass({

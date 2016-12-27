@@ -5,7 +5,7 @@ import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCrea
 import {formQuery, formUrl} from './utils.js'
 
 var Tabs = React.createClass({
-  
+
     handleDoctorTab: function () {
         this.props.dispatch(searchTypeCreator('doctors'))
         var url = formUrl('/search/doctors', [
@@ -68,30 +68,30 @@ var Tabs = React.createClass({
     render: function () {
         return (
           <ul className="select__tabs">
-            {this.props.searchType === 'clinics' ?
-            <li className="select__tabs-item select__tabs-item--active">
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Clínicas</span>
-              </a>
-            </li> :
-            <li className="select__tabs-item" onClick={this.handleDoctorTab}>
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Clínicas</span>
-              </a>
-            </li>}
             {this.props.searchType === 'doctors' ?
             <li className="select__tabs-item select__tabs-item--active">
               <a className="select__tabs-link" href="#">
                 <span className="select__tabs-link-text">Medicos</span>
               </a>
             </li> :
-            <li className="select__tabs-item" onClick={this.handleClinicTab}>
+            <li className="select__tabs-item" onClick={this.handleDoctorTab}>
               <a className="select__tabs-link" href="#">
                 <span className="select__tabs-link-text">Medicos</span>
               </a>
             </li>}
+            {this.props.searchType === 'clinics' ?
+            <li className="select__tabs-item select__tabs-item--active">
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Clínicas</span>
+              </a>
+            </li> :
+            <li className="select__tabs-item" onClick={this.handleClinicTab}>
+              <a className="select__tabs-link" href="#">
+                <span className="select__tabs-link-text">Clínicas</span>
+              </a>
+            </li>}
           </ul>
-        )
+        );
     }
 });
 
@@ -102,8 +102,7 @@ var SearchField = React.createClass({
         searchable: React.PropTypes.bool,
     },
 
-    getInitialState()
-    {
+    getInitialState() {
         return {
             searchable: true,
             selectSpecValue: this.props.specialityId == 'all' ? undefined : this.props.specialityId,

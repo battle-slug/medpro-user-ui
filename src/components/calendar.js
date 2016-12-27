@@ -4,18 +4,19 @@ var moment = require('moment');
 
 var LeftArrow = React.createClass({
     render: function () {
-
-        return
+        return (
+          <span className='calendar-month__arrow-left' onClick={this.props.previous}></span>
+        );
         /*<span className='outobro_before' onClick={this.props.previous}></span>*/
-        <span className='calendar-month__arrow-left' onClick={this.props.previous}></span>
     }
 });
 
 var LeftArrowEmpty = React.createClass({
     render: function () {
-        return
+        return (
+          <span className='calendar-month__arrow-left invisible'></span>
+        );
         // <span className='outobro_before_off'></span>
-        <span className='calendar-month__arrow-left invisible'></span>
     }
 });
 
@@ -126,7 +127,7 @@ var Calendar = React.createClass({
 					<article className='calendar'>
 						<div className='calendar__title'>
 							<span>o seu calendário terá este aspeto</span>
-							<a className='tip' tabindex='0'>
+							<a className='tip' tabIndex='0'>
 								<i className='fa fa-question-circle' aria-hidden='true'></i>
 								<span className='tip__text'>Write your tip here</span>
 							</a>
@@ -309,15 +310,14 @@ var Week = React.createClass({
 
         }
 
-
-        return
+        return (
+          <div className='calendar-week' key={days[0].toString()}>
+            {days}
+          </div>
+        );
         /*<div className='week' key={days[0].toString()}>
           {days}
         </div>*/
-
-        <div className='calendar-week' key={days[0].toString()}>
-          {days}
-        </div>
     }
 });
 

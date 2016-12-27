@@ -25635,31 +25635,6 @@
 	        return React.createElement(
 	            'ul',
 	            { className: 'select__tabs' },
-	            this.props.searchType === 'clinics' ? React.createElement(
-	                'li',
-	                { className: 'select__tabs-item select__tabs-item--active' },
-	                React.createElement(
-	                    'a',
-	                    { className: 'select__tabs-link', href: '#' },
-	                    React.createElement(
-	                        'span',
-	                        { className: 'select__tabs-link-text' },
-	                        'Cl\xEDnicas'
-	                    )
-	                )
-	            ) : React.createElement(
-	                'li',
-	                { className: 'select__tabs-item', onClick: this.handleDoctorTab },
-	                React.createElement(
-	                    'a',
-	                    { className: 'select__tabs-link', href: '#' },
-	                    React.createElement(
-	                        'span',
-	                        { className: 'select__tabs-link-text' },
-	                        'Cl\xEDnicas'
-	                    )
-	                )
-	            ),
 	            this.props.searchType === 'doctors' ? React.createElement(
 	                'li',
 	                { className: 'select__tabs-item select__tabs-item--active' },
@@ -25674,7 +25649,7 @@
 	                )
 	            ) : React.createElement(
 	                'li',
-	                { className: 'select__tabs-item', onClick: this.handleClinicTab },
+	                { className: 'select__tabs-item', onClick: this.handleDoctorTab },
 	                React.createElement(
 	                    'a',
 	                    { className: 'select__tabs-link', href: '#' },
@@ -25682,6 +25657,31 @@
 	                        'span',
 	                        { className: 'select__tabs-link-text' },
 	                        'Medicos'
+	                    )
+	                )
+	            ),
+	            this.props.searchType === 'clinics' ? React.createElement(
+	                'li',
+	                { className: 'select__tabs-item select__tabs-item--active' },
+	                React.createElement(
+	                    'a',
+	                    { className: 'select__tabs-link', href: '#' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'select__tabs-link-text' },
+	                        'Cl\xEDnicas'
+	                    )
+	                )
+	            ) : React.createElement(
+	                'li',
+	                { className: 'select__tabs-item', onClick: this.handleClinicTab },
+	                React.createElement(
+	                    'a',
+	                    { className: 'select__tabs-link', href: '#' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'select__tabs-link-text' },
+	                        'Cl\xEDnicas'
 	                    )
 	                )
 	            )
@@ -29086,9 +29086,9 @@
 
 	'use strict';
 
-	var _calendar = __webpack_require__(297);
+	var _Calendar = __webpack_require__(297);
 
-	var _calendar2 = _interopRequireDefault(_calendar);
+	var _Calendar2 = _interopRequireDefault(_Calendar);
 
 	var _mapstatetoprops = __webpack_require__(243);
 
@@ -29804,7 +29804,7 @@
 	                    React.createElement(
 	                        'div',
 	                        { className: 'column2' },
-	                        React.createElement(_calendar2.default, { selectDate: this.selectDate,
+	                        React.createElement(_Calendar2.default, { selectDate: this.selectDate,
 	                            loadSimilars: this.loadSimilars,
 	                            doctor_id: this.props.doctor.doctor_id,
 	                            clinic_id: this.state.clinic_id,
@@ -29991,10 +29991,8 @@
 	    displayName: 'LeftArrow',
 
 	    render: function render() {
-
-	        return;
-	        /*<span className="outobro_before" onClick={this.props.previous}></span>*/
-	        React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previous });
+	        return React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previous });
+	        /*<span className='outobro_before' onClick={this.props.previous}></span>*/
 	    }
 	});
 
@@ -30002,9 +30000,8 @@
 	    displayName: 'LeftArrowEmpty',
 
 	    render: function render() {
-	        return;
-	        // <span className="outobro_before_off"></span>
-	        React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
+	        return React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
+	        // <span className='outobro_before_off'></span>
 	    }
 	});
 
@@ -30022,7 +30019,7 @@
 
 	    getData: function getData(clinicId, doctorId, month, year) {
 	        $.ajax({
-	            url: "/api/getScheduleForClinicDoctor?clinicId=" + clinicId + '&doctorId=' + doctorId + "&month=" + month + "&year=" + year,
+	            url: '/api/getScheduleForClinicDoctor?clinicId=' + clinicId + '&doctorId=' + doctorId + '&month=' + month + '&year=' + year,
 	            dataType: 'json',
 	            headers: {
 	                'Accept': 'application/json',
@@ -30053,13 +30050,13 @@
 	    },
 
 	    previous: function previous() {
-	        var month = this.state.month.add(-1, "M");
+	        var month = this.state.month.add(-1, 'M');
 	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
 	        this.setState({ month: month, hours: [] });
 	    },
 
 	    next: function next() {
-	        var month = this.state.month.add(1, "M");
+	        var month = this.state.month.add(1, 'M');
 	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
 	        this.setState({ month: month, hours: [] });
 	    },
@@ -30069,14 +30066,14 @@
 	    },
 
 	    selectHours: function selectHours(hour) {
-	        var selectedDate = moment.utc(this.state.selected.format("YYYY-MM-DD") + '-' + hour.start, "YYYY-MM-DD-hh:mm");
-	        var endDate = moment.utc(this.state.selected.format("YYYY-MM-DD") + '-' + hour.end, "YYYY-MM-DD-hh:mm");
+	        var selectedDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.start, 'YYYY-MM-DD-hh:mm');
+	        var endDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.end, 'YYYY-MM-DD-hh:mm');
 	        this.props.selectDate(selectedDate, endDate);
 	        this.setState({ selectedHour: hour.start });
 	    },
 
 	    selectBusyHours: function selectBusyHours(hour) {
-	        var selectedDate = this.state.selected.format("YYYY-MM-DD") + '-' + hour.start;
+	        var selectedDate = this.state.selected.format('YYYY-MM-DD') + '-' + hour.start;
 	        this.props.loadSimilars(selectedDate);
 	    },
 
@@ -30090,27 +30087,26 @@
 	        }
 
 	        return (
-	            /*<div id="calendar">
-	              <div className="top">
+	            /*<div id='calendar'>
+	              <div className='top'>
 	                  {leftArr}
-	                  <span className="outobro">{this.renderMonthLabel()}</span>
-	                  <span className="outobro_after" onClick={this.next}></span>
+	                  <span className='outobro'>{this.renderMonthLabel()}</span>
+	                  <span className='outobro_after' onClick={this.next}></span>
 	              </div>
-	              <div className="days">
+	              <div className='days'>
 	                  <DayNames />
 	                    {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
 	              </div>
 	              <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
 	                     selectDate={this.props.selectDate}
 	                     selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
-	                <div className="legend">
-	                  <span className="marca">A sua marcação</span>
-	                  <span className="ocupado">Ocupado</span>
-	                  <span className="vasio">Vasio</span>
+	                <div className='legend'>
+	                  <span className='marca'>A sua marcação</span>
+	                  <span className='ocupado'>Ocupado</span>
+	                  <span className='vasio'>Vasio</span>
 	              </div>
 	            </div>*/
 
-	            /*New markup*/
 	            React.createElement(
 	                'article',
 	                { className: 'calendar' },
@@ -30124,7 +30120,7 @@
 	                    ),
 	                    React.createElement(
 	                        'a',
-	                        { className: 'tip', tabindex: '0' },
+	                        { className: 'tip', tabIndex: '0' },
 	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
 	                        React.createElement(
 	                            'span',
@@ -30180,13 +30176,13 @@
 	    renderWeeks: function renderWeeks() {
 	        var weeks = [],
 	            done = false,
-	            date = this.state.month.clone().startOf("month").add("w" - 1).startOf('isoWeek'),
+	            date = this.state.month.clone().startOf('month').add('w' - 1).startOf('isoWeek'),
 	            monthIndex = date.month(),
 	            count = 0;
 	        while (!done) {
 	            weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.state.month, select: this.select,
 	                selected: this.state.selected, schedule: this.state.schedule }));
-	            date.add(1, "w");
+	            date.add(1, 'w');
 	            done = count++ > 2 && monthIndex !== date.month();
 	            monthIndex = date.month();
 	        }
@@ -30198,7 +30194,7 @@
 	        return React.createElement(
 	            'span',
 	            null,
-	            this.state.month.format("MMMM, YYYY")
+	            this.state.month.format('MMMM, YYYY')
 	        );
 	    }
 	});
@@ -30208,14 +30204,14 @@
 
 	    render: function render() {
 	        return (
-	            /*<div className="week">
-	                <div className="day sandybrown">{moment.weekdaysShort()[1]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[2]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[3]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[4]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[5]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[6]}</div>
-	                <div className="day sandybrown">{moment.weekdaysShort()[0]}</div>
+	            /*<div className='week'>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
 	            </div>*/
 
 	            React.createElement(
@@ -30271,8 +30267,8 @@
 	        var selected = this.props.selected;
 	        var hourNodes = this.props.hours.map(function (hour) {
 	            return (
-	                /*hour.busy ? <div key={hour.text} className="time bred" onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-	                    <div key={hour.text} className={"time" + (hour.start===selected? " greenyellow":"")}
+	                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
+	                    <div key={hour.text} className={'time' + (hour.start===selected? ' greenyellow':'')}
 	                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
 
 	                hour.busy ? React.createElement(
@@ -30302,10 +30298,10 @@
 	        });
 
 	        return (
-	            /*<div className="times">
-	                  <span className="title">Horário</span>
-	                    <div className="times-container">
-	                      <div className="row">
+	            /*<div className='times'>
+	                  <span className='title'>Horário</span>
+	                    <div className='times-container'>
+	                      <div className='row'>
 	                          {hourNodes}
 	                      </div>
 	                  </div>
@@ -30334,11 +30330,11 @@
 
 	        for (var i = 0; i < 7; i++) {
 	            var day = {
-	                name: date.format("dd").substring(0, 1),
+	                name: date.format('dd').substring(0, 1),
 	                number: date.date(),
-	                isPast: date.isBefore(new Date(), "day"),
+	                isPast: date.isBefore(new Date(), 'day'),
 	                isCurrentMonth: date.month() === month.month(),
-	                isToday: date.isSame(new Date(), "day"),
+	                isToday: date.isSame(new Date(), 'day'),
 	                date: date
 	            };
 
@@ -30365,7 +30361,7 @@
 	                    days.push(React.createElement(
 	                        'div',
 	                        { key: day.date.toString(),
-	                            className: "calendar-week__day busy" + (day.isToday ? " today" : "") },
+	                            className: 'calendar-week__day busy' + (day.isToday ? ' today' : '') },
 	                        day.number
 	                    ));
 	                } else if (!day.isCurrentMonth) {
@@ -30380,7 +30376,7 @@
 	                    days.push(React.createElement(
 	                        'div',
 	                        { key: day.date.toString(),
-	                            className: "calendar-week__day" + (day.isToday ? " today" : "") + (day.isCurrentMonth ? "" : " another-month") + (day.date.isSame(this.props.selected) ? " chosen" : ""),
+	                            className: 'calendar-week__day' + (day.isToday ? ' today' : '') + (day.isCurrentMonth ? '' : ' another-month') + (day.date.isSame(this.props.selected) ? ' chosen' : ''),
 	                            onClick: this.props.select.bind(null, day) },
 	                        day.number
 	                    ));
@@ -30388,19 +30384,17 @@
 	            }
 
 	            date = date.clone();
-	            date.add(1, "d");
+	            date.add(1, 'd');
 	        }
 
-	        return;
-	        /*<div className="week" key={days[0].toString()}>
-	          {days}
-	        </div>*/
-
-	        React.createElement(
+	        return React.createElement(
 	            'div',
 	            { className: 'calendar-week', key: days[0].toString() },
 	            days
 	        );
+	        /*<div className='week' key={days[0].toString()}>
+	          {days}
+	        </div>*/
 	    }
 	});
 
@@ -46866,9 +46860,9 @@
 
 	var _mapstatetoprops = __webpack_require__(243);
 
-	var _pages = __webpack_require__(425);
+	var _PageList = __webpack_require__(425);
 
-	var _pages2 = _interopRequireDefault(_pages);
+	var _PageList2 = _interopRequireDefault(_PageList);
 
 	var _utils = __webpack_require__(233);
 
@@ -46917,7 +46911,7 @@
 	                    React.createElement(
 	                        'div',
 	                        { className: 'main-footer' },
-	                        React.createElement(_pages2.default, _extends({ entities: this.props.clinics
+	                        React.createElement(_PageList2.default, _extends({ entities: this.props.clinics
 	                        }, this.props)),
 	                        React.createElement(
 	                            'div',
@@ -47192,45 +47186,57 @@
 	    if (maxPage > 1) {
 
 	        if (currentPage > 1) {
-	            pages.push(new page("first", "first", 1, {
+	            /*pages.push(new page('first', 'first', 1, {
 	                to: pathname,
-
-	                query: searchType == 'doctors' ? (0, _utils.formQuery)([{
-	                    name: 'speciality',
-	                    value: specialityId
-	                }, {
-	                    name: 'region',
-	                    value: regionId
-	                }, {
-	                    name: 'kids',
-	                    value: kids
-	                }, {
-	                    name: 'home',
-	                    value: home
-	                }, {
-	                    name: 'page',
-	                    value: 1
-	                }, {
-	                    name: 'orderBy',
-	                    value: orderBy
-	                }]) : (0, _utils.formQuery)([{
-	                    name: 'speciality',
-	                    value: specialityId
-	                }, {
-	                    name: 'region',
-	                    value: regionId
-	                }, {
-	                    name: 'network',
-	                    value: network
-	                }, {
-	                    name: 'page',
-	                    value: 1
-	                }, {
-	                    name: 'orderBy',
-	                    value: orderBy
-	                }])
-	            }));
-	            pages.push(new page("previous", "prev", currentPage - 1, {
+	                  query: (searchType == 'doctors') ? formQuery([
+	                    {
+	                        name: 'speciality',
+	                        value: specialityId
+	                    },
+	                    {
+	                        name: 'region',
+	                        value: regionId
+	                    },
+	                    {
+	                        name: 'kids',
+	                        value: kids
+	                    },
+	                    {
+	                        name: 'home',
+	                        value: home
+	                    },
+	                    {
+	                        name: 'page',
+	                        value: 1
+	                    },
+	                    {
+	                        name: 'orderBy',
+	                        value: orderBy
+	                    },
+	                ]) : formQuery([
+	                    {
+	                        name: 'speciality',
+	                        value: specialityId
+	                    },
+	                    {
+	                        name: 'region',
+	                        value: regionId
+	                    },
+	                    {
+	                        name: 'network',
+	                        value: network
+	                    },
+	                    {
+	                        name: 'page',
+	                        value: 1
+	                    },
+	                    {
+	                        name: 'orderBy',
+	                        value: orderBy
+	                    },
+	                ])
+	            }));*/
+	            pages.push(new page('Página anterior', 'page-nav__switch-page page-nav__switch-page--prev', currentPage - 1, {
 	                to: pathname,
 
 	                query: searchType == 'doctors' ? (0, _utils.formQuery)([{
@@ -47272,7 +47278,7 @@
 
 	        for (var i = currentPage - 3; i < currentPage + 4; i++) {
 	            if (i > 0 && i <= maxPage && i != currentPage) {
-	                pages.push(new page(i, "page", i, {
+	                pages.push(new page(i, 'page-nav__item', i, {
 	                    to: pathname,
 	                    query: searchType == 'doctors' ? (0, _utils.formQuery)([{
 	                        name: 'speciality',
@@ -47311,7 +47317,7 @@
 	                }));
 	            }
 	            if (i == currentPage) {
-	                pages.push(new page(i, "page current", i, {
+	                pages.push(new page(i, 'page-nav__item page-nav__item--active', i, {
 	                    to: pathname,
 	                    query: searchType == 'doctors' ? (0, _utils.formQuery)([{
 	                        name: 'speciality',
@@ -47352,7 +47358,7 @@
 	        }
 
 	        if (currentPage < maxPage) {
-	            pages.push(new page("next", "next", currentPage + 1, {
+	            pages.push(new page('...', 'page-nav__item page-nav__item--skip', currentPage + 1, {
 	                to: pathname,
 	                query: searchType == 'doctors' ? (0, _utils.formQuery)([{
 	                    name: 'speciality',
@@ -47389,7 +47395,7 @@
 	                    value: orderBy
 	                }])
 	            }));
-	            pages.push(new page("last", "last", maxPage, {
+	            pages.push(new page('Página seguinte', 'page-nav__switch-page page-nav__switch-page--next', maxPage, {
 	                to: pathname,
 	                query: searchType == 'doctors' ? (0, _utils.formQuery)([{
 	                    name: 'speciality',
@@ -47436,16 +47442,59 @@
 	    displayName: 'PageList',
 
 	    render: function render() {
-	        console.log("PageList ", this.props.location.data.pathname);
+	        console.log('PageList ', this.props.location.data.pathname);
 	        var data = Pagination(this.props.searchType, this.props.specialityId, this.props.regionId, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.data.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
 	        var pageNodes = data.map(function (page) {
 	            return React.createElement(Page, { key: page.pageValue + page.pageText, data: page });
 	        });
 
-	        return React.createElement(
-	            'div',
-	            { className: 'pagination' },
-	            pageNodes
+	        return (
+	            /*<div className='pagination'>
+	              {pageNodes}
+	            </div>*/
+
+	            React.createElement(
+	                'ul',
+	                { className: 'page-nav' },
+	                pageNodes
+	            )
+
+	            /*<ul className='page-nav'>
+	            <li className='page-nav__switch-page page-nav__switch-page--prev'>
+	            <a>Página anterior</a>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>1</a>
+	            </li>
+	            <li className='page-nav__item page-nav__item--skip'>
+	            <span>...</span>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>6</a>
+	            </li>
+	            <li className='page-nav__item page-nav__item--active'>
+	            <a>7</a>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>8</a>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>9</a>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>10</a>
+	            </li>
+	            <li className='page-nav__item page-nav__item--skip'>
+	            <span>...</span>
+	            </li>
+	            <li className='page-nav__item'>
+	            <a>12</a>
+	            </li>
+	            <li className='page-nav__switch-page page-nav__switch-page--next'>
+	            <a>Página seguinte</a>
+	            </li>
+	            </ul>*/
+
 	        );
 	    }
 	});
@@ -47455,10 +47504,14 @@
 
 	    render: function render() {
 	        return React.createElement(
-	            Link,
-	            { to: '' + this.props.data.url.to, query: this.props.data.url.query,
-	                className: this.props.data.pageClassName },
-	            this.props.data.pageText
+	            'li',
+	            { className: this.props.data.pageClassName },
+	            React.createElement(
+	                Link,
+	                { to: '' + this.props.data.url.to,
+	                    query: this.props.data.url.query },
+	                this.props.data.pageText
+	            )
 	        );
 	    }
 	});
@@ -47505,9 +47558,9 @@
 
 	var _doctorslist2 = _interopRequireDefault(_doctorslist);
 
-	var _pages = __webpack_require__(425);
+	var _PageList = __webpack_require__(425);
 
-	var _pages2 = _interopRequireDefault(_pages);
+	var _PageList2 = _interopRequireDefault(_PageList);
 
 	var _utils = __webpack_require__(233);
 
@@ -47557,7 +47610,7 @@
 	                    React.createElement(
 	                        'div',
 	                        { className: 'main-footer' },
-	                        React.createElement(_pages2.default, _extends({ entities: this.props.doctors
+	                        React.createElement(_PageList2.default, _extends({ entities: this.props.doctors
 	                        }, this.props)),
 	                        React.createElement(
 	                            'div',
@@ -47903,9 +47956,9 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _pages = __webpack_require__(425);
+	var _PageList = __webpack_require__(425);
 
-	var _pages2 = _interopRequireDefault(_pages);
+	var _PageList2 = _interopRequireDefault(_PageList);
 
 	var _promos = __webpack_require__(418);
 
@@ -47971,7 +48024,7 @@
 	                    React.createElement(
 	                        'div',
 	                        { className: 'main-footer' },
-	                        React.createElement(_pages2.default, _extends({ entities: this.props.promos
+	                        React.createElement(_PageList2.default, _extends({ entities: this.props.promos
 	                        }, this.props)),
 	                        React.createElement(
 	                            'div',

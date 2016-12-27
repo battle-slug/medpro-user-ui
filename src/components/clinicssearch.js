@@ -9,7 +9,7 @@ import ClinicsList from './clinicslist.js'
 import SummaryClinics from './summaryclinics.js'
 import SpecList from './rightbarspeclist.js'
 import {mapStateToProps} from './mapstatetoprops.js'
-import PageList from './pages.js'
+import PageList from './PageList.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
 
