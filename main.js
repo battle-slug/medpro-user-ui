@@ -45352,9 +45352,9 @@
 
 	var _clinic2 = _interopRequireDefault(_clinic);
 
-	var _doctor = __webpack_require__(413);
+	var _Doctor = __webpack_require__(413);
 
-	var _doctor2 = _interopRequireDefault(_doctor);
+	var _Doctor2 = _interopRequireDefault(_Doctor);
 
 	var _similarsclins = __webpack_require__(415);
 
@@ -45598,7 +45598,7 @@
 	    render: function render() {
 	        var ind = 'clin';
 	        var docNodes = this.props.clindocs.map(function (doc) {
-	            return React.createElement(_doctor2.default, { key: doc.doctor_id, data: doc, ind: ind });
+	            return React.createElement(_Doctor2.default, { key: doc.doctor_id, data: doc, ind: ind });
 	        });
 	        return React.createElement(
 	            'div',
@@ -45740,7 +45740,7 @@
 	                    React.createElement(
 	                        'span',
 	                        { className: 'breadcrumbs__link' },
-	                        this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
+	                        this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
 	                    )
 	                )
 	            )
@@ -45756,7 +45756,7 @@
 	            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
 	            <Link to={`/search/${this.props.searchType}`}
 	                  query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
-	            {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+	            {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
 	        </div>*/
 	        ;
 	    }
@@ -45966,124 +45966,170 @@
 	    },
 
 	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'person' },
+	        return (
+	            /*<div className="person">
+	                <div className="photo_container">
+	                    {this.props.ind === 'isDoctorPage' ?
+	                    <img src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
+	                        <Link to={`/doctors/${this.props.data.doctor_id}`}><img
+	                            src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
+	                            className="photo_circular"/></Link>}
+	                        <div>esperiençia</div>
+	                    <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
+	                    </div>
+	                </div>
+	                  <div className="info_container">
+	                    <div className="ratings">
+	                        <div className="name">
+	                            {this.props.ind === 'isDoctorPage' ? null :
+	                                <Link to={`/doctors/${this.props.data.doctor_id}`}>
+	                                    <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
+	                              {this.props.ind === 'isDoctorPage' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
+	                        </div>
+	                        <div className="rating">
+	                            <div className="title">Rating</div>
+	                            <div className="value">{this.props.data.rating}</div>
+	                            <div className="total">/10</div>
+	                        </div>
+	                        <div className="aval">
+	                            <div className="title">Avaliações</div>
+	                            <div className="value">{this.props.data.reviewsNumber}</div>
+	                        </div>
+	                    </div>
+	                    <div className="descr">{this.props.data.description}</div>
+	                        <div className="buttons">
+	                            <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
+	                          /*<div className="price">
+	                            <div
+	                                className="title">{this.props.data.price == null || this.props.ind  === 'isDoctorPage' ? null : 'Preço: '}</div>
+	                            <div className="value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
+	                        </div>
+	                    </div>
+	                      {this.props.ind ==='clin' ? null :
+	                        <DoctorClinicsList data={this.props.data.clinics}
+	                                           doctor={this.props.data}/>}
+	                </div>
+	            </div>*/
+
 	            React.createElement(
-	                'div',
-	                { className: 'photo_container' },
-	                this.props.ind === 'doc' ? React.createElement('img', {
-	                    src: '/resources/pics/' + this.props.data.image + '.png', className: 'photo_circular' }) : React.createElement(
-	                    Link,
-	                    { to: '/doctors/' + this.props.data.doctor_id },
-	                    React.createElement('img', {
-	                        src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png',
-	                        className: 'photo_circular' })
+	                'article',
+	                { className: 'doctor__item' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__image' },
+	                    this.props.ind === 'isDoctorPage' ? React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', width: '115', height: '115', alt: 'Doctor\'s name' }) : React.createElement(
+	                        Link,
+	                        { to: '/doctors/' + this.props.data.doctor_id },
+	                        React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png',
+	                            width: '115', height: '115', alt: 'Doctor\'s name' })
+	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    null,
-	                    'esperien\xE7ia'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    null,
-	                    ' ',
-	                    new Date().getFullYear() - this.props.data.startedWorking,
-	                    ' anos'
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'info_container' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'ratings' },
-	                    React.createElement(
+	                    { className: 'doctor__block' },
+	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
 	                        'div',
-	                        { className: 'name' },
-	                        this.props.ind === 'doc' ? null : React.createElement(
-	                            Link,
-	                            { to: '/doctors/' + this.props.data.doctor_id },
+	                        { className: 'doctor__title' },
+	                        React.createElement(
+	                            'h2',
+	                            { className: 'doctor__name' },
 	                            React.createElement(
-	                                'h1',
-	                                null,
+	                                Link,
+	                                { to: '/doctors/' + this.props.data.doctor_id },
 	                                this.props.data.firstName,
 	                                ' ',
 	                                this.props.data.lastName
 	                            )
 	                        ),
-	                        this.props.ind === 'doc' ? null : React.createElement(
-	                            'h2',
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating' },
+	                            React.createElement(
+	                                'div',
+	                                { className: 'rating__block' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__name' },
+	                                    'Rating'
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__value' },
+	                                    this.props.data.rating
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__overall' },
+	                                    '5'
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'div',
+	                                { className: 'rating__block' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__name' },
+	                                    'Avalia\xE7\xF5es'
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__value' },
+	                                    this.props.data.reviewsNumber
+	                                )
+	                            )
+	                        )
+	                    ),
+	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
+	                        'div',
+	                        { className: 'doctor__specs' },
+	                        this.props.data.specialitiesInString
+	                    ),
+	                    React.createElement(
+	                        'p',
+	                        { className: 'doctor__describe' },
+	                        this.props.data.description
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__additional doctor__additional--experience' },
+	                        React.createElement(
+	                            'span',
 	                            null,
-	                            this.props.data.specialitiesInString
+	                            'Esperi\xEAncia'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__additional-value' },
+	                            new Date().getFullYear() - this.props.data.startedWorking,
+	                            ' anos'
 	                        )
 	                    ),
 	                    React.createElement(
 	                        'div',
-	                        { className: 'rating' },
+	                        { className: 'doctor__additional' },
 	                        React.createElement(
-	                            'div',
-	                            { className: 'title' },
-	                            'Rating'
+	                            'span',
+	                            null,
+	                            'Pre\xE7o'
 	                        ),
 	                        React.createElement(
-	                            'div',
-	                            { className: 'value' },
-	                            this.props.data.rating
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'total' },
-	                            '/10'
+	                            'span',
+	                            { className: 'doctor__additional-value' },
+	                            this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
 	                        )
 	                    ),
+	                    this.props.ind === 'clin' ? null : React.createElement(_doctorclinicslist2.default, { data: this.props.data.clinics,
+	                        doctor: this.props.data }),
 	                    React.createElement(
-	                        'div',
-	                        { className: 'aval' },
+	                        'button',
+	                        { type: 'button', className: 'btn btn--center btn--small', onClick: this.handleSchedule },
 	                        React.createElement(
-	                            'div',
-	                            { className: 'title' },
-	                            'Avalia\xE7\xF5es'
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'value' },
-	                            this.props.data.reviewsNumber
+	                            Link,
+	                            { to: '/schedule', style: { textDecoration: 'none', color: 'white' } },
+	                            'Marcar consulta'
 	                        )
 	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'descr' },
-	                    this.props.data.description
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'buttons' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/schedule', className: 'button', onClick: this.handleSchedule },
-	                        'Marcar consulta'
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'price' },
-	                        React.createElement(
-	                            'div',
-	                            {
-	                                className: 'title' },
-	                            this.props.data.price == null || this.props.ind === 'doc' ? null : 'Preço: '
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            {
-	                                className: 'value' },
-	                            this.props.data.price != null && this.props.ind != 'doc' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'doc' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
-	                        )
-	                    )
-	                ),
-	                this.props.ind === 'clin' ? null : React.createElement(_doctorclinicslist2.default, { data: this.props.data.clinics, doctor: this.props.data })
+	                )
 	            )
 	        );
 	    }
@@ -46109,12 +46155,13 @@
 	        var clinicNodes = this.props.data.map(function (clinic) {
 	            return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
 	        });
-	        return React.createElement(
-	            'div',
-	            { className: 'list' },
-	            ' ',
-	            clinicNodes,
-	            ' '
+	        return (
+	            /*<div className="list">  </div>*/
+	            React.createElement(
+	                'ul',
+	                { className: 'doctor__clinics-list' },
+	                clinicNodes
+	            )
 	        );
 	    }
 	});
@@ -46124,47 +46171,67 @@
 
 
 	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { className: 'row' },
+	        return (
+
+	            /*<div className="row">
+	                <Link
+	                    to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
+	                  <div>{this.props.data.address}</div>
+	                <div className="price">Price: {this.props.data.price.toFixed(2)} &euro;</div>
+	                <div>
+	                    <input type="checkbox"
+	                           id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}></input><label
+	                    htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}>(click to show
+	                    map)</label>
+	                      <div className="map brd">
+	                        <iframe
+	                            width="520"
+	                            height="250"
+	                            frameBorder="0" style={{border:0}}
+	                            src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+	                            allowFullScreen>
+	                        </iframe>
+	                    </div>
+	                </div>
+	            </div>*/
+
 	            React.createElement(
-	                Link,
-	                {
-	                    to: '/clinics/' + this.props.data.id.clinic_id },
-	                this.props.data.commercial_name
-	            ),
-	            React.createElement(
-	                'div',
-	                null,
-	                this.props.data.address
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'price' },
-	                'Price: ',
-	                this.props.data.price.toFixed(2),
-	                ' \u20AC'
-	            ),
-	            React.createElement(
-	                'div',
-	                null,
-	                React.createElement('input', { type: 'checkbox',
-	                    id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id }),
-	                React.createElement(
-	                    'label',
-	                    {
-	                        htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id },
-	                    '(click to show map)'
-	                ),
+	                'li',
+	                { className: 'doctor__clinics-list-item' },
 	                React.createElement(
 	                    'div',
-	                    { className: 'map brd' },
-	                    React.createElement('iframe', {
-	                        width: '520',
-	                        height: '250',
-	                        frameBorder: '0', style: { border: 0 },
-	                        src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
-	                        allowFullScreen: true })
+	                    { className: 'doctor__contacts' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__contacts-clinic' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.id.clinic_id },
+	                            this.props.data.commercial_name
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__contacts-item' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-title' },
+	                            'Address'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-data' },
+	                            this.props.data.address
+	                        ),
+	                        React.createElement('input', { type: 'checkbox', id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-input show-input--map' }),
+	                        React.createElement('label', { htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-label show-label--map' }),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'map' },
+	                            React.createElement('iframe', { width: '540', height: '450', style: { border: 0 }, allowfullscreen: true,
+	                                src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622' })
+	                        )
+	                    )
 	                )
 	            )
 	        );
@@ -46573,9 +46640,9 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _doctor = __webpack_require__(413);
+	var _Doctor = __webpack_require__(413);
 
-	var _doctor2 = _interopRequireDefault(_doctor);
+	var _Doctor2 = _interopRequireDefault(_Doctor);
 
 	var _similarsdocs = __webpack_require__(420);
 
@@ -46614,7 +46681,7 @@
 
 	    render: function render() {
 	        var index = false;
-	        var ind = 'doc';
+	        var ind = 'isDoctorPage';
 	        console.log("Doctor is ", this.props.doctor);
 
 	        return React.createElement(
@@ -46642,7 +46709,7 @@
 	                        null,
 	                        this.props.doctor.specialitiesInString
 	                    ),
-	                    React.createElement(_doctor2.default, { ind: ind, data: this.props.doctor }),
+	                    React.createElement(_Doctor2.default, { ind: ind, data: this.props.doctor }),
 	                    React.createElement(
 	                        'div',
 	                        { className: 'especialidades brd-cyan-top' },
@@ -47554,9 +47621,9 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _doctor = __webpack_require__(413);
+	var _Doctor = __webpack_require__(413);
 
-	var _doctor2 = _interopRequireDefault(_doctor);
+	var _Doctor2 = _interopRequireDefault(_Doctor);
 
 	var _SideBar = __webpack_require__(416);
 
@@ -47897,9 +47964,9 @@
 
 	'use strict';
 
-	var _doctor = __webpack_require__(413);
+	var _Doctor = __webpack_require__(413);
 
-	var _doctor2 = _interopRequireDefault(_doctor);
+	var _Doctor2 = _interopRequireDefault(_Doctor);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -47911,12 +47978,16 @@
 
 	    render: function render() {
 	        var doctorNodes = this.props.data.map(function (doctor) {
-	            return React.createElement(_doctor2.default, { key: doctor.doctor_id, data: doctor });
+	            return React.createElement(
+	                'li',
+	                { key: doctor.doctor_id },
+	                React.createElement(_Doctor2.default, { data: doctor })
+	            );
 	        });
 
 	        return React.createElement(
-	            'div',
-	            null,
+	            'ul',
+	            { className: 'doctor doctor--user' },
 	            doctorNodes
 	        );
 	    }
@@ -47946,9 +48017,9 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _doctor = __webpack_require__(413);
+	var _Doctor = __webpack_require__(413);
 
-	var _doctor2 = _interopRequireDefault(_doctor);
+	var _Doctor2 = _interopRequireDefault(_Doctor);
 
 	var _similarsdocs = __webpack_require__(420);
 

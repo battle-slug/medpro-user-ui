@@ -10,7 +10,10 @@ var DoctorClinicsList = React.createClass({
                 <DoctorClinic key={clinic.id.clinic_id} data={clinic}/>
             );
         });
-        return <div className="list"> {clinicNodes} </div>;
+        return (
+          /*<div className="list">  </div>*/
+          <ul className="doctor__clinics-list">{clinicNodes}</ul>
+        );
     }
 });
 
@@ -19,7 +22,7 @@ var DoctorClinic = React.createClass({
     render: function () {
         return (
 
-            <div className="row">
+            /*<div className="row">
                 <Link
                     to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
 
@@ -41,7 +44,25 @@ var DoctorClinic = React.createClass({
                         </iframe>
                     </div>
                 </div>
-            </div>
+            </div>*/
+
+            <li className="doctor__clinics-list-item">
+              <div className="doctor__contacts">
+                <div className="doctor__contacts-clinic">
+                  <Link to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
+                </div>
+                <div className="doctor__contacts-item">
+                  <span className="doctor__contacts-title">Address</span>
+                  <span className="doctor__contacts-data">{this.props.data.address}</span>
+                  <input type="checkbox" id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id} className="show-input show-input--map"/>
+                  <label htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id} className="show-label show-label--map"></label>
+                  <div className="map">
+                    <iframe width="540" height="450" style={{border: 0}} allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622"></iframe>
+                  </div>
+                </div>
+              </div>
+            </li>
         );
     }
 });

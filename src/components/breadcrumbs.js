@@ -84,7 +84,7 @@ var Breadcrumbs = React.createClass({
 							</li>
               <li className="breadcrumbs__item">
 								<span className="breadcrumbs__link">
-                {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+                {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
                 </span>
 							</li>
 						</ul>
@@ -100,7 +100,7 @@ var Breadcrumbs = React.createClass({
               {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
               <Link to={`/search/${this.props.searchType}`}
                     query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
-              {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'doc' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+              {this.props.ind === 'clin' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
           </div>*/
         );
     }

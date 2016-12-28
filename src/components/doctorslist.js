@@ -1,17 +1,19 @@
 var React = require('react');
-import Doctor from './doctor.js'
+import Doctor from './Doctor.js'
 
 var DoctorsList = React.createClass({
     render: function () {
         var doctorNodes = this.props.data.map(function (doctor) {
             return (
-                <Doctor key={doctor.doctor_id} data={doctor}>
+              <li key={doctor.doctor_id}>
+                <Doctor data={doctor}>
                 </Doctor>
+              </li>
             );
         });
 
         return (
-            <div>{doctorNodes}</div>
+            <ul className="doctor doctor--user">{doctorNodes}</ul>
         );
     }
 });

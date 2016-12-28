@@ -14,10 +14,10 @@ var Doctor = React.createClass({
 
     render: function () {
         return (
-            <div className="person">
+            /*<div className="person">
                 <div className="photo_container">
-                    {this.props.ind === 'doc' ? <img
-                        src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
+                    {this.props.ind === 'isDoctorPage' ?
+                    <img src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
                         <Link to={`/doctors/${this.props.data.doctor_id}`}><img
                             src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
                             className="photo_circular"/></Link>}
@@ -31,11 +31,11 @@ var Doctor = React.createClass({
                 <div className="info_container">
                     <div className="ratings">
                         <div className="name">
-                            {this.props.ind === 'doc' ? null :
+                            {this.props.ind === 'isDoctorPage' ? null :
                                 <Link to={`/doctors/${this.props.data.doctor_id}`}>
                                     <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
 
-                            {this.props.ind === 'doc' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
+                            {this.props.ind === 'isDoctorPage' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
                         </div>
                         <div className="rating">
                             <div className="title">Rating</div>
@@ -55,18 +55,71 @@ var Doctor = React.createClass({
 
                         <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
 
-                        <div className="price">
+                        /*<div className="price">
                             <div
-                                className="title">{this.props.data.price == null || this.props.ind  === 'doc' ? null : 'Preço: '}</div>
-                            <div
-                                className="value">{this.props.data.price != null && this.props.ind != 'doc' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='doc' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
+                                className="title">{this.props.data.price == null || this.props.ind  === 'isDoctorPage' ? null : 'Preço: '}</div>
+                            <div className="value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
                         </div>
                     </div>
 
                     {this.props.ind ==='clin' ? null :
-                        <DoctorClinicsList data={this.props.data.clinics} doctor={this.props.data}/>}
+                        <DoctorClinicsList data={this.props.data.clinics}
+                                           doctor={this.props.data}/>}
                 </div>
-            </div>
+            </div>*/
+
+            <article className="doctor__item">
+							<div className="doctor__image">
+                {this.props.ind === 'isDoctorPage' ?
+                <img src={'/resources/pics/' + this.props.data.image + '.png'} width="115" height="115" alt="Doctor's name"/> :
+                <Link to={`/doctors/${this.props.data.doctor_id}`}>
+                  <img src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
+                       width="115" height="115" alt="Doctor's name"/>
+                </Link>}
+							</div>
+							<div className="doctor__block">
+                {this.props.ind === 'isDoctorPage' ? null :
+                  <div className="doctor__title">
+  									<h2 className="doctor__name">
+  										<Link to={`/doctors/${this.props.data.doctor_id}`}>{this.props.data.firstName} {this.props.data.lastName}</Link>
+  									</h2>
+  									<div className="rating">
+  										<div className="rating__block">
+  											<span className="rating__name">Rating</span>
+  											<span className="rating__value">{this.props.data.rating}</span>
+  											<span className="rating__overall">5</span>
+  										</div>
+  										<div className="rating__block">
+  											<span className="rating__name">Avaliações</span>
+  											<span className="rating__value">{this.props.data.reviewsNumber}</span>
+  										</div>
+  									</div>
+  								</div>}
+
+                {this.props.ind === 'isDoctorPage' ? null :
+                <div className="doctor__specs">{this.props.data.specialitiesInString}</div>}
+
+								<p className="doctor__describe">{this.props.data.description}</p>
+  							<div className="doctor__additional doctor__additional--experience">
+  								<span>Esperiência</span>
+  								<span className="doctor__additional-value">{new Date().getFullYear() - this.props.data.startedWorking} anos</span>
+  							</div>
+  							<div className="doctor__additional">
+  								<span>Preço</span>
+  								<span className="doctor__additional-value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' :
+                   this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' :
+                   null}</span>
+  							</div>
+
+                {this.props.ind ==='clin' ? null :
+                    <DoctorClinicsList data={this.props.data.clinics}
+                                       doctor={this.props.data}/>}
+
+								<button type="button" className="btn btn--center btn--small" onClick={this.handleSchedule}>
+                  <Link to={`/schedule`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
+								</button>
+							</div>
+						</article>
         );
     }
 });

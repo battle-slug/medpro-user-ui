@@ -6,7 +6,7 @@ import {searchTypeCreator} from './actions.js'
 import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
-import Doctor from './doctor.js'
+import Doctor from './Doctor.js'
 import DocSimList from './similarsdocs.js'
 import SideBar from './SideBar.js'
 import ReviewList from './reviews.js'
@@ -18,7 +18,7 @@ var DocContainer = React.createClass({
 
     render: function () {
         var index = false;
-        var ind = 'doc';
+        var ind = 'isDoctorPage';
         console.log("Doctor is ", this.props.doctor)
 
         return (
