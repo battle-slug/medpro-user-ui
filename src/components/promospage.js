@@ -14,47 +14,57 @@ import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
 import PageList from './PageList.js'
-import PromoList from './promos.js'
+import PromoList from './Promos.js'
 
 var PromosContainer = React.createClass({
-
 
     render: function () {
         var index = false;
 
         return (
-            <div id="div_promo_pagina">
-                <Header/>
+          <div className="container container--user">
+            <Header/>
+            <section className="main">
+
+              <section className="main__header">
                 <SearchField history={this.context.history} index={index}
                     {...this.props}/>
+              </section>
 
-                <div id="main">
-                    <div className="info">
-                        <div className="breadcrumbs">
-                            <Link to="/">Home \ </Link>
-                            PROMOÇÕES
-                        </div>
+              <section className="main__content">
 
-                        <div className="head">
-                            <div className="medicos"><h1>{this.props.promos.totalFound}</h1> <h2>promoções</h2></div>
-                        </div>
+                <section className="main__content-block">
+                  <Breadcrumbs/>
+                  
+        					<h1 className="main__content-header">
+        						<span>Promoções</span>
+        					</h1>
 
-                        <PromoList data={this.props.promos.resultList}/>
+                  <div className="filters">
+        						<div className="filters__found-items">
+        							<span className="filters__number">{this.props.promos.totalFound}</span>
+        							<span className="filters__value">promoções</span>
+        						</div>
+        						<div className="filters__sort">
+        							<span className="filters__label">Ordenar por:</span>
+        							<a href="#" className="filters__sort-item filters__sort-item--active">Especialidade</a>
+        							<a href="#" className="filters__sort-item">Data</a>
+        						</div>
+        						<div className="filters__search">
+                      <Select/>
+        						</div>
+        					</div>
 
-                        <div className="main-footer">
-                            <PageList entities={this.props.promos}
-                                {...this.props}/>
+                  <PromoList data={this.props.promos.resultList}/>
+                  <PageList entities={this.props.promos}
+                      {...this.props}/>
+                </section>
 
-                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                                serviço melhor e mais conveniente para si
-                            </div>
-                        </div>
-
-                    </div>
-                    <SideBar {...this.props}/>
-                </div>
-                <Footer />
-            </div>
+                <SideBar {...this.props}/>
+              </section>
+            </section>
+            <Footer />
+          </div>
         )
     }
 });

@@ -1,5 +1,6 @@
 var React = require('react');
 var connect = require('react-redux').connect;
+var Link = require('react-router').Link;
 import Header from './Header.js'
 import Counters from './Counters.js'
 import SearchField from './SearchField.js'
@@ -15,7 +16,7 @@ var IndexContainer = React.createClass({
           <div className="container container--user">
             <Header/>
             <section className="main">
-              <a href="#" className="promo-btn">Promoções</a>
+              <Link to="/promos" className="promo-btn">Promoções</Link>
               <h1 className="index-header">
                 <div className="index-header__item">
                   Encontre o seu médico ou clínica preferida

@@ -1559,6 +1559,7 @@
 
 	var React = __webpack_require__(27);
 	var connect = __webpack_require__(244).connect;
+	var Link = __webpack_require__(183).Link;
 
 
 	__webpack_require__(252);
@@ -1576,8 +1577,8 @@
 	        'section',
 	        { className: 'main' },
 	        React.createElement(
-	          'a',
-	          { href: '#', className: 'promo-btn' },
+	          Link,
+	          { to: '/promos', className: 'promo-btn' },
 	          'Promo\xE7\xF5es'
 	        ),
 	        React.createElement(
@@ -45376,9 +45377,9 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _promos = __webpack_require__(418);
+	var _Promos = __webpack_require__(436);
 
-	var _promos2 = _interopRequireDefault(_promos);
+	var _Promos2 = _interopRequireDefault(_Promos);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -45505,7 +45506,7 @@
 	                            )
 	                        )
 	                    ),
-	                    this.state.clinTab == 'doctors' ? React.createElement(ClinDocList, this.props) : this.state.clinTab == 'reviews' ? React.createElement(_reviews2.default, { data: this.props.clinic.reviews }) : React.createElement(_promos2.default, { data: this.state.promos.resultList }),
+	                    this.state.clinTab == 'doctors' ? React.createElement(ClinDocList, this.props) : this.state.clinTab == 'reviews' ? React.createElement(_reviews2.default, { data: this.props.clinic.reviews }) : React.createElement(_Promos2.default, { data: this.state.promos.resultList }),
 	                    React.createElement('hr', null),
 	                    React.createElement(_similarsclins2.default, { clinic: this.props.clinic }),
 	                    React.createElement(
@@ -46520,105 +46521,7 @@
 	module.exports = ReviewList;
 
 /***/ },
-/* 418 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _SpecialityList = __webpack_require__(408);
-
-	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	var React = __webpack_require__(27);
-	var moment = __webpack_require__(298);
-	var Link = __webpack_require__(183).Link;
-
-
-	var PromoList = React.createClass({
-	    displayName: 'PromoList',
-
-	    render: function render() {
-	        var promoNodes = this.props.data.map(function (promo) {
-	            return React.createElement(Promo, { key: promo.promo_id, data: promo });
-	        });
-	        return React.createElement(
-	            'div',
-	            null,
-	            promoNodes
-	        );
-	    }
-	});
-
-	var Promo = React.createClass({
-	    displayName: 'Promo',
-
-
-	    render: function render() {
-	        var validity = moment(this.props.data.validTo, "YYYY-MM-DD");
-	        return React.createElement(
-	            'div',
-	            { className: 'promo' },
-	            React.createElement(
-	                'div',
-	                { className: 'title' },
-	                React.createElement(
-	                    Link,
-	                    { to: '/clinics/' + this.props.data.clinic_id },
-	                    React.createElement(
-	                        'h1',
-	                        null,
-	                        this.props.data.name
-	                    )
-	                ),
-	                React.createElement(_SpecialityList2.default, { data: this.props.data.specialities })
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'info' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'short' },
-	                    React.createElement(
-	                        'h2',
-	                        null,
-	                        'valido at\xE9'
-	                    ),
-	                    React.createElement(
-	                        'h1',
-	                        null,
-	                        validity.day()
-	                    ),
-	                    React.createElement(
-	                        'h2',
-	                        null,
-	                        validity.format("MMMM YYYY")
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'banner' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/clinics/' + this.props.data.clinic_id },
-	                        React.createElement('img', {
-	                            src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '500' })
-	                    )
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'description' },
-	                this.props.data.text
-	            )
-	        );
-	    }
-	});
-
-	module.exports = PromoList;
-
-/***/ },
+/* 418 */,
 /* 419 */
 /***/ function(module, exports, __webpack_require__) {
 
@@ -46686,85 +46589,97 @@
 
 	        return React.createElement(
 	            'div',
-	            { id: 'div_especialistas_completo' },
+	            { className: 'container container--user' },
 	            React.createElement(_Header2.default, null),
-	            React.createElement(_SearchField2.default, _extends({ history: this.context.history, index: index
-	            }, this.props)),
 	            React.createElement(
-	                'div',
-	                { id: 'main' },
+	                'section',
+	                { className: 'main' },
 	                React.createElement(
-	                    'div',
-	                    { className: 'info' },
-	                    React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
-	                    React.createElement(
-	                        'h1',
-	                        null,
-	                        this.props.doctor.firstName,
-	                        ' ',
-	                        this.props.doctor.lastName
-	                    ),
-	                    React.createElement(
-	                        'h2',
-	                        null,
-	                        this.props.doctor.specialitiesInString
-	                    ),
-	                    React.createElement(_Doctor2.default, { ind: ind, data: this.props.doctor }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'especialidades brd-cyan-top' },
-	                        React.createElement('div', null),
-	                        React.createElement(
-	                            'div',
-	                            null,
-	                            React.createElement(
-	                                'div',
-	                                null,
-	                                'Servi\xE7os'
-	                            ),
-	                            React.createElement(
-	                                'div',
-	                                null,
-	                                React.createElement(
-	                                    'div',
-	                                    null,
-	                                    this.props.doctor.services
-	                                )
-	                            )
-	                        ),
-	                        React.createElement('div', null),
-	                        React.createElement(
-	                            'div',
-	                            null,
-	                            React.createElement(
-	                                'div',
-	                                null,
-	                                'Cursos'
-	                            ),
-	                            React.createElement(
-	                                'div',
-	                                null,
-	                                React.createElement(
-	                                    'div',
-	                                    null,
-	                                    this.props.doctor.courses
-	                                )
-	                            )
-	                        )
-	                    ),
-	                    React.createElement(_reviews2.default, { data: this.props.doctor.reviews }),
-	                    React.createElement(_similarsdocs2.default, { doctor: this.props.doctor }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'main-footer' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'bottom-text' },
-	                            'Deixe-nos os seus coment\xE1rios. Eles permitem-nos tornar o nosso servi\xE7o melhor e mais conveniente para si'
-	                        )
-	                    )
+	                    'section',
+	                    { className: 'main__header' },
+	                    React.createElement(_SearchField2.default, _extends({ history: this.context.history, index: index
+	                    }, this.props))
 	                ),
-	                React.createElement(_SideBar2.default, this.props)
+	                React.createElement(
+	                    'section',
+	                    { className: 'main__content' },
+	                    React.createElement(
+	                        'section',
+	                        { className: 'main__content-block' },
+	                        React.createElement(
+	                            'div',
+	                            { className: 'info' },
+	                            React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
+	                            React.createElement(
+	                                'h1',
+	                                null,
+	                                this.props.doctor.firstName,
+	                                ' ',
+	                                this.props.doctor.lastName
+	                            ),
+	                            React.createElement(
+	                                'h2',
+	                                null,
+	                                this.props.doctor.specialitiesInString
+	                            ),
+	                            React.createElement(_Doctor2.default, { ind: ind, data: this.props.doctor }),
+	                            React.createElement(
+	                                'div',
+	                                { className: 'especialidades brd-cyan-top' },
+	                                React.createElement('div', null),
+	                                React.createElement(
+	                                    'div',
+	                                    null,
+	                                    React.createElement(
+	                                        'div',
+	                                        null,
+	                                        'Servi\xE7os'
+	                                    ),
+	                                    React.createElement(
+	                                        'div',
+	                                        null,
+	                                        React.createElement(
+	                                            'div',
+	                                            null,
+	                                            this.props.doctor.services
+	                                        )
+	                                    )
+	                                ),
+	                                React.createElement('div', null),
+	                                React.createElement(
+	                                    'div',
+	                                    null,
+	                                    React.createElement(
+	                                        'div',
+	                                        null,
+	                                        'Cursos'
+	                                    ),
+	                                    React.createElement(
+	                                        'div',
+	                                        null,
+	                                        React.createElement(
+	                                            'div',
+	                                            null,
+	                                            this.props.doctor.courses
+	                                        )
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(_reviews2.default, { data: this.props.doctor.reviews }),
+	                            React.createElement(_similarsdocs2.default, { doctor: this.props.doctor }),
+	                            React.createElement(
+	                                'div',
+	                                { className: 'main-footer' },
+	                                React.createElement(
+	                                    'div',
+	                                    { className: 'bottom-text' },
+	                                    'Deixe-nos os seus coment\xE1rios. Eles permitem-nos tornar o nosso servi\xE7o melhor e mais conveniente para si'
+	                                )
+	                            )
+	                        )
+	                    ),
+	                    React.createElement(_SideBar2.default, this.props)
+	                )
 	            ),
 	            React.createElement(_Footer2.default, null)
 	        );
@@ -48045,9 +47960,9 @@
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _promos = __webpack_require__(418);
+	var _Promos = __webpack_require__(436);
 
-	var _promos2 = _interopRequireDefault(_promos);
+	var _Promos2 = _interopRequireDefault(_Promos);
 
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -48058,75 +47973,97 @@
 
 
 	var PromosContainer = React.createClass({
-	    displayName: 'PromosContainer',
+	  displayName: 'PromosContainer',
 
 
-	    render: function render() {
-	        var index = false;
+	  render: function render() {
+	    var index = false;
 
-	        return React.createElement(
-	            'div',
-	            { id: 'div_promo_pagina' },
-	            React.createElement(_Header2.default, null),
-	            React.createElement(_SearchField2.default, _extends({ history: this.context.history, index: index
-	            }, this.props)),
+	    return React.createElement(
+	      'div',
+	      { className: 'container container--user' },
+	      React.createElement(_Header2.default, null),
+	      React.createElement(
+	        'section',
+	        { className: 'main' },
+	        React.createElement(
+	          'section',
+	          { className: 'main__header' },
+	          React.createElement(_SearchField2.default, _extends({ history: this.context.history, index: index
+	          }, this.props))
+	        ),
+	        React.createElement(
+	          'section',
+	          { className: 'main__content' },
+	          React.createElement(
+	            'section',
+	            { className: 'main__content-block' },
+	            React.createElement(_Breadcrumbs2.default, null),
 	            React.createElement(
-	                'div',
-	                { id: 'main' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'info' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'breadcrumbs' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/' },
-	                            'Home \\ '
-	                        ),
-	                        'PROMO\xC7\xD5ES'
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'head' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'medicos' },
-	                            React.createElement(
-	                                'h1',
-	                                null,
-	                                this.props.promos.totalFound
-	                            ),
-	                            ' ',
-	                            React.createElement(
-	                                'h2',
-	                                null,
-	                                'promo\xE7\xF5es'
-	                            )
-	                        )
-	                    ),
-	                    React.createElement(_promos2.default, { data: this.props.promos.resultList }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'main-footer' },
-	                        React.createElement(_PageList2.default, _extends({ entities: this.props.promos
-	                        }, this.props)),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'bottom-text' },
-	                            'Deixe-nos os seus coment\xE1rios. Eles permitem-nos tornar o nosso servi\xE7o melhor e mais conveniente para si'
-	                        )
-	                    )
-	                ),
-	                React.createElement(_SideBar2.default, this.props)
+	              'h1',
+	              { className: 'main__content-header' },
+	              React.createElement(
+	                'span',
+	                null,
+	                'Promo\xE7\xF5es'
+	              )
 	            ),
-	            React.createElement(_Footer2.default, null)
-	        );
-	    }
+	            React.createElement(
+	              'div',
+	              { className: 'filters' },
+	              React.createElement(
+	                'div',
+	                { className: 'filters__found-items' },
+	                React.createElement(
+	                  'span',
+	                  { className: 'filters__number' },
+	                  this.props.promos.totalFound
+	                ),
+	                React.createElement(
+	                  'span',
+	                  { className: 'filters__value' },
+	                  'promo\xE7\xF5es'
+	                )
+	              ),
+	              React.createElement(
+	                'div',
+	                { className: 'filters__sort' },
+	                React.createElement(
+	                  'span',
+	                  { className: 'filters__label' },
+	                  'Ordenar por:'
+	                ),
+	                React.createElement(
+	                  'a',
+	                  { href: '#', className: 'filters__sort-item filters__sort-item--active' },
+	                  'Especialidade'
+	                ),
+	                React.createElement(
+	                  'a',
+	                  { href: '#', className: 'filters__sort-item' },
+	                  'Data'
+	                )
+	              ),
+	              React.createElement(
+	                'div',
+	                { className: 'filters__search' },
+	                React.createElement(Select, null)
+	              )
+	            ),
+	            React.createElement(_Promos2.default, { data: this.props.promos.resultList }),
+	            React.createElement(_PageList2.default, _extends({ entities: this.props.promos
+	            }, this.props))
+	          ),
+	          React.createElement(_SideBar2.default, this.props)
+	        )
+	      ),
+	      React.createElement(_Footer2.default, null)
+	    );
+	  }
 	});
 
 	PromosContainer.contextTypes = {
-	    history: React.PropTypes.object.isRequired
+	  history: React.PropTypes.object.isRequired
 	};
 
 	var Promos = connect(_mapstatetoprops.mapStateToProps)(PromosContainer);
@@ -49518,6 +49455,141 @@
 	exports['default'] = createBrowserHistory;
 	module.exports = exports['default'];
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(4)))
+
+/***/ },
+/* 436 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _SpecialityList = __webpack_require__(408);
+
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(27);
+	var moment = __webpack_require__(298);
+	var Link = __webpack_require__(183).Link;
+
+
+	var PromoList = React.createClass({
+	    displayName: 'PromoList',
+
+	    render: function render() {
+	        var promoNodes = this.props.data.map(function (promo) {
+	            return React.createElement(Promo, { key: promo.promo_id, data: promo });
+	        });
+	        return React.createElement(
+	            'ul',
+	            { className: 'promotion promotion--user' },
+	            promoNodes
+	        );
+	    }
+	});
+
+	var Promo = React.createClass({
+	    displayName: 'Promo',
+
+
+	    render: function render() {
+	        var validity = moment(this.props.data.validTo, "YYYY-MM-DD");
+	        return (
+	            /*<div className="promo">
+	                <div className="title">
+	                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1>{this.props.data.name}</h1></Link>
+	                      <SpecialityList data={this.props.data.specialities}/>
+	                </div>
+	                <div className="info">
+	                    <div className="short">
+	                        <h2>valido até</h2>
+	                          <h1>{validity.day()}</h1>
+	                          <h2>{validity.format("MMMM YYYY")}</h2>
+	                    </div>
+	                    <div className="banner">
+	                        <Link to={`/clinics/${this.props.data.clinic_id}`}><img
+	                            src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/></Link>
+	                    </div>
+	                </div>
+	                <div className="description">
+	                    {this.props.data.text}
+	                </div>
+	            </div>*/
+
+	            React.createElement(
+	                'li',
+	                { className: 'promotion__item' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__header' },
+	                    React.createElement(
+	                        'h2',
+	                        { className: 'promotion__title' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.clinic_id },
+	                            this.props.data.name
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__specs' },
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Urologia'
+	                        ),
+	                        ',',
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Andrologia'
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__block' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__valid' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text' },
+	                            'valido at\xE9'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text promotion__valid-text--date' },
+	                            validity.day()
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text' },
+	                            validity.format("MMMM YYYY")
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__banner' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.clinic_id },
+	                            React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'p',
+	                    { className: 'promotion__describe' },
+	                    this.props.data.text
+	                )
+	            )
+	        );
+	    }
+	});
+
+	module.exports = PromoList;
 
 /***/ }
 /******/ ]);

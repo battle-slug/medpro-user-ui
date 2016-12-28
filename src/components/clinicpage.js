@@ -14,7 +14,7 @@ import ReviewList from './reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
-import PromoList from './promos.js'
+import PromoList from './Promos.js'
 var ClinContainer = React.createClass({
 
     getInitialState: function () {

@@ -22,13 +22,16 @@ var DocContainer = React.createClass({
         console.log("Doctor is ", this.props.doctor)
 
         return (
-            <div id="div_especialistas_completo">
-                <Header />
-                <SearchField history={this.context.history} index={index}
-                    {...this.props}/>
-
-                <div id="main">
-                    <div className="info">
+            <div className="container container--user">
+              <Header />
+              <section className="main">
+                <section className="main__header">
+                  <SearchField history={this.context.history} index={index}
+                      {...this.props}/>
+                </section>
+                <section className="main__content">
+                  <section className="main__content-block">
+                      <div className="info">
                         <Breadcrumbs ind={ind} {...this.props}/>
 
                         <h1>{this.props.doctor.firstName} {this.props.doctor.lastName}</h1>
@@ -41,18 +44,18 @@ var DocContainer = React.createClass({
 
                             </div>
                             <div>
-                                <div>Serviços</div>
-                                <div>
-                                    <div>{this.props.doctor.services}</div>
-                                </div>
+                              <div>Serviços</div>
+                              <div>
+                                <div>{this.props.doctor.services}</div>
+                              </div>
                             </div>
                             <div>
                             </div>
                             <div>
-                                <div>Cursos</div>
-                                <div>
-                                    <div>{this.props.doctor.courses}</div>
-                                </div>
+                              <div>Cursos</div>
+                              <div>
+                                  <div>{this.props.doctor.courses}</div>
+                              </div>
                             </div>
                         </div>
                         <ReviewList data={this.props.doctor.reviews}/>
@@ -63,11 +66,12 @@ var DocContainer = React.createClass({
                                 serviço melhor e mais conveniente para si
                             </div>
                         </div>
-
-                    </div>
-                    <SideBar {...this.props}/>
-                </div>
-                <Footer />
+                      </div>
+                  </section>
+                  <SideBar {...this.props}/>
+                </section>
+              </section>
+              <Footer />
             </div>
         )
     }
