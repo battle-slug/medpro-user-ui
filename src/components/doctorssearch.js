@@ -8,7 +8,7 @@ import SearchField from './SearchField.js'
 import Doctor from './Doctor.js'
 import SideBar from './SideBar.js'
 import {mapStateToProps} from './mapstatetoprops.js'
-import SummaryMedicos from './summarymedicos.js'
+import DoctorsFilters from './DoctorsFilters.js'
 import DoctorsList from './doctorslist.js'
 import PageList from './PageList.js'
 import {formQuery, formUrl} from './utils.js'
@@ -16,12 +16,11 @@ import Footer from './Footer.js'
 
 var DoctorsContainer = React.createClass({
 
-
     render: function () {
         var index = false;
 
         return (
-            <div id="div_especialistas">
+            /*<div id="div_especialistas">
                 <Header />
                 <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
                     {...this.props}/>
@@ -34,7 +33,7 @@ var DoctorsContainer = React.createClass({
                             <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
                             {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
                         </div>
-                        <SummaryMedicos {...this.props}/>
+                        <DoctorsFilters {...this.props}/>
                         <DoctorsList data={this.props.doctors.resultList}/>
 
                         <div className="main-footer">
@@ -50,7 +49,39 @@ var DoctorsContainer = React.createClass({
                     <SideBar {...this.props}/>
                 </div>
                 <Footer />
-            </div>
+            </div>*/
+
+          <div className="container container--user">
+            <Header/>
+            <section className="main">
+
+              <section className="main__header">
+                <SearchField history={this.context.history}
+                             index={index}
+                             handleTab={this.handleTab}
+                             {...this.props}/>
+              </section>
+
+              <section className="main__content">
+
+                <section className="main__content-block">
+                  <Breadcrumbs {...this.props}/>
+
+        					<h1 className="main__content-header">
+        						<span>Médicos</span>
+        					</h1>
+
+                  <DoctorsFilters {...this.props}/>
+                  <DoctorsList data={this.props.doctors.resultList}/>
+                  <PageList entities={this.props.doctors}
+                            {...this.props}/>
+                </section>
+
+                <SideBar {...this.props}/>
+              </section>
+            </section>
+            <Footer/>
+          </div>
         );
     }
 });

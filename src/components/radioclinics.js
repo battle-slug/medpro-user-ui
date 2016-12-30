@@ -49,8 +49,6 @@ var RadioClinics = React.createClass({
                 >Clínicas
                 de rede</label>
             </div>
-
-
         );
     }
 });

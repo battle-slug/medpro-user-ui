@@ -119,6 +119,31 @@ var Doctor = React.createClass({
                   <Link to={`/schedule`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
 								</button>
 							</div>
+              {this.props.ind === 'isDoctorPage' ?
+              <section className="doctor__section">
+                <h3 className="doctor__header">Informação adicional</h3>
+                <ul className="doctor__extra-block">
+                  <li className="doctor__extra-block-item">
+                    <span className="doctor__extra-block-item-label">Serviços</span>
+                    <ul className="doctor__extra-block-list">
+                      <li className="doctor__extra-block-list-item">
+                        Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1
+                        Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1
+                      </li>
+                      <li className="doctor__extra-block-list-item">Serviço 2</li>
+                      <li className="doctor__extra-block-list-item">Serviço 3</li>
+                    </ul>
+                  </li>
+                  <li className="doctor__extra-block-item">
+                    <span className="doctor__extra-block-item-label">Cursos</span>
+                    <ul className="doctor__extra-block-list">
+                      <li className="doctor__extra-block-list-item">Curso 1</li>
+                      <li className="doctor__extra-block-list-item">Curso 2</li>
+                      <li className="doctor__extra-block-list-item">Curso 3</li>
+                    </ul>
+                  </li>
+                </ul>
+              </section> : null}
 						</article>
         );
     }

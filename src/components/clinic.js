@@ -73,6 +73,9 @@ var Clinic = React.createClass({
 
                 </div>
             </div>
+
+
+
         );
     }
 });

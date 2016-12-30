@@ -26,23 +26,38 @@ var DocContainer = React.createClass({
               <Header />
               <section className="main">
                 <section className="main__header">
-                  <SearchField history={this.context.history} index={index}
-                      {...this.props}/>
+                  <SearchField history={this.context.history}
+                               index={index}
+                               {...this.props}/>
                 </section>
                 <section className="main__content">
                   <section className="main__content-block">
+                    <Breadcrumbs ind={ind} {...this.props}/>
+                    <section className="main__content-wrapper">
+                      <h1 className="main__content-header">
+                        <span>{this.props.doctor.firstName} {this.props.doctor.lastName}</span>
+                      </h1>
+                      <div className="rating">
+                        <div className="rating__block">
+                          <span className="rating__name">Rating</span>
+                          <span className="rating__value">4,3</span>
+                          <span className="rating__overall">5</span>
+                        </div>
+                        <div className="rating__block">
+                          <span className="rating__name">Avaliações</span>
+                          <span className="rating__value">8</span>
+                        </div>
+                      </div>
+                    </section>
+                    <div className="main__content-additional">
+          						{this.props.doctor.specialitiesInString}
+          					</div>
+                    <section className="doctor doctor--user doctor--doctor-page">
+                      <Doctor ind={ind} data={this.props.doctor}/>
+
+                    </section>
                       <div className="info">
-                        <Breadcrumbs ind={ind} {...this.props}/>
-
-                        <h1>{this.props.doctor.firstName} {this.props.doctor.lastName}</h1>
-                        <h2>{this.props.doctor.specialitiesInString}</h2>
-
-                        <Doctor ind={ind} data={this.props.doctor}/>
-
                         <div className="especialidades brd-cyan-top">
-                            <div>
-
-                            </div>
                             <div>
                               <div>Serviços</div>
                               <div>
@@ -60,12 +75,6 @@ var DocContainer = React.createClass({
                         </div>
                         <ReviewList data={this.props.doctor.reviews}/>
                         <DocSimList doctor={this.props.doctor}/>
-
-                        <div className="main-footer">
-                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                                serviço melhor e mais conveniente para si
-                            </div>
-                        </div>
                       </div>
                   </section>
                   <SideBar {...this.props}/>

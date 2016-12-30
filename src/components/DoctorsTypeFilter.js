@@ -3,7 +3,7 @@ var Link = require('react-router').Link;
 import {formQuery, formUrl} from './utils.js'
 import {homeCreator, kidsCreator} from './actions.js'
 
-var ChecksDoctors = React.createClass({
+var DoctorsTypeFilter = React.createClass({
     handleChange: function (field, e) {
         console.log("handleAndTransit fired, field: ", field, "e: ", e);
         var checkedValue = e.target.checked ? e.target.checked : 'all';
@@ -74,19 +74,37 @@ var ChecksDoctors = React.createClass({
     render: function () {
         return (
 
-            <div className="checks">
+            /*<div className="checks">
                 <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
-                       onChange={this.handleChange.bind(this, 'home')}/><label htmlFor="home">Atendimento ao
+                       onChange={this.handleChange.bind(this, 'home')}/>
+                <label htmlFor="home">Atendimento ao
                 domicílio</label>
                 <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
                        onChange={this.handleChange.bind(this, 'kids')}/><label htmlFor="kids">Para crianças</label>
-            </div>
+            </div>*/
+
+          <ul className="filters__type">
+            <li className="filters__type-item">
+              <input id="all" type="radio" name="type-clinics" defaultChecked/>
+              <label htmlFor="all">All</label>
+            </li>
+            <li className="filters__type-item">
+              <input id="home" type="radio" name="type-clinics" defaultChecked={this.props.home === 'all' ? false : true}
+                     onChange={this.handleChange.bind(this, 'home')}/>
+              <label htmlFor="home">Atendimento ao domicílio</label>
+            </li>
+            <li className="filters__type-item">
+              <input id="kids" type="radio" name="type-clinics" defaultChecked={this.props.kids === 'all' ? false : true}
+                     onChange={this.handleChange.bind(this, 'kids')}/>
+              <label htmlFor="kids">Para crianças</label>
+            </li>
+          </ul>
         );
     }
 });
 
-ChecksDoctors.contextTypes = {
+DoctorsTypeFilter.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-module.exports = ChecksDoctors;
+module.exports = DoctorsTypeFilter;
