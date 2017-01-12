@@ -3,11 +3,13 @@ var Link = require('react-router').Link;
 import SpecialityList from './SpecialityList.js'
 import {PIC_PATH} from './env_variables.js'
 
-var ClinMarcar = React.createClass({
+var ClinicMakeAppointment = React.createClass({
     render: function () {
         return (
-            <Link to={`/clinics/${this.props.data.clinic_id}`} className="button">*Marcar consulta</Link>
-        )
+          <button type="button" className="btn btn--center btn--small">
+            <Link to={`/clinics/${this.props.data.clinic_id}`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
+          </button>
+        );
     }
 });
 
@@ -16,10 +18,63 @@ var Clinic = React.createClass({
     render: function () {
         console.log("Rendering clinic, ", this.props.data)
         return (
-            <div className="clinica">
+          <article className="doctor__item">
+						<div className="doctor__image doctor__image--clinic-image">
+              {this.props.ind === 'isClinicPage' ?
+              <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'} alt="Clinic's name" width="115" height="115"/> :
+              <Link to={`/clinics/${this.props.data.clinic_id}`}>
+                <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+                     alt="Clinic's name" width="115" height="115"/>
+              </Link>}
+						</div>
+						<div className="doctor__block">
+              {this.props.ind === 'isClinicPage' ? null :
+                <div className="doctor__title">
+                  <h2 className="doctor__name">
+                    <Link to={`/clinics/${this.props.data.clinic_id}`}>{this.props.data.commercial_name}</Link>
+                  </h2>
+                  <div className="rating">
+                    <div className="rating__block">
+                      <span className="rating__name">Rating</span>
+                      <span className="rating__value">{this.props.data.rating}</span>
+                      <span className="rating__overall">5</span>
+                    </div>
+                    <div className="rating__block">
+                      <span className="rating__name">Avaliações</span>
+                      <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                    </div>
+                  </div>
+                </div>}
+							<p className="doctor__describe">{this.props.data.description}</p>
+
+							<div className="doctor__contacts">
+								<div className="doctor__contacts-item">
+									<span className="doctor__contacts-title">Address</span>
+									<span className="doctor__contacts-data">{this.props.data.address}</span>
+
+									<input type="checkbox" id={this.props.data.clinic_id} className="show-input show-input--map"/>
+									<label htmlFor={this.props.data.clinic_id} className="show-label show-label--map"></label>
+									<div className="map">
+										<iframe
+                    src= {"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+                    width="540" height="450" style={{border: 0}} allowFullScreen></iframe>
+									</div>
+								</div>
+
+								<div className="doctor__contacts-item">
+									<span className="doctor__contacts-title">Horario</span>
+									<span className="doctor__contacts-data">{this.props.data.schedule}</span>
+								</div>
+							</div>
+              {this.props.ind ? null : <ClinicMakeAppointment data={this.props.data}/>}
+						</div>
+					</article>
+
+            /*<div className="clinica">
                 <div className="photo_container">
-                    <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-                        src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_logo.png'} className="photo_circular"/></Link>
+                    <Link to={`/clinics/${this.props.data.clinic_id}`}>
+                      <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+                           className="photo_circular"/></Link>
                 </div>
 
                 <div className="info_container">
@@ -72,10 +127,7 @@ var Clinic = React.createClass({
                     </div>
 
                 </div>
-            </div>
-
-
-
+            </div>*/
         );
     }
 });

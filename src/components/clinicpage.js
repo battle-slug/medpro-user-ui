@@ -6,7 +6,7 @@ import {setClinDocsCreator, searchTypeCreator} from './actions.js'
 import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
-import Clinic from './clinic.js'
+import Clinic from './Clinic.js'
 import Doctor from './Doctor.js'
 import ClinSimList from './similarsclins.js'
 import SideBar from './SideBar.js'
@@ -83,18 +83,55 @@ var ClinContainer = React.createClass({
 
     render: function () {
         var index = false;
-        var ind = 'clin';
+        var ind = 'isClinicPage';
 
         var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
 
         return (
-            <div id="div_clinicas">
+          <div className="container container--user">
+            <Header />
+            <section className="main">
+              <section className="main__header">
+                <SearchField history={this.context.history}
+                             index={index}
+                             {...this.props}/>
+              </section>
+              <section className="main__content">
+                <section className="main__content-block">
+                  <Breadcrumbs ind={ind} {...this.props}/>
+                  <section className="main__content-wrapper">
+                    <h1 className="main__content-header">
+                      <span>{this.props.data.commercial_name}</span>
+                    </h1>
+                    <div className="rating">
+                      <div className="rating__block">
+                        <span className="rating__name">Rating</span>
+                        <span className="rating__value">{this.props.data.rating}</span>
+                        <span className="rating__overall">5</span>
+                      </div>
+                      <div className="rating__block">
+                        <span className="rating__name">Avaliações</span>
+                        <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                      </div>
+                    </div>
+                  </section>
+                  <div className="main__content-additional">
+						        {this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}
+					        </div>
+                  <section className="doctor doctor--user doctor--doctor-page">
+                    <Clinic ind={ind} data={this.props.clinic}/>
+                  </section>
+                </section>
+                <SideBar {...this.props}/>
+              </section>
+            </section>
+            <Footer/>
+          </div>
+
+            /*<div id="div_clinicas">
                 <Header />
-
-
                 <SearchField history={this.context.history} index={index}
                     {...this.props}/>
-
 
                 <div id="main">
                     <div className="info">
@@ -127,24 +164,19 @@ var ClinContainer = React.createClass({
                         <hr />
                         <ClinSimList clinic={this.props.clinic}/>
 
-                        <div className="main-footer">
-                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                                serviço melhor e mais conveniente para si
-                            </div>
-                        </div>
                     </div>
                     <SideBar {...this.props}/>
                 </div>
                 <Footer />
-            </div>
+            </div>*/
         );
     }
 });
 ClinContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
-var Clin = connect(mapStateToProps)(ClinContainer);
 
+var Clin = connect(mapStateToProps)(ClinContainer);
 
 var ClinDocList = React.createClass({
 
@@ -205,7 +237,7 @@ var ClinDocList = React.createClass({
     },
 
     render: function () {
-        var ind = 'clin';
+        var ind = 'isClinicPage';
         var docNodes = this.props.clindocs.map(function (doc) {
             return (
                 <Doctor key={doc.doctor_id} data={doc} ind={ind}>

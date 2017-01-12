@@ -13,7 +13,7 @@ var DoctorsList = React.createClass({
         });
 
         return (
-            <ul className="doctor doctor--user">{doctorNodes}</ul>
+          <ul className="doctor doctor--user">{doctorNodes}</ul>
         );
     }
 });

@@ -2,11 +2,10 @@ var React = require('react');
 var Link = require('react-router').Link;
 import {orderByCreator} from './actions.js';
 import {formQuery} from './utils.js';
-import RadioClinics from './radioclinics.js'
+import ClinicsTypeFilter from './ClinicsTypeFilter.js'
 
 
-var SummaryClinics = React.createClass({
-
+var ClinicsFilters = React.createClass({
 
     handleRating: function () {
         this.props.dispatch(orderByCreator('rating'))
@@ -64,9 +63,30 @@ var SummaryClinics = React.createClass({
             },
         ])
         return (
+          <div className="filters">
+						<div className="filters__found-items">
+							<span className="filters__number">{this.props.clinics.totalFound}</span>
+							<span className="filters__value">clínicas</span>
+						</div>
+						<div className="filters__sort">
+							<span className="filters__label">Ordenar por:</span>
+              <Link
+                  to={`/search/clinics`}
+                  query={queryRating}
+                  onClick={this.handleRating}
+                  className="filters__sort-item filters__sort-item--active">Rating
+              </Link>
+              <Link
+                  to={`/search/clinics`}
+                  query={queryReviews}
+                  onClick={this.handleReviews}
+                  className="filters__sort-item">Avaliações
+              </Link>
+						</div>
+						<ClinicsTypeFilter {...this.props}/>
+					</div>
 
-
-            <div className="head">
+            /*<div className="head">
                 <div className="medicos"><h1>{this.props.clinics.totalFound}</h1> <h2>clinicas</h2></div>
                 <div className="order">
                     Ordenar por:
@@ -79,13 +99,10 @@ var SummaryClinics = React.createClass({
                         query={queryReviews}
                         onClick={this.handleReviews}>Avaliações</Link>
                 </div>
-                <RadioClinics {...this.props}/>
-            </div>
-
-
-
+                <ClinicsTypeFilter {...this.props}/>
+            </div>*/
         );
     }
 });
 
-module.exports = SummaryClinics;
+module.exports = ClinicsFilters;

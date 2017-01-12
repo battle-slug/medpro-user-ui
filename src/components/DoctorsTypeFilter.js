@@ -73,16 +73,6 @@ var DoctorsTypeFilter = React.createClass({
 
     render: function () {
         return (
-
-            /*<div className="checks">
-                <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
-                       onChange={this.handleChange.bind(this, 'home')}/>
-                <label htmlFor="home">Atendimento ao
-                domicílio</label>
-                <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
-                       onChange={this.handleChange.bind(this, 'kids')}/><label htmlFor="kids">Para crianças</label>
-            </div>*/
-
           <ul className="filters__type">
             <li className="filters__type-item">
               <input id="all" type="radio" name="type-clinics" defaultChecked/>
@@ -99,6 +89,15 @@ var DoctorsTypeFilter = React.createClass({
               <label htmlFor="kids">Para crianças</label>
             </li>
           </ul>
+
+          /*<div className="checks">
+              <input type="checkbox" id="home" type="checkbox" defaultChecked={this.props.home=='all'?false:true}
+                     onChange={this.handleChange.bind(this, 'home')}/>
+              <label htmlFor="home">Atendimento ao
+              domicílio</label>
+              <input type="checkbox" id="kids" type="checkbox" defaultChecked={this.props.kids=='all'?false:true}
+                     onChange={this.handleChange.bind(this, 'kids')}/><label htmlFor="kids">Para crianças</label>
+          </div>*/
         );
     }
 });

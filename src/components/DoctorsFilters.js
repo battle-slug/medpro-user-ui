@@ -99,23 +99,6 @@ var DoctorsFilters = React.createClass({
             },
         ])
         return (
-            /*<div className="head">
-                <div className="medicos"><h1>{this.props.doctors.totalFound}</h1> <h2>médicos</h2></div>
-                <div className="order">
-                    Ordenar por:
-                    <Link to={`/search/${this.props.searchType}`}
-                          query={queryReviews}
-                          onClick={this.handleReviews}>Avaliações</Link>
-                    <Link to={`/search/${this.props.searchType}`}
-                          query={queryRating}
-                          onClick={this.handleRating}>Rating</Link>
-                    <Link to={`/search/${this.props.searchType}`}
-                          query={queryPrice}
-                          onClick={this.handlePrice}>Preço</Link>
-                </div>
-                <DoctorsTypeFilter {...this.props}/>
-            </div>*/
-
 					<div className="filters">
 						<div className="filters__found-items">
 							<span className="filters__number">{this.props.doctors.totalFound}</span>
@@ -141,6 +124,23 @@ var DoctorsFilters = React.createClass({
 						</div>
             <DoctorsTypeFilter {...this.props}/>
 					</div>
+
+          /*<div className="head">
+              <div className="medicos"><h1>{this.props.doctors.totalFound}</h1> <h2>médicos</h2></div>
+              <div className="order">
+                  Ordenar por:
+                  <Link to={`/search/${this.props.searchType}`}
+                        query={queryReviews}
+                        onClick={this.handleReviews}>Avaliações</Link>
+                  <Link to={`/search/${this.props.searchType}`}
+                        query={queryRating}
+                        onClick={this.handleRating}>Rating</Link>
+                  <Link to={`/search/${this.props.searchType}`}
+                        query={queryPrice}
+                        onClick={this.handlePrice}>Preço</Link>
+              </div>
+              <DoctorsTypeFilter {...this.props}/>
+          </div>*/
         );
     }
 });

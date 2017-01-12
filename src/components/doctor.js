@@ -62,7 +62,7 @@ var Doctor = React.createClass({
                         </div>
                     </div>
 
-                    {this.props.ind ==='clin' ? null :
+                    {this.props.ind ==='isClinicPage' ? null :
                         <DoctorClinicsList data={this.props.data.clinics}
                                            doctor={this.props.data}/>}
                 </div>
@@ -73,7 +73,7 @@ var Doctor = React.createClass({
                 {this.props.ind === 'isDoctorPage' ?
                 <img src={'/resources/pics/' + this.props.data.image + '.png'} width="115" height="115" alt="Doctor's name"/> :
                 <Link to={`/doctors/${this.props.data.doctor_id}`}>
-                  <img src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
+                  <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png'}
                        width="115" height="115" alt="Doctor's name"/>
                 </Link>}
 							</div>
@@ -111,7 +111,7 @@ var Doctor = React.createClass({
                    null}</span>
   							</div>
 
-                {this.props.ind ==='clin' ? null :
+                {this.props.ind ==='isClinicPage' ? null :
                     <DoctorClinicsList data={this.props.data.clinics}
                                        doctor={this.props.data}/>}
 
@@ -148,6 +148,5 @@ var Doctor = React.createClass({
         );
     }
 });
-
 
 module.exports = Doctor;

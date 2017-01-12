@@ -6,7 +6,7 @@ import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
 import ClinicsList from './clinicslist.js'
-import SummaryClinics from './summaryclinics.js'
+import ClinicsFilters from './ClinicsFilters.js'
 import SideBar from './SideBar.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import PageList from './PageList.js'
@@ -35,18 +35,13 @@ var ClinicsContainer = React.createClass({
                         </div>
 
 
-                        <SummaryClinics {...this.props}/>
+                        <ClinicsFilters {...this.props}/>
 
                         <ClinicsList data={this.props.clinics.resultList}/>
 
                         <div className="main-footer">
                             <PageList entities={this.props.clinics}
                                 {...this.props}/>
-
-
-                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                                serviço melhor e mais conveniente para si
-                            </div>
                         </div>
                     </div>
                     <SideBar {...this.props}/>
