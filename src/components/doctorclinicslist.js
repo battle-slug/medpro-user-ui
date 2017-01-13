@@ -32,7 +32,7 @@ var DoctorClinic = React.createClass({
                 <input type="checkbox" id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id} className="show-input show-input--map"/>
                 <label htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id} className="show-label show-label--map"></label>
                 <div className="map">
-                  <iframe width="540" height="450" style={{border: 0}} allowfullscreen
+                  <iframe width="540" height="450" style={{border: 0}} allowFullScreen
                   src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}></iframe>
                 </div>
               </div>

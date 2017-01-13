@@ -10,7 +10,7 @@ import Clinic from './Clinic.js'
 import Doctor from './Doctor.js'
 import ClinSimList from './similarsclins.js'
 import SideBar from './SideBar.js'
-import ReviewList from './reviews.js'
+import ReviewsList from './Reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
@@ -101,22 +101,22 @@ var ClinContainer = React.createClass({
                   <Breadcrumbs ind={ind} {...this.props}/>
                   <section className="main__content-wrapper">
                     <h1 className="main__content-header">
-                      <span>{this.props.data.commercial_name}</span>
+                      <span>{this.props.clinic.commercial_name}</span>
                     </h1>
                     <div className="rating">
                       <div className="rating__block">
                         <span className="rating__name">Rating</span>
-                        <span className="rating__value">{this.props.data.rating}</span>
+                        <span className="rating__value">{this.props.clinic.rating}</span>
                         <span className="rating__overall">5</span>
                       </div>
                       <div className="rating__block">
                         <span className="rating__name">Avaliações</span>
-                        <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                        <span className="rating__value">{this.props.clinic.reviewsNumber}</span>
                       </div>
                     </div>
                   </section>
                   <div className="main__content-additional">
-						        {this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}
+						        {this.props.clinic.regions === null ? '' : <Link to="#">{this.props.clinic.regions.regName}</Link>}
 					        </div>
                   <section className="doctor doctor--user doctor--doctor-page">
                     <Clinic ind={ind} data={this.props.clinic}/>
@@ -159,7 +159,7 @@ var ClinContainer = React.createClass({
 
                         {this.state.clinTab == 'doctors' ?
                             <ClinDocList {...this.props}/> : this.state.clinTab == 'reviews' ?
-                            <ReviewList data={this.props.clinic.reviews}/> :
+                            <ReviewsList data={this.props.clinic.reviews}/> :
                             <PromoList data={this.state.promos.resultList}/>}
                         <hr />
                         <ClinSimList clinic={this.props.clinic}/>

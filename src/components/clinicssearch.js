@@ -15,39 +15,69 @@ import Footer from './Footer.js'
 
 var ClinicsContainer = React.createClass({
 
-
     render: function () {
         var index = false;
         return (
-            <div id="div_clinicas">
-                <Header />
 
-                <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
-                    {...this.props}/>
+          <div className="container container--user">
+            <Header/>
+            <section className="main">
 
-                <div id="main">
-                    <div className="info">
-                        <Breadcrumbs {...this.props}/>
+              <section className="main__header">
+                <SearchField history={this.context.history}
+                             index={index}
+                             handleTab={this.handleTab}
+                             {...this.props}/>
+              </section>
+              <section className="main__content">
+                <section className="main__content-block">
 
-                        <div className="note">
-                            <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
-                            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
-                        </div>
+                  <Breadcrumbs {...this.props}/>
+                  <h1 className="main__content-header">
+        						<span>Clínicas</span>
+        					</h1>
 
+                  <ClinicsFilters {...this.props}/>
+                  <ClinicsList data={this.props.clinics.resultList}/>
+                  <PageList entities={this.props.clinics}
+                            {...this.props}/>
 
-                        <ClinicsFilters {...this.props}/>
+                </section>
+                <SideBar {...this.props}/>
+              </section>
 
-                        <ClinicsList data={this.props.clinics.resultList}/>
+            </section>
+            <Footer/>
+          </div>
 
-                        <div className="main-footer">
-                            <PageList entities={this.props.clinics}
-                                {...this.props}/>
-                        </div>
-                    </div>
-                    <SideBar {...this.props}/>
-                </div>
-                <Footer />
-            </div>
+          /*<div id="div_clinicas">
+              <Header />
+
+              <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
+                  {...this.props}/>
+
+              <div id="main">
+                  <div className="info">
+                      <Breadcrumbs {...this.props}/>
+
+                      <div className="note">
+                          <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
+                          {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
+                      </div>
+
+                      <ClinicsFilters {...this.props}/>
+
+                      <ClinicsList data={this.props.clinics.resultList}/>
+
+                      <div className="main-footer">
+                          <PageList entities={this.props.clinics}
+                              {...this.props}/>
+                      </div>
+                  </div>
+                  <SideBar {...this.props}/>
+              </div>
+              <Footer />
+          </div>*/
         );
     }
 });

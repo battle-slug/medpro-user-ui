@@ -1,5 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
+import ReviewsList from './Reviews.js'
+import SimilarDoctorsList from './SimilarDoctors.js'
 import DoctorClinicsList from './doctorclinicslist.js'
 import SpecialityList from './SpecialityList.js'
 import {docIndDispatcher} from './dispatchers.js'
@@ -120,30 +122,29 @@ var Doctor = React.createClass({
 								</button>
 							</div>
               {this.props.ind === 'isDoctorPage' ?
-              <section className="doctor__section">
-                <h3 className="doctor__header">Informação adicional</h3>
-                <ul className="doctor__extra-block">
-                  <li className="doctor__extra-block-item">
-                    <span className="doctor__extra-block-item-label">Serviços</span>
-                    <ul className="doctor__extra-block-list">
-                      <li className="doctor__extra-block-list-item">
-                        Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1
-                        Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1 Serviço 1
-                      </li>
-                      <li className="doctor__extra-block-list-item">Serviço 2</li>
-                      <li className="doctor__extra-block-list-item">Serviço 3</li>
-                    </ul>
-                  </li>
-                  <li className="doctor__extra-block-item">
-                    <span className="doctor__extra-block-item-label">Cursos</span>
-                    <ul className="doctor__extra-block-list">
-                      <li className="doctor__extra-block-list-item">Curso 1</li>
-                      <li className="doctor__extra-block-list-item">Curso 2</li>
-                      <li className="doctor__extra-block-list-item">Curso 3</li>
-                    </ul>
-                  </li>
-                </ul>
-              </section> : null}
+              <div style={{ width: '100%' }}>
+                <section className="doctor__section">
+                  <h3 className="doctor__header">Informação adicional</h3>
+                  <ul className="doctor__extra-block">
+                    <li className="doctor__extra-block-item">
+                      <span className="doctor__extra-block-item-label">Serviços</span>
+                      <ul className="doctor__extra-block-list">
+                        <li className="doctor__extra-block-list-item">
+                          {this.props.data.services}
+                        </li>
+                      </ul>
+                    </li>
+                    <li className="doctor__extra-block-item">
+                      <span className="doctor__extra-block-item-label">Cursos</span>
+                      <ul className="doctor__extra-block-list">
+                        <li className="doctor__extra-block-list-item">{this.props.data.courses}</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </section>
+                <ReviewsList data={this.props.data.reviews}/>
+                <SimilarDoctorsList data={this.props.data}/>
+              </div> : null}
 						</article>
         );
     }

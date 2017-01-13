@@ -7,9 +7,9 @@ import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
 import Doctor from './Doctor.js'
-import DocSimList from './similarsdocs.js'
+import SimilarDoctorsList from './SimilarDoctors.js'
 import SideBar from './SideBar.js'
-import ReviewList from './reviews.js'
+import ReviewsList from './Reviews.js'
 import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
@@ -41,12 +41,12 @@ var DocContainer = React.createClass({
                     <div className="rating">
                       <div className="rating__block">
                         <span className="rating__name">Rating</span>
-                        <span className="rating__value">{this.props.data.rating}</span>
+                        <span className="rating__value">{this.props.doctor.rating}</span>
                         <span className="rating__overall">5</span>
                       </div>
                       <div className="rating__block">
                         <span className="rating__name">Avaliações</span>
-                        <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                        <span className="rating__value">{this.props.doctor.reviewsNumber}</span>
                       </div>
                     </div>
                   </section>
@@ -56,26 +56,6 @@ var DocContainer = React.createClass({
                   <section className="doctor doctor--user doctor--doctor-page">
                     <Doctor ind={ind} data={this.props.doctor}/>
                   </section>
-                    <div className="info">
-                      <div className="especialidades brd-cyan-top">
-                          <div>
-                            <div>Serviços</div>
-                            <div>
-                              <div>{this.props.doctor.services}</div>
-                            </div>
-                          </div>
-                          <div>
-                          </div>
-                          <div>
-                            <div>Cursos</div>
-                            <div>
-                                <div>{this.props.doctor.courses}</div>
-                            </div>
-                          </div>
-                      </div>
-                      <ReviewList data={this.props.doctor.reviews}/>
-                      <DocSimList doctor={this.props.doctor}/>
-                    </div>
                 </section>
                 <SideBar {...this.props}/>
               </section>
