@@ -4,7 +4,7 @@ import {formQuery} from './utils.js'
 
 function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pathname, kids, home, network, orderBy) {
     var pages = [];
-    console.log('Pagination ', searchType, specialityId, regionId, currentPage, maxPage, pathname, kids, home, network, orderBy)
+    /*console.log('Pagination ', searchType, specialityId, regionId, currentPage, maxPage, pathname, kids, home, network, orderBy)*/
     function page(pageText, pageClassName, pageValue, url) {
         this.pageText = pageText;
         this.pageClassName = pageClassName;
@@ -330,14 +330,14 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
         }
 
     }
-    console.log('Pagination pages: ', pages)
+    /*console.log('Pagination pages: ', pages)*/
     return (pages);
 
 }
 
 var PageList = React.createClass({
     render: function () {
-        console.log('PageList ', this.props.location.data.pathname)
+        /*console.log('PageList ', this.props.location.data.pathname)*/
         var data = Pagination(this.props.searchType, this.props.specialityId, this.props.regionId, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.data.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
         var pageNodes = data.map(function (page) {
             return (

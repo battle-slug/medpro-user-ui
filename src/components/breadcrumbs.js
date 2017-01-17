@@ -4,20 +4,20 @@ import {currentRegIdCreator, currentSpecIdCreator} from './actions.js'
 import {formQuery} from './utils.js'
 
 
-var clinName = React.createClass({
+var clinicName = React.createClass({
     render: function () {
-        console.log("Name: ", this.props)
+        /*console.log("Name: ", this.props)*/
         return (
-            <a className="current">{this.props.clinic.commercial_name}</a>
+          <a className="current">{this.props.clinic.commercial_name}</a>
         )
     }
 });
 
-var docName = React.createClass({
+var doctorName = React.createClass({
     render: function () {
-        console.log("Name: ", this.props)
+        /*console.log("Name: ", this.props)*/
         return (
-            <a className="current">{this.props.doctor.firstName + ' ' + this.props.doctor.lastName}</a>
+          <a className="current">{this.props.doctor.firstName + ' ' + this.props.doctor.lastName}</a>
         )
     }
 });
@@ -32,7 +32,6 @@ var Breadcrumbs = React.createClass({
 
 
     render: function () {
-
         var query = this.props.searchType == 'doctors' ? formQuery([
             {
                 name: 'kids',
@@ -64,7 +63,7 @@ var Breadcrumbs = React.createClass({
                 value: this.props.orderBy
             },
         ]);
-        console.log("this.props.ind = ", this.props.ind)
+        /*console.log("this.props.ind = ", this.props.ind)*/
         return (
           <nav className="breadcrumbs">
 						<ul className="breadcrumbs__list">
@@ -75,18 +74,24 @@ var Breadcrumbs = React.createClass({
 								<Link to={`/search/${this.props.searchType}`}
                       query={query}
                       onClick={this.handleClick}
-                      className="breadcrumbs__link">{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}</Link>
+                      className="breadcrumbs__link">{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
+                </Link>
 							</li>
-              <li className="breadcrumbs__item">
-								<Link to={`/search/${this.props.searchType}`}
-                      query={{speciality: this.props.specialityId}}
-                      className="breadcrumbs__link">{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
-							</li>
-              <li className="breadcrumbs__item">
-								<span className="breadcrumbs__link">
-                {this.props.ind === 'isClinicPage' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
-                </span>
-							</li>
+              {this.props.ind === 'isDoctorPage' || this.props.ind === 'isClinicPage' ? null :
+                <li className="breadcrumbs__item">
+                  <Link to={`/search/${this.props.searchType}`}
+                        query={{speciality: this.props.specialityId}}
+                        className="breadcrumbs__link">{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}
+                  </Link>
+                </li>
+              }
+              {this.props.ind === 'isSearchPage' ? null :
+                <li className="breadcrumbs__item">
+                  <span className="breadcrumbs__link">
+                  {this.props.ind === 'isClinicPage' ? this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+                  </span>
+                </li>
+              }
 						</ul>
 					</nav>
 

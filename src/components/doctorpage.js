@@ -6,6 +6,7 @@ import {searchTypeCreator} from './actions.js'
 import Breadcrumbs from './Breadcrumbs.js'
 import Header from './Header.js'
 import SearchField from './SearchField.js'
+import PageHeader from './PageHeader.js'
 import Doctor from './Doctor.js'
 import SimilarDoctorsList from './SimilarDoctors.js'
 import SideBar from './SideBar.js'
@@ -20,36 +21,20 @@ var DocContainer = React.createClass({
     render: function () {
         var index = false;
         var ind = 'isDoctorPage';
-        console.log("Doctor is ", this.props.doctor)
+        /*console.log("Doctor is ", this.props.doctor)*/
 
         return (
           <div className="container container--user">
             <Header />
             <section className="main">
-              <section className="main__header">
-                <SearchField history={this.context.history}
-                             index={index}
-                             {...this.props}/>
-              </section>
+              <Link to="/promos" className="promo-btn">Promoções</Link>
+              <SearchField history={this.context.history}
+                           index={index}
+                           {...this.props}/>
               <section className="main__content">
                 <section className="main__content-block">
                   <Breadcrumbs ind={ind} {...this.props}/>
-                  <section className="main__content-wrapper">
-                    <h1 className="main__content-header">
-                      <span>{this.props.doctor.firstName} {this.props.doctor.lastName}</span>
-                    </h1>
-                    <div className="rating">
-                      <div className="rating__block">
-                        <span className="rating__name">Rating</span>
-                        <span className="rating__value">{this.props.doctor.rating}</span>
-                        <span className="rating__overall">5</span>
-                      </div>
-                      <div className="rating__block">
-                        <span className="rating__name">Avaliações</span>
-                        <span className="rating__value">{this.props.doctor.reviewsNumber}</span>
-                      </div>
-                    </div>
-                  </section>
+                  <PageHeader ind={ind} {...this.props}/>
                   <div className="main__content-additional">
         						{this.props.doctor.specialitiesInString}
         					</div>

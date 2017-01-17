@@ -38,7 +38,7 @@ var Tabs = React.createClass({
     },
 
     handleClinicTab: function () {
-        console.log("handleTabDoctor fired, field");
+        /*console.log("handleTabDoctor fired, field");*/
         var url = formUrl('/search/clinics', [
             {
                 name: 'speciality',
@@ -66,32 +66,32 @@ var Tabs = React.createClass({
     },
 
     render: function () {
-        return (
-          <ul className="select__tabs">
-            {this.props.searchType === 'doctors' ?
-            <li className="select__tabs-item select__tabs-item--active">
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Medicos</span>
-              </a>
-            </li> :
-            <li className="select__tabs-item" onClick={this.handleDoctorTab}>
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Medicos</span>
-              </a>
-            </li>}
-            {this.props.searchType === 'clinics' ?
-            <li className="select__tabs-item select__tabs-item--active">
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Clínicas</span>
-              </a>
-            </li> :
-            <li className="select__tabs-item" onClick={this.handleClinicTab}>
-              <a className="select__tabs-link" href="#">
-                <span className="select__tabs-link-text">Clínicas</span>
-              </a>
-            </li>}
-          </ul>
-        );
+      return (
+        <ul className="select__tabs">
+          {this.props.searchType === 'doctors' ?
+          <li className="select__tabs-item select__tabs-item--active">
+            <a className="select__tabs-link" href="#">
+              <span className="select__tabs-link-text">Medicos</span>
+            </a>
+          </li> :
+          <li className="select__tabs-item" onClick={this.handleDoctorTab}>
+            <a className="select__tabs-link" href="#">
+              <span className="select__tabs-link-text">Medicos</span>
+            </a>
+          </li>}
+          {this.props.searchType === 'clinics' ?
+          <li className="select__tabs-item select__tabs-item--active">
+            <a className="select__tabs-link" href="#">
+              <span className="select__tabs-link-text">Clínicas</span>
+            </a>
+          </li> :
+          <li className="select__tabs-item" onClick={this.handleClinicTab}>
+            <a className="select__tabs-link" href="#">
+              <span className="select__tabs-link-text">Clínicas</span>
+            </a>
+          </li>}
+        </ul>
+      );
     }
 });
 
@@ -286,10 +286,10 @@ var SearchField = React.createClass({
     },
 
     getSpecName: function (specId) {
-        console.log("getSpecName called with id", specId)
+        /*console.log("getSpecName called with id", specId)*/
         for (var i = 0; i < this.props.optionsSpec.length; i++) {
             if (this.props.optionsSpec[i].value == specId) {
-                console.log("New spec name is ", this.props.optionsSpec[i].label)
+                /*console.log("New spec name is ", this.props.optionsSpec[i].label)*/
                 return this.props.optionsSpec[i].label
             }
         }
@@ -374,7 +374,8 @@ var SearchField = React.createClass({
             }]);
 
         return (
-          <div className="select">
+          <section className="main__header">
+            <div className="select">
               <Tabs {...this.props}/>
               <div className="select__search">
                 <Select ref="stateSelect" autofocus
@@ -402,7 +403,8 @@ var SearchField = React.createClass({
                   <span>Pesquisar</span>
                 </Link>
               </div>
-          </div>
+            </div>
+          </section>
         );
     }
 });

@@ -26,7 +26,8 @@ var IndexContainer = React.createClass({
                 </div>
               </h1>
               <SearchField index={index}
-                {...this.props} history={this.context.history}/>
+                           {...this.props}
+                           history={this.context.history}/>
               <Counters/>
             </section>
             <Footer/>

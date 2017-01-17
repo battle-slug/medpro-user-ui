@@ -5,7 +5,7 @@ import {homeCreator, kidsCreator} from './actions.js'
 
 var DoctorsTypeFilter = React.createClass({
     handleChange: function (field, e) {
-        console.log("handleAndTransit fired, field: ", field, "e: ", e);
+        /*console.log("handleAndTransit fired, field: ", field, "e: ", e);*/
         var checkedValue = e.target.checked ? e.target.checked : 'all';
 
         if (field == 'home') {

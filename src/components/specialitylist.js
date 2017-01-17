@@ -5,14 +5,14 @@ var SpecialityList = React.createClass({
     render: function () {
         var specNodes = this.props.data.map(function (speciality) {
             return (
-                <Speciality key={speciality.speciality_id} data={speciality.specName}>
-                </Speciality>
+              <Speciality key={speciality.speciality_id} data={speciality.specName}>
+              </Speciality>
             );
         });
         specNodes = intersperse(specNodes, ", ");
 
         return (
-            <h2>{specNodes}</h2>
+          <h2>{specNodes}</h2>
         );
     }
 });
@@ -21,7 +21,7 @@ var SpecialityList = React.createClass({
 var Speciality = React.createClass({
     render: function () {
         return (
-            <span>{this.props.data}</span>
+          <span>{this.props.data}</span>
         );
     }
 });

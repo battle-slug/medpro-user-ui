@@ -2,7 +2,7 @@ var React = require('react');
 var Link = require('react-router').Link;
 import ReviewsList from './Reviews.js'
 import SimilarDoctorsList from './SimilarDoctors.js'
-import DoctorClinicsList from './doctorclinicslist.js'
+import DoctorClinicsList from './DoctorClinicsList.js'
 import SpecialityList from './SpecialityList.js'
 import {docIndDispatcher} from './dispatchers.js'
 
@@ -135,9 +135,9 @@ var Doctor = React.createClass({
                       </ul>
                     </li>
                     <li className="doctor__extra-block-item">
-                      <span className="doctor__extra-block-item-label">Cursos</span>
+                      <span className="doctor__extra-block-item-label">Educação</span>
                       <ul className="doctor__extra-block-list">
-                        <li className="doctor__extra-block-list-item">{this.props.data.courses}</li>
+                        <li className="doctor__extra-block-list-item">{this.props.data.education}</li>
                       </ul>
                     </li>
                   </ul>

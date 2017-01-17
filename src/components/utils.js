@@ -13,7 +13,7 @@ export function formQuery(parameters) {
 }
 
 export function formUrl(pathname, parameters) {
-    console.log('FormUrl parameters are ', parameters)
+    /*console.log('FormUrl parameters are ', parameters)*/
     var url = pathname
     for (var i = 0; i < parameters.length; i++) {
         if (parameters[i].value == null || parameters[i].value == undefined || parameters[i].value == '' || parameters[i].value == 'all') {
@@ -23,7 +23,7 @@ export function formUrl(pathname, parameters) {
             url = url.indexOf('?') > 0 ? url.concat('&', parameters[i].name, '=', parameters[i].value) : url.concat('?', parameters[i].name, '=', parameters[i].value)
         }
     }
-    console.log('FormUrl final url is ', url);
+    /*console.log('FormUrl final url is ', url);*/
     return url
 }
 
@@ -99,7 +99,7 @@ export function intersperse(arr, sep) {
 
 export function fetch(location) {
 
-    console.log("Location in fetch is ", location);
+    /*console.log("Location in fetch is ", location);*/
     locationDispatcher(locationCreator(location));
     var url = "/api" + location.pathname + location.search;
     if (location.pathname.indexOf("search/doctors") > -1) {
@@ -135,7 +135,7 @@ export function loadResultsFromServer(url, callback) {
         dataType: 'json',
         cache: false,
         success: (function (data) {
-            console.log("data in loadResultsFromServer is ", data, "url is ", newurl);
+            /*console.log("data in loadResultsFromServer is ", data, "url is ", newurl);*/
             callback(data);
         }).bind(this),
         error: (function (xhr, status, err) {

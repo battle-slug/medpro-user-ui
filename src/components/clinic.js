@@ -1,22 +1,30 @@
 var React = require('react');
 var Link = require('react-router').Link;
+var Select = require('react-select');
+var connect = require('react-redux').connect;
+
+import Doctor from './Doctor.js'
+import ReviewsList from './Reviews.js'
+import PromoList from './Promos.js'
+import SimilarClinicsList from './SimilarClinics.js'
 import SpecialityList from './SpecialityList.js'
 import {PIC_PATH} from './env_variables.js'
+import {setClinDocsCreator, searchTypeCreator} from './actions.js'
 
 var ClinicMakeAppointment = React.createClass({
     render: function () {
-        return (
-          <button type="button" className="btn btn--center btn--small">
-            <Link to={`/clinics/${this.props.data.clinic_id}`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
-          </button>
-        );
+      return (
+        <button type="button" className="btn btn--center btn--small">
+          <Link to={`/clinics/${this.props.data.clinic_id}`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
+        </button>
+      );
     }
 });
 
 var Clinic = React.createClass({
 
     render: function () {
-        console.log("Rendering clinic, ", this.props.data)
+        /*console.log("Rendering clinic, ", this.props.data);*/
         return (
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
@@ -68,7 +76,42 @@ var Clinic = React.createClass({
 							</div>
               {this.props.ind ? null : <ClinicMakeAppointment data={this.props.data}/>}
 						</div>
+            {this.props.ind === 'isClinicPage' ?
+              <div style={{ width: '100%' }}>
+                <section className="doctor__section">
+                  <ul className="doctor__tabs">
+                    <li className={this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
+                        onClick={this.props.clinicTab !== 'doctors' ? this.props.clinicTabClick.bind(null, 'doctors') : ''}>
+                      <a href="#doctors" className="doctor__tabs-link">
+                        <span className="doctor__tabs-link-text">Médicos</span>
+                      </a>
+                    </li>
+                    <li className={this.props.clinicTab === 'reviews' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
+                        onClick={this.props.clinicTab !== 'reviews' ? this.props.clinicTabClick.bind(null, 'reviews') : ''}>
+                      <a href="#reviews" className="doctor__tabs-link">
+                        <span className="doctor__tabs-link-text">Avaliações</span>
+                      </a>
+                    </li>
+                    <li className={this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
+                        onClick={this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : ''}>
+                      <a href="#discounts" className="doctor__tabs-link">
+                        <span className="doctor__tabs-link-text">Promoções</span>
+                      </a>
+                    </li>
+                  </ul>
+                  {this.props.clinicTab == 'doctors' ?
+                    <ClinicDoctorsList {...this.props} dispatch = {this.props.dispatch}/> : this.props.clinicTab === 'reviews' ?
+                    <ReviewsList data={this.props.clinic.reviews}/> :
+                    <PromoList data={this.props.promosResultList}/>}
+                </section>
+                <SimilarClinicsList data={this.props.data}/>
+              </div> : null}
 					</article>
+
+          /*{this.props.clinicTab == 'doctors' ?
+            <ClinicDoctorsList {...this.props}/> : this.props.clinicTab == 'reviews' ?
+            <ReviewsList data={this.props.clinic.reviews}/> :
+            <PromoList data={this.props.promosResultList}/>}*/
 
             /*<div className="clinica">
                 <div className="photo_container">
@@ -131,5 +174,105 @@ var Clinic = React.createClass({
         );
     }
 });
+
+var ClinicDoctorsList = React.createClass({
+
+    componentDidMount: function () {
+        this.loadDoctorsFromServer(this.props.data, this.state.specId)
+    },
+
+    componentWillReceiveProps: function (nextProps) {
+        if (nextProps.data.clinic_id !== this.props.data.clinic_id) {
+            this.loadDoctorsFromServer(nextProps.data, this.state.specId)
+        }
+    },
+
+    loadDoctorsFromServer: function (clinic, specId) {
+        var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
+        $.ajax({
+            url: newurl,
+            dataType: 'json',
+            cache: false,
+            success: (function (data) {
+                this.props.dispatch(setClinDocsCreator(data))
+            }).bind(this),
+            error: (function (xhr, status, err) {
+                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+            }).bind(this)
+        });
+    },
+
+
+    getInitialState: function () {
+        return ({
+            clinicTab: 'doctors',
+            searchable: true
+        })
+    },
+
+    propTypes: {
+        label: React.PropTypes.string,
+        searchable: React.PropTypes.bool,
+    },
+
+
+    renderOption: function (option) {
+        return <span style={{ color: option.color }}>{option.label} </span>;
+    },
+
+
+    renderSpecValue: function (option) {
+        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+    },
+
+
+    updateSpecValue (newValue) {
+        this.loadDoctorsFromServer(this.props.clinic, newValue)
+        this.setState({
+            specId: newValue
+        });
+    },
+
+    render: function () {
+        var ind = 'isClinicPage';
+        var docNodes = this.props.clindocs.map(function (doc) {
+          return (
+            <li key={doc.doctor_id}>
+              <Doctor data={doc} ind={ind}></Doctor>
+            </li>
+          );
+        });
+        return (
+          <div>
+            <Select ref="stateSelect"
+                    options={this.props.optionsSpec}
+                    optionRenderer={this.renderOption}
+                    value={this.state.specId}
+                    onChange={this.updateSpecValue}
+                    valueRenderer={this.renderSpecValue}
+                    searchable={this.state.searchable}
+                    placeholder="Enter speciality to find doctor"/>
+            <ul className="doctor doctor--clinic-page">
+              {docNodes}
+            </ul>
+          </div>
+
+          /*<div className="persons">
+            <div name="especialidade" id="especialidade">
+              <Select ref="stateSelect"
+                      options={this.props.optionsSpec}
+                      optionRenderer={this.renderOption}
+                      value={this.state.specId}
+                      onChange={this.updateSpecValue}
+                      valueRenderer={this.renderSpecValue}
+                      searchable={this.state.searchable}
+                      placeholder="Enter speciality to find doctor"/>
+            </div>
+            {docNodes}
+          </div>*/
+        )
+    }
+});
+
 
 module.exports = Clinic;

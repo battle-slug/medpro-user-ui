@@ -20,22 +20,19 @@ var PromosContainer = React.createClass({
 
     render: function () {
         var index = false;
+        var ind = 'isSearchPage';
 
         return (
           <div className="container container--user">
             <Header/>
             <section className="main">
-
-              <section className="main__header">
-                <SearchField history={this.context.history} index={index}
-                    {...this.props}/>
-              </section>
-
+              <SearchField history={this.context.history} index={index}
+                  {...this.props}/>
               <section className="main__content">
 
                 <section className="main__content-block">
-                  <Breadcrumbs/>
-                  
+                  <Breadcrumbs ind={ind}/>
+
         					<h1 className="main__content-header">
         						<span>Promoções</span>
         					</h1>
@@ -57,7 +54,7 @@ var PromosContainer = React.createClass({
 
                   <PromoList data={this.props.promos.resultList}/>
                   <PageList entities={this.props.promos}
-                      {...this.props}/>
+                                     {...this.props}/>
                 </section>
 
                 <SideBar {...this.props}/>

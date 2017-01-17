@@ -188,15 +188,15 @@ var ScheduleContainer = React.createClass({
     },
 
     onChangeAgree: function (event) {
-        console.log('this state onChangeAgree', this.state);
+        /*console.log('this state onChangeAgree', this.state);*/
         this.setState({agreed: event.target.checked});
-        console.log("Agreed:", event.target.checked)
+        /*console.log("Agreed:", event.target.checked)*/
     },
 
     //_________________________________________________________________________________________
 
     dispatchFields: function (fieldName, wrong, value) {
-        console.log('dispatchFields', fieldName, wrong, value);
+        /*console.log('dispatchFields', fieldName, wrong, value);*/
         var startTime = this.state.scheduleFields.startTime;
         var endTime = this.state.scheduleFields.endTime;
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
@@ -315,7 +315,7 @@ var ScheduleContainer = React.createClass({
     },
 
     prepareForSaving: function (data) {
-        console.log('prepareForSaving', data);
+        /*console.log('prepareForSaving', data);*/
         data.patient.birthDate = this.addBirthDateOnSave(data.patient.birthDate);
         //if (this.props.currentAppointmentId === this.props.editAppointmentFlag) {
         //    data.created = undefined;
@@ -341,10 +341,10 @@ var ScheduleContainer = React.createClass({
         tempData.startTime=startTime;
         tempData.endTime=endTime;
         tempData[fieldName] = value;
-        console.log('onChangeSelect', '|' + value + '|', fieldName);
+        /*console.log('onChangeSelect', '|' + value + '|', fieldName);*/
         if (value === undefined || value === null || value === '' || value.length === 0) {
 
-            console.log('onChangeSelect value empty');
+            /*console.log('onChangeSelect value empty');*/
             tempWrongFields[fieldName] = true;
 
             this.setState({
@@ -353,7 +353,7 @@ var ScheduleContainer = React.createClass({
 
         }
         else {
-            console.log('onChangeSelect value not empty');
+            /*console.log('onChangeSelect value not empty');*/
             tempWrongFields[fieldName] = false;
             this.setState({
                 wrongFields: tempWrongFields,
@@ -406,7 +406,7 @@ var ScheduleContainer = React.createClass({
         var redBorder = {
             border: '1px solid red'
         };
-        console.log('this.state', this.state);
+        /*console.log('this.state', this.state);*/
         return (
             <div id="div_marcar_consulta" className="brd">
                 <div className="header">

@@ -4,7 +4,7 @@ var Link = require('react-router').Link;
 var DoctorClinicsList = React.createClass({
 
     render: function () {
-        console.log("DoctorClinicsList", this.props.doctor)
+        /*console.log("DoctorClinicsList", this.props.doctor)*/
         var clinicNodes = this.props.data.map(function (clinic) {
             return (
               <DoctorClinic key={clinic.id.clinic_id} data={clinic}/>

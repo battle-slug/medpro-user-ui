@@ -418,7 +418,7 @@ var RegisterContainer = React.createClass({
         if (this.state.agreed && !this.state.nameWrong && !this.state.phoneWrong && !this.state.emailWrong && !this.state.addressWrong && !this.state.nifWrong
             && !this.state.selectedSpecsEmpty && !this.state.selectedInsEmpty && !this.state.loginBusy && !this.state.loginShort && !this.state.nifWrong
             && !this.state.pwdShort && !this.state.pwdRepeatWrong && !this.state.loginEmailWrong && !this.state.loginEmailRepeatWrong) {
-            console.log("Everything is OK!");
+            /*console.log("Everything is OK!");*/
             var registerDTO = {
                 "obcervacoes": this.state.obcervacoes,
                 "recaptchaResponse": this.state.recaptchaResponse,
@@ -468,7 +468,7 @@ var RegisterContainer = React.createClass({
 
 
     verifyCallback: function (response) {
-        console.log("Recaptcha response: ", response);
+        /*console.log("Recaptcha response: ", response);*/
         this.setState({recaptchaResponse: response})
     },
 

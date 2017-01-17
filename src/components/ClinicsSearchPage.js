@@ -17,22 +17,23 @@ var ClinicsContainer = React.createClass({
 
     render: function () {
         var index = false;
-        return (
+        var ind = 'isSearchPage';
+        console.log('ind is', this.ind);
 
+        return (
           <div className="container container--user">
             <Header/>
             <section className="main">
+              <Link to="/promos" className="promo-btn">Promoções</Link>
 
-              <section className="main__header">
-                <SearchField history={this.context.history}
-                             index={index}
-                             handleTab={this.handleTab}
-                             {...this.props}/>
-              </section>
+              <SearchField history={this.context.history}
+                           index={index}
+                           handleTab={this.handleTab}
+                           {...this.props}/>
               <section className="main__content">
                 <section className="main__content-block">
 
-                  <Breadcrumbs {...this.props}/>
+                  <Breadcrumbs ind={ind} {...this.props}/>
                   <h1 className="main__content-header">
         						<span>Clínicas</span>
         					</h1>
