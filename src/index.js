@@ -10,7 +10,7 @@ var Provider = require('react-redux').Provider;
 
 import store from './components/store.js' // uncomment when served from tomcat
 import Index from './components/IndexPage.js'
-import Schedule from './components/schedule.js'
+import MakeAppointmentPage from './components/MakeAppointmentPage.js'
 import Clin from './components/ClinicPage.js'
 import Doc from './components/DoctorPage.js'
 import Clinics from './components/ClinicsSearchPage.js'
@@ -100,7 +100,7 @@ ReactDOM.render(
             <Route path="/search/clinics" component={Clinics}/>
             <Route path="/clinics/:clinic_id" component={Clin}/>
             <Route path="/doctors/:doctor_id" component={Doc}/>
-            <Route path="/schedule" component={Schedule}/>
+            <Route path="/schedule" component={MakeAppointmentPage}/>
             <Route path="/scheduling_successful" component={SchedulingSuccessful}/>
             <Route path="/promos" component={Promos}/>
             <Route path="/register" component={RegisterClinicPage}/>

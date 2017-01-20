@@ -24,6 +24,7 @@ var ClinicMakeAppointment = React.createClass({
 var Clinic = React.createClass({
 
     render: function () {
+      console.log('reviews number', this.props.data.reviewsNumber);
         /*console.log("Rendering clinic, ", this.props.data);*/
         return (
           <article className="doctor__item">
@@ -41,17 +42,18 @@ var Clinic = React.createClass({
                   <h2 className="doctor__name">
                     <Link to={`/clinics/${this.props.data.clinic_id}`}>{this.props.data.commercial_name}</Link>
                   </h2>
-                  <div className="rating">
-                    <div className="rating__block">
-                      <span className="rating__name">Rating</span>
-                      <span className="rating__value">{this.props.data.rating}</span>
-                      <span className="rating__overall">5</span>
-                    </div>
-                    <div className="rating__block">
-                      <span className="rating__name">Avaliações</span>
-                      <span className="rating__value">{this.props.data.reviewsNumber}</span>
-                    </div>
-                  </div>
+                  {this.props.data.reviewsNumber === 0 ? null :
+                    <div className="rating">
+                      <div className="rating__block">
+                        <span className="rating__name">Rating</span>
+                        <span className="rating__value">{this.props.data.rating}</span>
+                        <span className="rating__overall">5</span>
+                      </div>
+                      <div className="rating__block">
+                        <span className="rating__name">Avaliações</span>
+                        <span className="rating__value">{this.props.data.reviewsNumber}</span>
+                      </div>
+                    </div>}
                 </div>}
 							<p className="doctor__describe">{this.props.data.description}</p>
 

@@ -1,11 +1,14 @@
 var React = require('react');
 var Link = require('react-router').Link;
-import Calendar from './Calendar.js'
-import {mapStateToProps} from './mapstatetoprops.js'
 var connect = require('react-redux').connect;
 var Select = require('react-select');
 var moment = require('moment');
+
+import Header from './Header.js'
+import Calendar from './Calendar.js'
+import Footer from './Footer.js'
 import SpecialityList from './SpecialityList.js'
+import {mapStateToProps} from './mapstatetoprops.js'
 
 var SimilarClinics = React.createClass({
     render: function () {
@@ -13,33 +16,54 @@ var SimilarClinics = React.createClass({
         var selectUseMain = this.props.selectUseMain;
         var similarNodes = this.props.data.map(function (similarSchedule) {
             return (
-                <div className="row"
-                     key={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}>
-                    <div><input type="radio" name="clinica"
-                                id={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}
-                                onClick={selectSimilar.bind(null, similarSchedule)}/><label
-                        htmlFor={similarSchedule.clinic.id.clinic_id+'_'+similarSchedule.clinic.id.doctor_id}>{similarSchedule.clinic.commercial_name}
-                        -
-                        {similarSchedule.specialityName} -
-                        {similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName},
-                        price: {similarSchedule.clinic.price.toFixed(2) + ' €'}</label></div>
-                    <div>{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</div>
+              <li className="suggestion__item" key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
+                <input type="radio" name="offer-clinics" id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
+                       onClick={selectSimilar.bind(null, similarSchedule)}/>
+                <label htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
+                  <a href="#" className="suggestion__clinic" target="_blank">{similarSchedule.clinic.commercial_name}</a>
+                  <a href="#" className="suggestion__doctor" target="_blank">{similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName}</a>
+                </label>
+                <div className="suggestion__info">
+                  <span className="suggestion__date">{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</span>
                 </div>
+              </li>
+
+              /*<div className="row"
+                   key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
+                  <div><input type="radio" name="clinica"
+                              id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
+                              onClick={selectSimilar.bind(null, similarSchedule)}/><label
+                      htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>{similarSchedule.clinic.commercial_name}
+                      -
+                      {similarSchedule.specialityName} -
+                      {similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName},
+                      price: {similarSchedule.clinic.price.toFixed(2) + ' €'}</label></div>
+                  <div>{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</div>
+              </div>*/
             );
         });
-        return (<div className="clinica-container">
+        return (
+          <section className="suggestion">
+            <div className="suggestion__title">MEDPro oferece consulta vasia em outras clínicas</div>
+            <ul className="suggestion__block">
+              {similarNodes}
+            </ul>
+          </section>
+
+          /*<div className="clinica-container">
             <div className="row">
                 <div><input type="radio" name="clinica"
                             id='useMain' defaultChecked onClick={selectUseMain}/><label
                     htmlFor='useMain'>Choose another date and time for current doctor</label></div>
                 <div></div>
             </div>
-            {similarNodes}</div> )
+              {similarNodes}
+            </div>*/
+          )
     }
-
 });
 
-var ScheduleContainer = React.createClass({
+var MakeAppointmentContainer = React.createClass({
 
     propTypes: {
         label: React.PropTypes.string, searchable: React.PropTypes.bool,
@@ -220,8 +244,7 @@ var ScheduleContainer = React.createClass({
     },
 
 
-    addFieldToComponentState: function(fieldName, rule, event)
-    {
+    addFieldToComponentState: function(fieldName, rule, event) {
         var value = event.target.value;
         switch (rule) {
 
@@ -402,13 +425,218 @@ var ScheduleContainer = React.createClass({
     },
 
     render: function () {
-
-        var redBorder = {
-            border: '1px solid red'
-        };
         /*console.log('this.state', this.state);*/
         return (
-            <div id="div_marcar_consulta" className="brd">
+          <div className="container container--user">
+            <Header/>
+            <section className="main">
+              <form className="form form--make-appointment">
+                <h1 className="form__title">Marcar consulta</h1>
+                <a className="cancel">
+                  <i className="fa fa-close" aria-hidden="true"></i>
+                  <span>Fechar forma e acabar mudanças</span>
+                </a>
+                <fieldset>
+        					<legend className="form__header">
+        						<span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
+        					</legend>
+
+        					<div className={this.state.wrongFields['patient.name'] ? "form__item invalid-input" : "form__item"}>
+        						<label htmlFor="name">Nome completo<sup>*</sup></label>
+        						<input type="text" id="name" name="name" placeholder="Write your name and surname"
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}/>
+        					</div>
+
+        					<div className={this.state.wrongFields['patient.email'] ? "form__item invalid-input" : "form__item"}>
+        						<label htmlFor="email">Email<sup>*</sup></label>
+        						<input type="text" id="email" name="email" placeholder="name@example.com"
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}/>
+        					</div>
+
+        					<div className={this.state.wrongFields['patient.phone'] ? "form__item invalid-input" : "form__item"}>
+        						<label htmlFor="phone">Contacto telefónico<sup>*</sup></label>
+        						<input type="text" id="phone" name="phone" placeholder="+XXX X XXX XXXX"
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}/>
+        					</div>
+
+        					<div className="form__item">
+        						<label htmlFor="nif">NIF<sup>*</sup></label>
+        						<input type="text" id="nif" name="nif" placeholder="XXXXXXXXX"/>
+        					</div>
+
+        					<div className="form__item invalid-input">
+        						<label htmlFor="8">Seguro / Subsistema</label>
+                    <Select ref="stateSelect"
+                            options={this.state.optionsIns}
+                            optionRenderer={this.renderOption}
+                            value={this.state.scheduleFields.insuranceCompanyId}
+                            onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
+                            valueRenderer={this.renderValue}
+                            searchable={this.state.searchable}
+                            placeholder="Choose your insurance company"/>
+        					</div>
+
+        					<div className="form__item">
+        						<label htmlFor="patient-card-number">Numero de cartão</label>
+        						<input type="text" id="patient-card-number" name="patient-card-number" placeholder="Write your card number"/>
+        					</div>
+
+        					<div className={this.state.wrongFields['patient.insuranceNumber'] ? "form__item invalid-input" : "form__item"}>
+        						<label htmlFor="insurance-number">Numero utente
+        							<br/>de saúde<sup>*</sup>
+        						</label>
+        						<input type="text" id="insurance-number" name="insurance-number" placeholder="Write your I don't know how to translate"
+                                       onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}/>
+        					</div>
+        				</fieldset>
+
+                <fieldset>
+        					<legend className="form__header">
+        						<span>Pedido de marcação&nbsp;<span className="form__header--lower">(consulta, exame)</span></span>
+        					</legend>
+
+        					<div className="form__item">
+        						<span className="form__label"></span>
+        						<div className="form__options form__options--radio">
+        							<div className="form__item">
+        								<input type="radio" id="first-consult" name="appointment-form-radio" defaultChecked
+                                            onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}/>
+        								<label htmlFor="first-consult">1º consulta</label>
+        							</div>
+        							<div className="form__item">
+        								<input type="radio" id="not-first-consult" name="appointment-form-radio"
+                                            onChange={this.addFieldToComponentState.bind(null, 'notFirstConsultation', 'boolean')}/>
+        								<label htmlFor="not-first-consult">Subsequente</label>
+        							</div>
+        						</div>
+        					</div>
+
+        					<div className="form__item">
+        						<span className="form__label">Nome do médico</span>
+        						<span className="form__value">Tiago Pereira</span>
+        					</div>
+
+        					<div className="form__item">
+        						<span className="form__label">Especialidade</span>
+        						<span className="form__value">{this.props.doctor.specialitiesInString}</span>
+        					</div>
+
+        					<div className="form__item">
+        						<label>Clinica</label>
+                    <Select ref="stateSelect"
+                            options={this.state.clinicsSelect}
+                            optionRenderer={this.renderOption}
+                            value={this.state.clinic_id}
+                            onChange={this.updateClinicValue}
+                            valueRenderer={this.renderValue}
+                            searchable={this.state.searchable}
+                            clearable={this.state.clearable}
+                            placeholder="Choose clinic to see schedule"/>
+        					</div>
+
+        					<div className="form__item">
+        						<span className="form__label">Preço por consulta</span>
+        						<span className="form__value">{this.state.clinic.price == undefined ? null :
+                    this.state.clinic.price.toFixed(2) + ' €'}</span>
+        					</div>
+
+        					<div className="form__item">
+        						<label htmlFor="comment">Obcervações</label>
+        						<textarea id="comment" placeholder="Write your comment here"
+                              onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}></textarea>
+        					</div>
+
+                  <Calendar selectDate={this.selectDate}
+                            loadSimilars={this.loadSimilars}
+                            doctor_id={this.props.doctor.doctor_id}
+                            clinic_id={this.state.clinic_id}
+                            selected={moment.utc().startOf("day")}/>
+
+                  <SimilarClinics selectSimilar={this.selectSimilar}
+                                  selectUseMain={this.selectUseMain}
+                                  data={this.state.similarSchedules}/>
+			        	</fieldset>
+
+                <fieldset>
+        					<legend className="form__header">
+        						<span>Confirmação</span>
+        						<span className="form__header--lower">e outros informações</span>
+        					</legend>
+        					<section className="doctor doctor--user doctor--user-rating">
+        						<article className="doctor__item">
+
+        							<div className="doctor__image">
+                        <Link to={`/doctors/${this.state.doctor.doctor_id}`}>
+                          <img src={'/resources/pics/' + this.state.doctor.image + '.png'} alt="Doctor's name" width="115" height="115"/>
+                        </Link>
+        							</div>
+        							<div className="doctor__block">
+
+        								<div className="doctor__data">
+        									<h2 className="doctor__name">
+                            <Link to={`/doctors/${this.state.doctor.doctor_id}`}>
+                              <span>{this.state.doctor.firstName} {this.state.doctor.lastName}</span>
+                            </Link>
+        									</h2>
+        									<div className="doctor__specs">
+        										<span>{this.props.doctor.specialitiesInString}</span>
+        									</div>
+        								</div>
+
+        								<div className="doctor__contacts">
+        									<div className="doctor__contacts-item">
+        										<span className="doctor__contacts-title">Clinica</span>
+        										<span className="doctor__contacts-data">
+                              {this.state.similarClinic === undefined ?
+                               this.state.clinic.commercial_name :
+                               this.state.similarClinic.commercial_name}
+                            </span>
+        									</div>
+                          <div className="doctor__contacts-item">
+        										<span className="doctor__contacts-title">Address</span>
+        										<span className="doctor__contacts-data">
+                              {this.state.similarClinic === undefined ?
+                               this.state.clinic.address :
+                               this.state.similarClinic.address}
+                            </span>
+        									</div>
+        									<div className="doctor__contacts-item">
+        										<span className="doctor__contacts-title">Data escolhida</span>
+        										<span className="doctor__contacts-data">22/01/2017</span>
+        									</div>
+        									<div className="doctor__contacts-item">
+        										<span className="doctor__contacts-title">Hora escolhida</span>
+        										<span className="doctor__contacts-data">
+                              {this.state.scheduleFields.startTime === undefined ? "Date not selected" :
+                               this.state.scheduleFields.startTime.format('MMMM Do YYYY, HH:mm')}
+                            </span>
+        									</div>
+        									<div className="doctor__contacts-item">
+        										<span className="doctor__contacts-title">Preço por consulta</span>
+        										<span className="doctor__contacts-data">
+                              {this.state.similarClinic !== undefined ?
+                               this.state.similarClinic.price.toFixed(2) + ' €' :
+                               this.state.clinic.price == undefined ? null :
+                               this.state.clinic.price.toFixed(2) + ' €'}
+                            </span>
+        									</div>
+        								</div>
+        							</div>
+        						</article>
+        					</section>
+        				</fieldset>
+
+                <button className="btn form__btn">
+        					<span>Marcar</span>
+        				</button>
+
+              </form>
+            </section>
+            <Footer/>
+          </div>
+
+
+            /*<div id="div_marcar_consulta" className="brd">
                 <div className="header">
                     <div className="comment">* campos obrigatorios</div>
                     <div className="title">Marcar consulta</div>
@@ -420,41 +648,42 @@ var ScheduleContainer = React.createClass({
 
                     <div className="container">
                         <div className="column1">
-                            <div><label htmlFor="nome">Nome completo
+                            /*<div><label htmlFor="nome">Nome completo
                                 *</label><input type="text" name="nome"
                                                 id="nome"
                                                 onChange={this.addFieldToComponentState.bind(null, 'patient.name', 'notNull')}
                                                 style={this.state.wrongFields['patient.name']?redBorder:{}}></input>
-                            </div>
+                            </div>*/
 
-                            <div><label htmlFor="marada">Marada</label><input type="text"
+                            /*<div><label htmlFor="marada">Marada</label><input type="text"
                                                                               name="marada"
                                                                               style={this.state.wrongFields['patient.address']?redBorder:{}}
                                                                               id="marada"
                                                                               onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}></input>
-                            </div>
-                            <div><label htmlFor="numero">Numero utente<br/>de saúde *</label>
+                            </div>*/
+
+                            /*<div><label htmlFor="numero">Numero utente<br/>de saúde *</label>
                                 <input type="text" name="numero" id="numero"
                                        style={this.state.wrongFields['patient.insuranceNumber']?redBorder:{}}
                                        onChange={this.addFieldToComponentState.bind(null, 'patient.insuranceNumber', 'insuranceNumber')}></input>
                             </div>
                         </div>
                         <div className="column2">
-                            <div><label htmlFor="data">Data
+                            /*<div><label htmlFor="data">Data
                                 nascimento</label>
 
                                 <div><input type="text" placeholder="DD/MM/YYYY"
                                             onChange={this.addFieldToComponentState.bind(null, 'patient.birthDate', 'date')}
                                             style={this.state.wrongFields['patient.birthDate']?redBorder:{}}/>
                                 </div>
-                            </div>
-                            <div><label htmlFor="phone">Contacto telefónico
+                            </div>*/
+                            /*<div><label htmlFor="phone">Contacto telefónico
                                 *</label><input type="text" name="phone"
                                                 id="phone"
                                                 onChange={this.addFieldToComponentState.bind(null, 'patient.phone', 'phone')}
                                                 style={this.state.wrongFields['patient.phone']?redBorder:{}}></input>
-                            </div>
-                            <div><label htmlFor="email">E-mail *</label><input
+                            </div>*/
+                            /*<div><label htmlFor="email">E-mail *</label><input
                                 type="text" name="email"
                                 id="email"
                                 onChange={this.addFieldToComponentState.bind(null, 'patient.email', 'email')}
@@ -473,7 +702,7 @@ var ScheduleContainer = React.createClass({
                         <div className="column1">
                             <div><label></label>
 
-                                <div>
+                                /*<div>
                                     <input type="radio" name="radio1" id="consulta1" defaultChecked
                                            onChange={this.addFieldToComponentState.bind(null, 'firstConsultation', 'boolean')}></input><label
                                     htmlFor="consulta1">1º
@@ -483,11 +712,11 @@ var ScheduleContainer = React.createClass({
                                     htmlFor="subsequente">Subsequente</label>
                                 </div>
                             </div>
-                            <div><label>Especialidade *</label>
+                            /*<div><label>Especialidade *</label>
 
                                 <div className="especialidade">{this.props.specName}</div>
-                            </div>
-                            <div><label htmlFor="marada">Clinica *</label>
+                            </div>*/
+                            /*<div><label htmlFor="marada">Clinica *</label>
 
                                 <div>
                                     <Select ref="stateSelect"
@@ -510,7 +739,7 @@ var ScheduleContainer = React.createClass({
                             <div><label htmlFor="numero">Obcervações</label><textarea
                                 onChange={this.addFieldToComponentState.bind(null, 'comments', 'notNull')}></textarea>
                             </div>
-                            <div><label htmlFor="numero">Seguro / Subsistema</label>
+                            /*<div><label htmlFor="numero">Seguro / Subsistema</label>
                                 <Select ref="stateSelect"
                                         options={this.state.optionsIns}
                                         optionRenderer={this.renderOption}
@@ -598,15 +827,15 @@ var ScheduleContainer = React.createClass({
                         <button onClick={this.handleSaveButtonClick}>Confirmar marcação</button> :
                         null}
                 </div>
-            </div>
+            </div>*/
         )
     }
 });
 
-ScheduleContainer.contextTypes = {
+MakeAppointmentContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-var Schedule = connect(mapStateToProps)(ScheduleContainer);
+var MakeAppointmentPage = connect(mapStateToProps)(MakeAppointmentContainer);
 
-module.exports = Schedule;
+module.exports = MakeAppointmentPage;

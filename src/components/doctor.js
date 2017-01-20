@@ -85,17 +85,18 @@ var Doctor = React.createClass({
   									<h2 className="doctor__name">
   										<Link to={`/doctors/${this.props.data.doctor_id}`}>{this.props.data.firstName} {this.props.data.lastName}</Link>
   									</h2>
-  									<div className="rating">
-  										<div className="rating__block">
-  											<span className="rating__name">Rating</span>
-  											<span className="rating__value">{this.props.data.rating}</span>
-  											<span className="rating__overall">5</span>
-  										</div>
-  										<div className="rating__block">
-  											<span className="rating__name">Avaliações</span>
-  											<span className="rating__value">{this.props.data.reviewsNumber}</span>
-  										</div>
-  									</div>
+                    {this.props.data.reviewsNumber === 0 ? null :
+                      <div className="rating">
+    										<div className="rating__block">
+    											<span className="rating__name">Rating</span>
+    											<span className="rating__value">{this.props.data.rating}</span>
+    											<span className="rating__overall">5</span>
+    										</div>
+    										<div className="rating__block">
+    											<span className="rating__name">Avaliações</span>
+    											<span className="rating__value">{this.props.data.reviewsNumber}</span>
+    										</div>
+    									</div>}		
   								</div>}
 
                 {this.props.ind === 'isDoctorPage' ? null :

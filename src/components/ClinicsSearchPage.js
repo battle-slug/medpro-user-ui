@@ -18,7 +18,6 @@ var ClinicsContainer = React.createClass({
     render: function () {
         var index = false;
         var ind = 'isSearchPage';
-        console.log('ind is', this.ind);
 
         return (
           <div className="container container--user">
