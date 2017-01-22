@@ -17,8 +17,8 @@ import Clinics from './components/ClinicsSearchPage.js'
 import Doctors from './components/DoctorsSearchPage.js'
 import Promos from './components/promospage.js'
 import RegisterClinicPage from './components/RegisterClinicPage.js'
-import RegistrationSuccessful from './components/registrationSuccessful.js'
-import SchedulingSuccessful from './components/schedulingSuccessful.js'
+import RegistrationModalWindow from './components/RegistrationModalWindow.js'
+import MakeAppointmentModalWindow from './components/MakeAppointmentModalWindow.js'
 import {fetch, loadRegionsFromServer, loadSpecialitiesFromServer} from './components/utils.js'
 import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
@@ -101,10 +101,10 @@ ReactDOM.render(
             <Route path="/clinics/:clinic_id" component={Clin}/>
             <Route path="/doctors/:doctor_id" component={Doc}/>
             <Route path="/schedule" component={MakeAppointmentPage}/>
-            <Route path="/scheduling_successful" component={SchedulingSuccessful}/>
+            <Route path="/scheduling_successful" component={MakeAppointmentModalWindow}/>
             <Route path="/promos" component={Promos}/>
             <Route path="/register" component={RegisterClinicPage}/>
-            <Route path="/registration_successful" component={RegistrationSuccessful}/>
+            <Route path="/registration_successful" component={RegistrationModalWindow}/>
         </Router>
     </Provider>,
     document.getElementById("react_target")

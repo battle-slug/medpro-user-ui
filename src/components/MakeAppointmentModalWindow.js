@@ -4,7 +4,7 @@ var connect = require('react-redux').connect;
 import {mapStateToProps} from './mapstatetoprops.js';
 
 
-var SchedulingSuccessful = React.createClass({
+var MakeAppointmentModalWindow = React.createClass({
 
     componentDidMount: function() {
         var self = this;
@@ -13,7 +13,21 @@ var SchedulingSuccessful = React.createClass({
 
     render: function () {
         return (
-            <div id="div_success" className="brd">
+          <div id="success-alert" className="alert">
+          	<div className="alert-block alert-block--success">
+          		<h2 className="alert__title">Scheduling successful</h2>
+          		<p id="success-header" className="alert__text alert__text--additional"></p>
+          		<p id="success-text" className="alert__text">Please check your email for appointment confirmation. You will be redirected to main page shortly.</p>
+          		<button id="success-alert-closeButton" className="btn btn--center">
+          			<span>Fechar</span>
+          		</button>
+          		<a id="success-alert-close" className="alert__close">
+                <i className="fa fa-close" aria-hidden="true"></i>
+          		</a>
+          	</div>
+          </div>
+
+            /*<div id="div_success" className="brd">
                 <div className="header">
                     <div className="comment"></div>
                     <div className="title">Scheduling successful</div>
@@ -28,13 +42,13 @@ var SchedulingSuccessful = React.createClass({
                         <label></label>
                     </div>
                 </div>
-            </div>
+            </div>*/
         );
     }
 });
 
-SchedulingSuccessful.contextTypes = {
+MakeAppointmentModalWindow.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-module.exports = SchedulingSuccessful;
+module.exports = MakeAppointmentModalWindow;

@@ -24,7 +24,6 @@ var ClinicMakeAppointment = React.createClass({
 var Clinic = React.createClass({
 
     render: function () {
-      console.log('reviews number', this.props.data.reviewsNumber);
         /*console.log("Rendering clinic, ", this.props.data);*/
         return (
           <article className="doctor__item">

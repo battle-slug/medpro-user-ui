@@ -82,13 +82,13 @@
 
 	var _RegisterClinicPage2 = _interopRequireDefault(_RegisterClinicPage);
 
-	var _registrationSuccessful = __webpack_require__(433);
+	var _RegistrationModalWindow = __webpack_require__(437);
 
-	var _registrationSuccessful2 = _interopRequireDefault(_registrationSuccessful);
+	var _RegistrationModalWindow2 = _interopRequireDefault(_RegistrationModalWindow);
 
-	var _schedulingSuccessful = __webpack_require__(434);
+	var _MakeAppointmentModalWindow = __webpack_require__(438);
 
-	var _schedulingSuccessful2 = _interopRequireDefault(_schedulingSuccessful);
+	var _MakeAppointmentModalWindow2 = _interopRequireDefault(_MakeAppointmentModalWindow);
 
 	var _utils = __webpack_require__(233);
 
@@ -193,10 +193,10 @@
 	        React.createElement(Route, { path: '/clinics/:clinic_id', component: _ClinicPage2.default }),
 	        React.createElement(Route, { path: '/doctors/:doctor_id', component: _DoctorPage2.default }),
 	        React.createElement(Route, { path: '/schedule', component: _MakeAppointmentPage2.default }),
-	        React.createElement(Route, { path: '/scheduling_successful', component: _schedulingSuccessful2.default }),
+	        React.createElement(Route, { path: '/scheduling_successful', component: _MakeAppointmentModalWindow2.default }),
 	        React.createElement(Route, { path: '/promos', component: _promospage2.default }),
 	        React.createElement(Route, { path: '/register', component: _RegisterClinicPage2.default }),
-	        React.createElement(Route, { path: '/registration_successful', component: _registrationSuccessful2.default })
+	        React.createElement(Route, { path: '/registration_successful', component: _RegistrationModalWindow2.default })
 	    )
 	), document.getElementById("react_target"));
 
@@ -30662,7 +30662,6 @@
 
 
 	    render: function render() {
-	        console.log('reviews number', this.props.data.reviewsNumber);
 	        /*console.log("Rendering clinic, ", this.props.data);*/
 	        return React.createElement(
 	            'article',
@@ -49667,147 +49666,8 @@
 	module.exports = RegisterClinicForm;
 
 /***/ },
-/* 433 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _mapstatetoprops = __webpack_require__(243);
-
-	var React = __webpack_require__(27);
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
-
-
-	var RegistrationSuccessful = React.createClass({
-	    displayName: 'RegistrationSuccessful',
-
-
-	    componentDidMount: function componentDidMount() {
-	        setTimeout(function () {
-	            window.location = '/login';
-	        }, 5000);
-	    },
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { id: 'div_success', className: 'brd' },
-	            React.createElement(
-	                'div',
-	                { className: 'header' },
-	                React.createElement('div', { className: 'comment' }),
-	                React.createElement(
-	                    'div',
-	                    { className: 'title' },
-	                    'Registration successful'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'logo-container' },
-	                    React.createElement('a', { href: '/', className: 'logo' })
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                null,
-	                React.createElement(
-	                    'div',
-	                    { className: 'messages' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Please check your email for account activation. You will be redirected to login page shortly.'
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'messages' },
-	                    React.createElement('label', null)
-	                )
-	            )
-	        );
-	    }
-	});
-
-	RegistrationSuccessful.contextTypes = {
-	    history: React.PropTypes.object.isRequired
-	};
-
-	module.exports = RegistrationSuccessful;
-
-/***/ },
-/* 434 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _mapstatetoprops = __webpack_require__(243);
-
-	var React = __webpack_require__(27);
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
-
-
-	var SchedulingSuccessful = React.createClass({
-	    displayName: 'SchedulingSuccessful',
-
-
-	    componentDidMount: function componentDidMount() {
-	        var self = this;
-	        setTimeout(function () {
-	            self.context.history.pushState(null, '/search/doctors?page=1&orderBy=rating');
-	        }, 5000);
-	    },
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { id: 'div_success', className: 'brd' },
-	            React.createElement(
-	                'div',
-	                { className: 'header' },
-	                React.createElement('div', { className: 'comment' }),
-	                React.createElement(
-	                    'div',
-	                    { className: 'title' },
-	                    'Scheduling successful'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'logo-container' },
-	                    React.createElement('a', { href: '/', className: 'logo' })
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                null,
-	                React.createElement(
-	                    'div',
-	                    { className: 'messages' },
-	                    React.createElement(
-	                        'label',
-	                        null,
-	                        'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'messages' },
-	                    React.createElement('label', null)
-	                )
-	            )
-	        );
-	    }
-	});
-
-	SchedulingSuccessful.contextTypes = {
-	    history: React.PropTypes.object.isRequired
-	};
-
-	module.exports = SchedulingSuccessful;
-
-/***/ },
+/* 433 */,
+/* 434 */,
 /* 435 */
 /***/ function(module, exports, __webpack_require__) {
 
@@ -50412,6 +50272,173 @@
 	});
 
 	module.exports = Calendar;
+
+/***/ },
+/* 437 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _mapstatetoprops = __webpack_require__(243);
+
+	var React = __webpack_require__(27);
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+
+	var RegistrationModalWindow = React.createClass({
+	    displayName: 'RegistrationModalWindow',
+
+
+	    componentDidMount: function componentDidMount() {
+	        setTimeout(function () {
+	            window.location = '/login';
+	        }, 5000);
+	    },
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { id: 'success-alert', className: 'alert' },
+	            React.createElement(
+	                'div',
+	                { className: 'alert-block alert-block--success' },
+	                React.createElement(
+	                    'h2',
+	                    { className: 'alert__title' },
+	                    'Registration successful'
+	                ),
+	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
+	                React.createElement(
+	                    'p',
+	                    { id: 'success-text', className: 'alert__text' },
+	                    'Please check your email for account activation. You will be redirected to login page shortly.'
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Fechar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { id: 'success-alert-close', className: 'alert__close' },
+	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
+	                )
+	            )
+	        )
+
+	        /*<div id="div_success" className="brd">
+	            <div className="header">
+	                <div className="comment"></div>
+	                <div className="title">Registration successful</div>
+	                <div className="logo-container"><a href="/" className="logo"></a></div>
+	            </div>
+	              <div>
+	                <div className="messages">
+	                    <label>Please check your email for account activation. You will be redirected to login page shortly.</label>
+	                </div>
+	                <div className="messages">
+	                    <label></label>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	RegistrationModalWindow.contextTypes = {
+	    history: React.PropTypes.object.isRequired
+	};
+
+	module.exports = RegistrationModalWindow;
+
+/***/ },
+/* 438 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _mapstatetoprops = __webpack_require__(243);
+
+	var React = __webpack_require__(27);
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+
+	var MakeAppointmentModalWindow = React.createClass({
+	    displayName: 'MakeAppointmentModalWindow',
+
+
+	    componentDidMount: function componentDidMount() {
+	        var self = this;
+	        setTimeout(function () {
+	            self.context.history.pushState(null, '/search/doctors?page=1&orderBy=rating');
+	        }, 5000);
+	    },
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { id: 'success-alert', className: 'alert' },
+	            React.createElement(
+	                'div',
+	                { className: 'alert-block alert-block--success' },
+	                React.createElement(
+	                    'h2',
+	                    { className: 'alert__title' },
+	                    'Scheduling successful'
+	                ),
+	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
+	                React.createElement(
+	                    'p',
+	                    { id: 'success-text', className: 'alert__text' },
+	                    'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Fechar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { id: 'success-alert-close', className: 'alert__close' },
+	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
+	                )
+	            )
+	        )
+
+	        /*<div id="div_success" className="brd">
+	            <div className="header">
+	                <div className="comment"></div>
+	                <div className="title">Scheduling successful</div>
+	                <div className="logo-container"><a href="/" className="logo"></a></div>
+	            </div>
+	              <div>
+	                <div className="messages">
+	                    <label>Please check your email for appointment confirmation. You will be redirected to main page shortly.</label>
+	                </div>
+	                <div className="messages">
+	                    <label></label>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	MakeAppointmentModalWindow.contextTypes = {
+	    history: React.PropTypes.object.isRequired
+	};
+
+	module.exports = MakeAppointmentModalWindow;
 
 /***/ }
 /******/ ]);
