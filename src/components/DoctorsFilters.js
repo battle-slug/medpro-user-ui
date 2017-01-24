@@ -109,17 +109,17 @@ var DoctorsFilters = React.createClass({
               <Link to={`/search/${this.props.searchType}`}
                     query={queryReviews}
                     onClick={this.handleReviews}
-                    className="filters__sort-item filters__sort-item--active">Avaliações
+                    className={this.props.orderBy === 'reviewsNumber' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item"}>Avaliações
               </Link>
               <Link to={`/search/${this.props.searchType}`}
                     query={queryRating}
                     onClick={this.handleRating}
-                    className="filters__sort-item">Rating
+                    className={this.props.orderBy === 'rating' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item"}>Rating
               </Link>
               <Link to={`/search/${this.props.searchType}`}
                     query={queryPrice}
                     onClick={this.handlePrice}
-                    className="filters__sort-item">Preço
+                    className={this.props.orderBy === 'price' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item"}>Preço
               </Link>
 						</div>
             <DoctorsTypeFilter {...this.props}/>

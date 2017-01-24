@@ -426,6 +426,7 @@ var MakeAppointmentContainer = React.createClass({
 
     render: function () {
         /*console.log('this.state', this.state);*/
+        console.log('insurance company', this.state.scheduleFields.insuranceCompanyId);
         return (
           <div className="container container--user">
             <Header/>
@@ -462,18 +463,6 @@ var MakeAppointmentContainer = React.createClass({
         					<div className="form__item">
         						<label htmlFor="nif">NIF<sup>*</sup></label>
         						<input type="text" id="nif" name="nif" placeholder="XXXXXXXXX"/>
-        					</div>
-
-        					<div className="form__item invalid-input">
-        						<label htmlFor="8">Seguro / Subsistema</label>
-                    <Select ref="stateSelect"
-                            options={this.state.optionsIns}
-                            optionRenderer={this.renderOption}
-                            value={this.state.scheduleFields.insuranceCompanyId}
-                            onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
-                            valueRenderer={this.renderValue}
-                            searchable={this.state.searchable}
-                            placeholder="Choose your insurance company"/>
         					</div>
 
         					<div className="form__item">
@@ -513,7 +502,7 @@ var MakeAppointmentContainer = React.createClass({
 
         					<div className="form__item">
         						<span className="form__label">Nome do médico</span>
-        						<span className="form__value">Tiago Pereira</span>
+        						<span className="form__value">{this.props.doctor.firstName} {this.props.doctor.lastName}</span>
         					</div>
 
         					<div className="form__item">
@@ -532,6 +521,18 @@ var MakeAppointmentContainer = React.createClass({
                             searchable={this.state.searchable}
                             clearable={this.state.clearable}
                             placeholder="Choose clinic to see schedule"/>
+        					</div>
+
+                  <div className="form__item">
+        						<label htmlFor="8">Seguro / Subsistema</label>
+                    <Select ref="stateSelect"
+                            options={this.state.optionsIns}
+                            optionRenderer={this.renderOption}
+                            value={this.state.scheduleFields.insuranceCompanyId}
+                            onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
+                            valueRenderer={this.renderValue}
+                            searchable={this.state.searchable}
+                            placeholder="Choose your insurance company"/>
         					</div>
 
         					<div className="form__item">
@@ -601,11 +602,7 @@ var MakeAppointmentContainer = React.createClass({
                             </span>
         									</div>
         									<div className="doctor__contacts-item">
-        										<span className="doctor__contacts-title">Data escolhida</span>
-        										<span className="doctor__contacts-data">22/01/2017</span>
-        									</div>
-        									<div className="doctor__contacts-item">
-        										<span className="doctor__contacts-title">Hora escolhida</span>
+        										<span className="doctor__contacts-title">Data e hora escolhida</span>
         										<span className="doctor__contacts-data">
                               {this.state.scheduleFields.startTime === undefined ? "Date not selected" :
                                this.state.scheduleFields.startTime.format('MMMM Do YYYY, HH:mm')}
@@ -626,9 +623,19 @@ var MakeAppointmentContainer = React.createClass({
         					</section>
         				</fieldset>
 
-                <button className="btn form__btn">
+                <div className="form__item form__item--terms-checkbox">
+    							<input type="checkbox" id="terms" name="terms-agree" onChange={this.onChangeAgree}/>
+    							<label htmlFor="terms">
+    								<span>
+    									Li e aceito os <a href="">termos e condições</a> do MedPRO
+    								</span>
+    							</label>
+    						</div>
+
+                {this.state.agreed ?
+                <button className="btn form__btn" onClick={this.handleSaveButtonClick}>
         					<span>Marcar</span>
-        				</button>
+        				</button> : null}
 
               </form>
             </section>

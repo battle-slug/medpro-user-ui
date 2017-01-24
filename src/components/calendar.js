@@ -214,7 +214,8 @@ var Times = React.createClass({
         var hourNodes = this.props.hours.map(function (hour) {
             return (
                 /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-                    <div key={hour.text} className={'time' + (hour.start===selected? ' greenyellow':'')}
+                    <div key={hour.text}
+                         className={'time' + (hour.start===selected? ' greenyellow':'')}
                          onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
 
               hour.busy ?
@@ -227,7 +228,7 @@ var Times = React.createClass({
               <div key={hour.text}
                  className='calendar-times__time'
                  onClick={handleClick.bind(null, hour)}>
-                <div className={selectedTime==hour.start? 'status chosen':'status'}></div>
+                <div className={hour.start === selected ? 'status chosen' : 'status'}></div>
                 <div className='period'>{hour.text}</div>
               </div>
             );
