@@ -37,7 +37,7 @@ var ClinicsTypeFilter = React.createClass({
         return (
           <ul className="filters__type">
 						<li className="filters__type-item">
-							<input type="radio" name="myRadioInput" value="all" id="networkall" onChange={this.handleChange} checked/>
+							<input type="radio" name="myRadioInput" value="all" id="networkall" onChange={this.handleChange} defaultChecked/>
 							<label htmlFor="networkall">All</label>
 						</li>
 						<li className="filters__type-item">

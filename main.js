@@ -58,35 +58,35 @@
 
 	var _MakeAppointmentPage2 = _interopRequireDefault(_MakeAppointmentPage);
 
-	var _ClinicPage = __webpack_require__(297);
+	var _ClinicPage = __webpack_require__(409);
 
 	var _ClinicPage2 = _interopRequireDefault(_ClinicPage);
 
-	var _DoctorPage = __webpack_require__(420);
+	var _DoctorPage = __webpack_require__(421);
 
 	var _DoctorPage2 = _interopRequireDefault(_DoctorPage);
 
-	var _ClinicsSearchPage = __webpack_require__(421);
+	var _ClinicsSearchPage = __webpack_require__(422);
 
 	var _ClinicsSearchPage2 = _interopRequireDefault(_ClinicsSearchPage);
 
-	var _DoctorsSearchPage = __webpack_require__(426);
+	var _DoctorsSearchPage = __webpack_require__(427);
 
 	var _DoctorsSearchPage2 = _interopRequireDefault(_DoctorsSearchPage);
 
-	var _promospage = __webpack_require__(430);
+	var _promospage = __webpack_require__(431);
 
 	var _promospage2 = _interopRequireDefault(_promospage);
 
-	var _RegisterClinicPage = __webpack_require__(431);
+	var _RegisterClinicPage = __webpack_require__(432);
 
 	var _RegisterClinicPage2 = _interopRequireDefault(_RegisterClinicPage);
 
-	var _RegistrationModalWindow = __webpack_require__(437);
+	var _RegistrationModalWindow = __webpack_require__(434);
 
 	var _RegistrationModalWindow2 = _interopRequireDefault(_RegistrationModalWindow);
 
-	var _MakeAppointmentModalWindow = __webpack_require__(438);
+	var _MakeAppointmentModalWindow = __webpack_require__(435);
 
 	var _MakeAppointmentModalWindow2 = _interopRequireDefault(_MakeAppointmentModalWindow);
 
@@ -100,7 +100,7 @@
 	var ReactDOM = __webpack_require__(236);
 	var Router = __webpack_require__(183).Router;
 	var Route = __webpack_require__(183).Route;
-	var createBrowserHistory = __webpack_require__(435);
+	var createBrowserHistory = __webpack_require__(436);
 	var Provider = __webpack_require__(244).Provider;
 
 	//import {setOptReducer} from './components/reducers.js'// comment when
@@ -29096,7 +29096,7 @@
 
 	var _Header2 = _interopRequireDefault(_Header);
 
-	var _Calendar = __webpack_require__(436);
+	var _Calendar = __webpack_require__(297);
 
 	var _Calendar2 = _interopRequireDefault(_Calendar);
 
@@ -29104,7 +29104,7 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _SpecialityList = __webpack_require__(305);
+	var _SpecialityList = __webpack_require__(408);
 
 	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
@@ -29116,7 +29116,7 @@
 	var Link = __webpack_require__(183).Link;
 	var connect = __webpack_require__(244).connect;
 	var Select = __webpack_require__(235);
-	var moment = __webpack_require__(308);
+	var moment = __webpack_require__(298);
 
 	var SimilarClinics = React.createClass({
 	    displayName: 'SimilarClinics',
@@ -29559,6 +29559,7 @@
 
 	    render: function render() {
 	        /*console.log('this.state', this.state);*/
+	        console.log('insurance company', this.state.scheduleFields.insuranceCompanyId);
 	        return React.createElement(
 	            'div',
 	            { className: 'container container--user' },
@@ -29666,23 +29667,6 @@
 	                        ),
 	                        React.createElement(
 	                            'div',
-	                            { className: 'form__item invalid-input' },
-	                            React.createElement(
-	                                'label',
-	                                { htmlFor: '8' },
-	                                'Seguro / Subsistema'
-	                            ),
-	                            React.createElement(Select, { ref: 'stateSelect',
-	                                options: this.state.optionsIns,
-	                                optionRenderer: this.renderOption,
-	                                value: this.state.scheduleFields.insuranceCompanyId,
-	                                onChange: this.onChangeSelect.bind(this, 'insuranceCompanyId'),
-	                                valueRenderer: this.renderValue,
-	                                searchable: this.state.searchable,
-	                                placeholder: 'Choose your insurance company' })
-	                        ),
-	                        React.createElement(
-	                            'div',
 	                            { className: 'form__item' },
 	                            React.createElement(
 	                                'label',
@@ -29769,7 +29753,9 @@
 	                            React.createElement(
 	                                'span',
 	                                { className: 'form__value' },
-	                                'Tiago Pereira'
+	                                this.props.doctor.firstName,
+	                                ' ',
+	                                this.props.doctor.lastName
 	                            )
 	                        ),
 	                        React.createElement(
@@ -29803,6 +29789,23 @@
 	                                searchable: this.state.searchable,
 	                                clearable: this.state.clearable,
 	                                placeholder: 'Choose clinic to see schedule' })
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'form__item' },
+	                            React.createElement(
+	                                'label',
+	                                { htmlFor: '8' },
+	                                'Seguro / Subsistema'
+	                            ),
+	                            React.createElement(Select, { ref: 'stateSelect',
+	                                options: this.state.optionsIns,
+	                                optionRenderer: this.renderOption,
+	                                value: this.state.scheduleFields.insuranceCompanyId,
+	                                onChange: this.onChangeSelect.bind(this, 'insuranceCompanyId'),
+	                                valueRenderer: this.renderValue,
+	                                searchable: this.state.searchable,
+	                                placeholder: 'Choose your insurance company' })
 	                        ),
 	                        React.createElement(
 	                            'div',
@@ -29938,21 +29941,7 @@
 	                                            React.createElement(
 	                                                'span',
 	                                                { className: 'doctor__contacts-title' },
-	                                                'Data escolhida'
-	                                            ),
-	                                            React.createElement(
-	                                                'span',
-	                                                { className: 'doctor__contacts-data' },
-	                                                '22/01/2017'
-	                                            )
-	                                        ),
-	                                        React.createElement(
-	                                            'div',
-	                                            { className: 'doctor__contacts-item' },
-	                                            React.createElement(
-	                                                'span',
-	                                                { className: 'doctor__contacts-title' },
-	                                                'Hora escolhida'
+	                                                'Data e hora escolhida'
 	                                            ),
 	                                            React.createElement(
 	                                                'span',
@@ -29980,14 +29969,34 @@
 	                        )
 	                    ),
 	                    React.createElement(
+	                        'div',
+	                        { className: 'form__item form__item--terms-checkbox' },
+	                        React.createElement('input', { type: 'checkbox', id: 'terms', name: 'terms-agree', onChange: this.onChangeAgree }),
+	                        React.createElement(
+	                            'label',
+	                            { htmlFor: 'terms' },
+	                            React.createElement(
+	                                'span',
+	                                null,
+	                                'Li e aceito os ',
+	                                React.createElement(
+	                                    'a',
+	                                    { href: '' },
+	                                    'termos e condi\xE7\xF5es'
+	                                ),
+	                                ' do MedPRO'
+	                            )
+	                        )
+	                    ),
+	                    this.state.agreed ? React.createElement(
 	                        'button',
-	                        { className: 'btn form__btn' },
+	                        { className: 'btn form__btn', onClick: this.handleSaveButtonClick },
 	                        React.createElement(
 	                            'span',
 	                            null,
 	                            'Marcar'
 	                        )
-	                    )
+	                    ) : null
 	                )
 	            ),
 	            React.createElement(_Footer2.default, null)
@@ -30186,1695 +30195,425 @@
 
 	'use strict';
 
-	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
-	var _Breadcrumbs = __webpack_require__(298);
-
-	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
-
-	var _Header = __webpack_require__(26);
-
-	var _Header2 = _interopRequireDefault(_Header);
-
-	var _SearchField = __webpack_require__(231);
-
-	var _SearchField2 = _interopRequireDefault(_SearchField);
-
-	var _PageHeader = __webpack_require__(299);
-
-	var _PageHeader2 = _interopRequireDefault(_PageHeader);
-
-	var _Clinic = __webpack_require__(300);
-
-	var _Clinic2 = _interopRequireDefault(_Clinic);
-
-	var _Doctor = __webpack_require__(301);
-
-	var _Doctor2 = _interopRequireDefault(_Doctor);
-
-	var _SimilarClinics = __webpack_require__(418);
-
-	var _SimilarClinics2 = _interopRequireDefault(_SimilarClinics);
-
-	var _SideBar = __webpack_require__(419);
-
-	var _SideBar2 = _interopRequireDefault(_SideBar);
-
-	var _mapstatetoprops = __webpack_require__(243);
-
-	var _utils = __webpack_require__(233);
-
-	var _Footer = __webpack_require__(242);
-
-	var _Footer2 = _interopRequireDefault(_Footer);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
 	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
+	var moment = __webpack_require__(298);
 
-	var ClinContainer = React.createClass({
-	    displayName: 'ClinContainer',
+	var LeftArrow = React.createClass({
+	    displayName: 'LeftArrow',
 
+	    render: function render() {
+	        return React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previous });
+	        /*<span className='outobro_before' onClick={this.props.previous}></span>*/
+	    }
+	});
+
+	var LeftArrowEmpty = React.createClass({
+	    displayName: 'LeftArrowEmpty',
+
+	    render: function render() {
+	        return React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
+	        // <span className='outobro_before_off'></span>
+	    }
+	});
+
+	var Calendar = React.createClass({
+	    displayName: 'Calendar',
 
 	    getInitialState: function getInitialState() {
 	        return {
-	            clinicTab: 'doctors',
-	            searchable: true,
-	            doctors: [],
-	            data: [],
-	            promos: { resultList: [] }
+	            month: this.props.selected.clone(),
+	            selected: this.props.selected.clone(),
+	            schedule: [],
+	            hours: []
 	        };
 	    },
 
-	    loadPromosFromServer: function loadPromosFromServer(clinic, specId) {
-	        var newurl = '/api/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
+	    getData: function getData(clinicId, doctorId, month, year) {
 	        $.ajax({
-	            url: newurl,
+	            url: '/api/getScheduleForClinicDoctor?clinicId=' + clinicId + '&doctorId=' + doctorId + '&month=' + month + '&year=' + year,
 	            dataType: 'json',
+	            headers: {
+	                'Accept': 'application/json',
+	                'Content-Type': 'application/json'
+	            },
+	            type: 'GET',
 	            cache: false,
 	            success: function (data) {
-	                this.setState({ promos: data });
+
+	                this.setState({ schedule: data });
 	            }.bind(this),
 	            error: function (xhr, status, err) {
-	                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+	                console.error(this.props.url, status, err.toString());
+	                this.setState({ schedule: [], hours: [] });
 	            }.bind(this)
 	        });
-	    },
-
-	    handleTab: function handleTab() {
-	        this.props.dispatch(searchTypeCreator('doctors'));
-	        var url = (0, _utils.formUrl)('/search/doctors', [{
-	            name: 'speciality',
-	            value: this.props.specialityId
-	        }, {
-	            name: 'region',
-	            value: this.props.regionId
-	        }, {
-	            name: 'kids',
-	            value: this.props.kids
-	        }, {
-	            name: 'home',
-	            value: this.props.home
-	        }, {
-	            name: 'page',
-	            value: 1
-	        }, {
-	            name: 'orderBy',
-	            value: this.props.orderBy
-	        }]);
-	        this.context.history.pushState(null, url);
-	    },
-
-	    clinicTabClick: function clinicTabClick(value) {
-	        this.setState({ clinicTab: value });
-	        if (value === 'promos') {
-	            this.loadPromosFromServer(this.props.clinic, this.state.specId);
-	        }
-	    },
-
-	    render: function render() {
-	        var index = false;
-	        var ind = 'isClinicPage';
-	        var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
-
-	        return React.createElement(
-	            'div',
-	            { className: 'container container--user' },
-	            React.createElement(_Header2.default, null),
-	            React.createElement(
-	                'section',
-	                { className: 'main' },
-	                React.createElement(
-	                    Link,
-	                    { to: '/promos', className: 'promo-btn' },
-	                    'Promo\xE7\xF5es'
-	                ),
-	                React.createElement(_SearchField2.default, _extends({ history: this.context.history,
-	                    index: index
-	                }, this.props)),
-	                React.createElement(
-	                    'section',
-	                    { className: 'main__content' },
-	                    React.createElement(
-	                        'section',
-	                        { className: 'main__content-block' },
-	                        React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
-	                        React.createElement(_PageHeader2.default, _extends({ ind: ind }, this.props)),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'main__content-additional' },
-	                            this.props.clinic.regions === null ? '' : React.createElement(
-	                                Link,
-	                                { to: '#' },
-	                                this.props.clinic.regions.regName
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'section',
-	                            { className: 'doctor doctor--user doctor--doctor-page' },
-	                            React.createElement(_Clinic2.default, { ind: ind, data: this.props.clinic,
-	                                clindocs: this.props.clindocs,
-	                                clinicTab: this.state.clinicTab,
-	                                promosResultList: this.state.promos.resultList,
-	                                clinicTabClick: this.clinicTabClick,
-	                                dispatch: this.props.dispatch })
-	                        )
-	                    ),
-	                    React.createElement(_SideBar2.default, this.props)
-	                )
-	            ),
-	            React.createElement(_Footer2.default, null)
-	        )
-
-	        /*<div id="div_clinicas">
-	            <Header />
-	            <SearchField history={this.context.history} index={index}
-	                {...this.props}/>
-	              <div id="main">
-	                <div className="info">
-	                    <Breadcrumbs ind={ind} {...this.props}/>
-	                      <h1>{'Clinics ' + district}</h1>
-	                      <h2 className="brd-cyan-bottom">{this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}</h2>
-	                      <Clinic data={this.props.clinic} ind={ind}/>
-	                      <div className="completa">
-	                        <div className="buttons">
-	                            <a className={this.state.clinicTab=='doctors'?'green':'cyan'}
-	                               onClick={this.state.clinicTab!=='doctors'?this.clinicTabClick.bind(null, 'doctors'):''}>Médicos</a>
-	                            <a
-	                                className={this.state.clinicTab=='reviews'?'green':'cyan'}
-	                                onClick={this.state.clinicTab!=='reviews'?this.clinicTabClick.bind(null, 'reviews'):''}>Avaliações</a>
-	                            <a
-	                                className='red'
-	                                onClick={this.state.clinicTab!=='promos'?this.clinicTabClick.bind(null, 'promos'):''}>Ações</a>
-	                        </div>
-	                    </div>
-	                        {this.state.clinicTab == 'doctors' ?
-	                        <ClinicDoctorsList {...this.props}/> : this.state.clinicTab == 'reviews' ?
-	                        <ReviewsList data={this.props.clinic.reviews}/> :
-	                        <PromoList data={this.state.promos.resultList}/>}
-	                    <hr />
-	                    <SimilarClinicsList clinic={this.props.clinic}/>
-	                  </div>
-	                <SideBar {...this.props}/>
-	            </div>
-	            <Footer />
-	        </div>*/
-	        ;
-	    }
-	});
-	ClinContainer.contextTypes = {
-	    history: React.PropTypes.object.isRequired
-	};
-
-	var Clin = connect(_mapstatetoprops.mapStateToProps)(ClinContainer);
-
-	module.exports = Clin;
-
-/***/ },
-/* 298 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _actions = __webpack_require__(232);
-
-	var _utils = __webpack_require__(233);
-
-	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-
-
-	var clinicName = React.createClass({
-	    displayName: 'clinicName',
-
-	    render: function render() {
-	        /*console.log("Name: ", this.props)*/
-	        return React.createElement(
-	            'a',
-	            { className: 'current' },
-	            this.props.clinic.commercial_name
-	        );
-	    }
-	});
-
-	var doctorName = React.createClass({
-	    displayName: 'doctorName',
-
-	    render: function render() {
-	        /*console.log("Name: ", this.props)*/
-	        return React.createElement(
-	            'a',
-	            { className: 'current' },
-	            this.props.doctor.firstName + ' ' + this.props.doctor.lastName
-	        );
-	    }
-	});
-
-	var Breadcrumbs = React.createClass({
-	    displayName: 'Breadcrumbs',
-
-
-	    handleClick: function handleClick() {
-	        this.props.dispatch((0, _actions.currentRegIdCreator)('all'));
-	        this.props.dispatch((0, _actions.currentSpecIdCreator)('all'));
-	    },
-
-	    render: function render() {
-	        var query = this.props.searchType == 'doctors' ? (0, _utils.formQuery)([{
-	            name: 'kids',
-	            value: this.props.kids
-	        }, {
-	            name: 'home',
-	            value: this.props.home
-	        }, {
-	            name: 'page',
-	            value: 1
-	        }, {
-	            name: 'orderBy',
-	            value: this.props.orderBy
-	        }]) : (0, _utils.formQuery)([{
-	            name: 'network',
-	            value: this.props.network
-	        }, {
-	            name: 'page',
-	            value: 1
-	        }, {
-	            name: 'orderBy',
-	            value: this.props.orderBy
-	        }]);
-	        /*console.log("this.props.ind = ", this.props.ind)*/
-	        return React.createElement(
-	            'nav',
-	            { className: 'breadcrumbs' },
-	            React.createElement(
-	                'ul',
-	                { className: 'breadcrumbs__list' },
-	                React.createElement(
-	                    'li',
-	                    { className: 'breadcrumbs__item' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/', className: 'breadcrumbs__link' },
-	                        'Home'
-	                    )
-	                ),
-	                React.createElement(
-	                    'li',
-	                    { className: 'breadcrumbs__item' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/search/' + this.props.searchType,
-	                            query: query,
-	                            onClick: this.handleClick,
-	                            className: 'breadcrumbs__link' },
-	                        this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'
-	                    )
-	                ),
-	                this.props.ind === 'isDoctorPage' || this.props.ind === 'isClinicPage' ? null : React.createElement(
-	                    'li',
-	                    { className: 'breadcrumbs__item' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/search/' + this.props.searchType,
-	                            query: { speciality: this.props.specialityId },
-	                            className: 'breadcrumbs__link' },
-	                        this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName
-	                    )
-	                ),
-	                this.props.ind === 'isSearchPage' ? null : React.createElement(
-	                    'li',
-	                    { className: 'breadcrumbs__item' },
-	                    React.createElement(
-	                        'span',
-	                        { className: 'breadcrumbs__link' },
-	                        this.props.ind === 'isClinicPage' ? this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
-	                    )
-	                )
-	            )
-	        )
-
-	        /*<div className="breadcrumbs">
-	            <Link to="/"> Home </Link> /
-	            <Link to={`/search/${this.props.searchType}`}
-	                  query={query}
-	                  onClick={this.handleClick}>
-	                  {this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
-	            </Link>
-	            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
-	            <Link to={`/search/${this.props.searchType}`}
-	                  query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
-	            {this.props.ind === 'isClinicPage' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
-	        </div>*/
-	        ;
-	    }
-	});
-
-	module.exports = Breadcrumbs;
-
-/***/ },
-/* 299 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var React = __webpack_require__(27);
-
-	var PageHeader = React.createClass({
-	  displayName: 'PageHeader',
-
-	  render: function render() {
-	    console.log('2');
-	    return React.createElement(
-	      'section',
-	      { className: 'main__content-wrapper' },
-	      React.createElement(
-	        'h1',
-	        { className: 'main__content-header' },
-	        React.createElement(
-	          'span',
-	          null,
-	          this.props.ind === 'isClinicPage' ? this.props.clinic.commercial_name : this.props.doctor.firstName + ' ' + this.props.doctor.lastName
-	        )
-	      ),
-	      this.props.clinic.reviewsNumber === 0 || this.props.doctor.reviewsNumber === null ? null : React.createElement(
-	        'div',
-	        { className: 'rating' },
-	        React.createElement(
-	          'div',
-	          { className: 'rating__block' },
-	          React.createElement(
-	            'span',
-	            { className: 'rating__name' },
-	            'Rating'
-	          ),
-	          React.createElement(
-	            'span',
-	            { className: 'rating__value' },
-	            this.props.ind === 'isClinicPage' ? this.props.clinic.rating : this.props.doctor.rating
-	          ),
-	          React.createElement(
-	            'span',
-	            { className: 'rating__overall' },
-	            '5'
-	          )
-	        ),
-	        React.createElement(
-	          'div',
-	          { className: 'rating__block' },
-	          React.createElement(
-	            'span',
-	            { className: 'rating__name' },
-	            'Avalia\xE7\xF5es'
-	          ),
-	          React.createElement(
-	            'span',
-	            { className: 'rating__value' },
-	            this.props.ind === 'isClinicPage' ? this.props.clinic.reviewsNumber : this.props.doctor.reviewsNumber
-	          )
-	        )
-	      )
-	    );
-	  }
-	});
-
-	module.exports = PageHeader;
-
-/***/ },
-/* 300 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
-	var _Doctor = __webpack_require__(301);
-
-	var _Doctor2 = _interopRequireDefault(_Doctor);
-
-	var _Reviews = __webpack_require__(302);
-
-	var _Reviews2 = _interopRequireDefault(_Reviews);
-
-	var _Promos = __webpack_require__(307);
-
-	var _Promos2 = _interopRequireDefault(_Promos);
-
-	var _SimilarClinics = __webpack_require__(418);
-
-	var _SimilarClinics2 = _interopRequireDefault(_SimilarClinics);
-
-	var _SpecialityList = __webpack_require__(305);
-
-	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
-
-	var _env_variables = __webpack_require__(306);
-
-	var _actions = __webpack_require__(232);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
-
-	var ClinicMakeAppointment = React.createClass({
-	    displayName: 'ClinicMakeAppointment',
-
-	    render: function render() {
-	        return React.createElement(
-	            'button',
-	            { type: 'button', className: 'btn btn--center btn--small' },
-	            React.createElement(
-	                Link,
-	                { to: '/clinics/' + this.props.data.clinic_id, style: { textDecoration: 'none', color: 'white' } },
-	                'Marcar consulta'
-	            )
-	        );
-	    }
-	});
-
-	var Clinic = React.createClass({
-	    displayName: 'Clinic',
-
-
-	    render: function render() {
-	        /*console.log("Rendering clinic, ", this.props.data);*/
-	        return React.createElement(
-	            'article',
-	            { className: 'doctor__item' },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__image doctor__image--clinic-image' },
-	                this.props.ind === 'isClinicPage' ? React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png', alt: 'Clinic\'s name', width: '115', height: '115' }) : React.createElement(
-	                    Link,
-	                    { to: '/clinics/' + this.props.data.clinic_id },
-	                    React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png',
-	                        alt: 'Clinic\'s name', width: '115', height: '115' })
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__block' },
-	                this.props.ind === 'isClinicPage' ? null : React.createElement(
-	                    'div',
-	                    { className: 'doctor__title' },
-	                    React.createElement(
-	                        'h2',
-	                        { className: 'doctor__name' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            this.props.data.commercial_name
-	                        )
-	                    ),
-	                    this.props.data.reviewsNumber === 0 ? null : React.createElement(
-	                        'div',
-	                        { className: 'rating' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Rating'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.rating
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__overall' },
-	                                '5'
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Avalia\xE7\xF5es'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.reviewsNumber
-	                            )
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'p',
-	                    { className: 'doctor__describe' },
-	                    this.props.data.description
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__contacts' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__contacts-item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-title' },
-	                            'Address'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-data' },
-	                            this.props.data.address
-	                        ),
-	                        React.createElement('input', { type: 'checkbox', id: this.props.data.clinic_id, className: 'show-input show-input--map' }),
-	                        React.createElement('label', { htmlFor: this.props.data.clinic_id, className: 'show-label show-label--map' }),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'map' },
-	                            React.createElement('iframe', {
-	                                src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
-	                                width: '540', height: '450', style: { border: 0 }, allowFullScreen: true })
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__contacts-item' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-title' },
-	                            'Horario'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__contacts-data' },
-	                            this.props.data.schedule
-	                        )
-	                    )
-	                ),
-	                this.props.ind ? null : React.createElement(ClinicMakeAppointment, { data: this.props.data })
-	            ),
-	            this.props.ind === 'isClinicPage' ? React.createElement(
-	                'div',
-	                { style: { width: '100%' } },
-	                React.createElement(
-	                    'section',
-	                    { className: 'doctor__section' },
-	                    React.createElement(
-	                        'ul',
-	                        { className: 'doctor__tabs' },
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'doctors' ? this.props.clinicTabClick.bind(null, 'doctors') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#doctors', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'M\xE9dicos'
-	                                )
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'reviews' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'reviews' ? this.props.clinicTabClick.bind(null, 'reviews') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#reviews', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'Avalia\xE7\xF5es'
-	                                )
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'li',
-	                            { className: this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
-	                                onClick: this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : '' },
-	                            React.createElement(
-	                                'a',
-	                                { href: '#discounts', className: 'doctor__tabs-link' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__tabs-link-text' },
-	                                    'Promo\xE7\xF5es'
-	                                )
-	                            )
-	                        )
-	                    ),
-	                    this.props.clinicTab == 'doctors' ? React.createElement(ClinicDoctorsList, _extends({}, this.props, { dispatch: this.props.dispatch })) : this.props.clinicTab === 'reviews' ? React.createElement(_Reviews2.default, { data: this.props.clinic.reviews }) : React.createElement(_Promos2.default, { data: this.props.promosResultList })
-	                ),
-	                React.createElement(_SimilarClinics2.default, { data: this.props.data })
-	            ) : null
-	        )
-
-	        /*{this.props.clinicTab == 'doctors' ?
-	          <ClinicDoctorsList {...this.props}/> : this.props.clinicTab == 'reviews' ?
-	          <ReviewsList data={this.props.clinic.reviews}/> :
-	          <PromoList data={this.props.promosResultList}/>}*/
-
-	        /*<div className="clinica">
-	            <div className="photo_container">
-	                <Link to={`/clinics/${this.props.data.clinic_id}`}>
-	                  <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
-	                       className="photo_circular"/></Link>
-	            </div>
-	              <div className="info_container">
-	                <div className="ratings">
-	                    <div className="name">
-	                        <Link to={`/clinics/${this.props.data.clinic_id}`}>
-	                            <h1>{this.props.data.commercial_name}</h1></Link>
-	                    </div>
-	                    <div className="rating">
-	                        <div className="title">Rating</div>
-	                        <div className="value">{this.props.data.rating}</div>
-	                        <div className="total">/10</div>
-	                    </div>
-	                    <div className="aval">
-	                        <div className="title">Avaliações</div>
-	                        <div className="value">{this.props.data.reviewsNumber}</div>
-	                    </div>
-	                </div>
-	                  <div className="descr">
-	                    {this.props.data.description}
-	                </div>
-	                  <div className="buttons">
-	                    {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
-	                    <div className="worktime">
-	                        {this.props.data.schedule}
-	                    </div>
-	                </div>
-	                  <div className="list">
-	                    <div className="row">
-	                        <div>{this.props.data.address}</div>
-	                          <div>
-	                            <input type="checkbox" id={this.props.data.clinic_id}/><label
-	                            htmlFor={this.props.data.clinic_id}>(click to show map)</label>
-	                              <div className="map brd">
-	                                <iframe
-	                                    width="520"
-	                                    height="250"
-	                                    frameBorder="0" style={{border:0}}
-	                                    src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-	                                    allowFullScreen>
-	                                </iframe>
-	                            </div>
-	                        </div>
-	                    </div>
-	                </div>
-	              </div>
-	        </div>*/
-	        ;
-	    }
-	});
-
-	var ClinicDoctorsList = React.createClass({
-	    displayName: 'ClinicDoctorsList',
-
-
-	    componentDidMount: function componentDidMount() {
-	        this.loadDoctorsFromServer(this.props.data, this.state.specId);
 	    },
 
 	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        if (nextProps.data.clinic_id !== this.props.data.clinic_id) {
-	            this.loadDoctorsFromServer(nextProps.data, this.state.specId);
+	        if (nextProps.clinic_id != null && nextProps.clinic_id != this.props.clinic_id) {
+	            this.getData(nextProps.clinic_id, nextProps.doctor_id, this.state.month.month(), this.state.month.year());
+	        }
+	        if (nextProps.clinic_id != this.props.clinic_id) {
+	            this.setState({
+	                hours: []
+	            });
 	        }
 	    },
 
-	    loadDoctorsFromServer: function loadDoctorsFromServer(clinic, specId) {
-	        var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
-	        $.ajax({
-	            url: newurl,
-	            dataType: 'json',
-	            cache: false,
-	            success: function (data) {
-	                this.props.dispatch((0, _actions.setClinDocsCreator)(data));
-	            }.bind(this),
-	            error: function (xhr, status, err) {
-	                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
-	            }.bind(this)
-	        });
+	    previous: function previous() {
+	        var month = this.state.month.add(-1, 'M');
+	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
+	        this.setState({ month: month, hours: [] });
 	    },
 
-	    getInitialState: function getInitialState() {
-	        return {
-	            clinicTab: 'doctors',
-	            searchable: true
-	        };
+	    next: function next() {
+	        var month = this.state.month.add(1, 'M');
+	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
+	        this.setState({ month: month, hours: [] });
 	    },
 
-	    propTypes: {
-	        label: React.PropTypes.string,
-	        searchable: React.PropTypes.bool
+	    select: function select(day) {
+	        this.setState({ month: day.date, selected: day.date, hours: day.hours });
 	    },
 
-	    renderOption: function renderOption(option) {
-	        return React.createElement(
-	            'span',
-	            { style: { color: option.color } },
-	            option.label,
-	            ' '
-	        );
+	    selectHours: function selectHours(hour) {
+	        var selectedDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.start, 'YYYY-MM-DD-hh:mm');
+	        var endDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.end, 'YYYY-MM-DD-hh:mm');
+	        this.props.selectDate(selectedDate, endDate);
+	        this.setState({ selectedHour: hour.start });
 	    },
 
-	    renderSpecValue: function renderSpecValue(option) {
-	        return React.createElement(
-	            'strong',
-	            { style: { color: '#add2af' } },
-	            option.label
-	        );
-	    },
-
-	    updateSpecValue: function updateSpecValue(newValue) {
-	        this.loadDoctorsFromServer(this.props.clinic, newValue);
-	        this.setState({
-	            specId: newValue
-	        });
-	    },
-
-
-	    render: function render() {
-	        var ind = 'isClinicPage';
-	        var docNodes = this.props.clindocs.map(function (doc) {
-	            return React.createElement(
-	                'li',
-	                { key: doc.doctor_id },
-	                React.createElement(_Doctor2.default, { data: doc, ind: ind })
-	            );
-	        });
-	        return React.createElement(
-	            'div',
-	            null,
-	            React.createElement(Select, { ref: 'stateSelect',
-	                options: this.props.optionsSpec,
-	                optionRenderer: this.renderOption,
-	                value: this.state.specId,
-	                onChange: this.updateSpecValue,
-	                valueRenderer: this.renderSpecValue,
-	                searchable: this.state.searchable,
-	                placeholder: 'Enter speciality to find doctor' }),
-	            React.createElement(
-	                'ul',
-	                { className: 'doctor doctor--clinic-page' },
-	                docNodes
-	            )
-	        )
-
-	        /*<div className="persons">
-	          <div name="especialidade" id="especialidade">
-	            <Select ref="stateSelect"
-	                    options={this.props.optionsSpec}
-	                    optionRenderer={this.renderOption}
-	                    value={this.state.specId}
-	                    onChange={this.updateSpecValue}
-	                    valueRenderer={this.renderSpecValue}
-	                    searchable={this.state.searchable}
-	                    placeholder="Enter speciality to find doctor"/>
-	          </div>
-	          {docNodes}
-	        </div>*/
-	        ;
-	    }
-	});
-
-	module.exports = Clinic;
-
-/***/ },
-/* 301 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _Reviews = __webpack_require__(302);
-
-	var _Reviews2 = _interopRequireDefault(_Reviews);
-
-	var _SimilarDoctors = __webpack_require__(303);
-
-	var _SimilarDoctors2 = _interopRequireDefault(_SimilarDoctors);
-
-	var _DoctorClinicsList = __webpack_require__(304);
-
-	var _DoctorClinicsList2 = _interopRequireDefault(_DoctorClinicsList);
-
-	var _SpecialityList = __webpack_require__(305);
-
-	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
-
-	var _dispatchers = __webpack_require__(234);
-
-	var _env_variables = __webpack_require__(306);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-
-
-	var Doctor = React.createClass({
-	    displayName: 'Doctor',
-
-
-	    handleSchedule: function handleSchedule() {
-	        (0, _dispatchers.docIndDispatcher)(this.props.data);
+	    selectBusyHours: function selectBusyHours(hour) {
+	        var selectedDate = this.state.selected.format('YYYY-MM-DD') + '-' + hour.start;
+	        this.props.loadSimilars(selectedDate);
 	    },
 
 	    render: function render() {
+
+	        var leftArr;
+	        if (this.state.month.isAfter(this.props.selected, 'month')) {
+	            leftArr = React.createElement(LeftArrow, { previous: this.previous });
+	        } else {
+	            leftArr = React.createElement(LeftArrowEmpty, null);
+	        }
+
 	        return (
-	            /*<div className="person">
-	                <div className="photo_container">
-	                    {this.props.ind === 'isDoctorPage' ?
-	                    <img src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
-	                        <Link to={`/doctors/${this.props.data.doctor_id}`}><img
-	                            src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
-	                            className="photo_circular"/></Link>}
-	                        <div>esperiençia</div>
-	                    <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
-	                    </div>
-	                </div>
-	                  <div className="info_container">
-	                    <div className="ratings">
-	                        <div className="name">
-	                            {this.props.ind === 'isDoctorPage' ? null :
-	                                <Link to={`/doctors/${this.props.data.doctor_id}`}>
-	                                    <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
-	                              {this.props.ind === 'isDoctorPage' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
-	                        </div>
-	                        <div className="rating">
-	                            <div className="title">Rating</div>
-	                            <div className="value">{this.props.data.rating}</div>
-	                            <div className="total">/10</div>
-	                        </div>
-	                        <div className="aval">
-	                            <div className="title">Avaliações</div>
-	                            <div className="value">{this.props.data.reviewsNumber}</div>
-	                        </div>
-	                    </div>
-	                    <div className="descr">{this.props.data.description}</div>
-	                        <div className="buttons">
-	                            <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
-	                          /*<div className="price">
-	                            <div
-	                                className="title">{this.props.data.price == null || this.props.ind  === 'isDoctorPage' ? null : 'Preço: '}</div>
-	                            <div className="value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
-	                        </div>
-	                    </div>
-	                      {this.props.ind ==='isClinicPage' ? null :
-	                        <DoctorClinicsList data={this.props.data.clinics}
-	                                           doctor={this.props.data}/>}
-	                </div>
+	            /*<div id='calendar'>
+	              <div className='top'>
+	                  {leftArr}
+	                  <span className='outobro'>{this.renderMonthLabel()}</span>
+	                  <span className='outobro_after' onClick={this.next}></span>
+	              </div>
+	              <div className='days'>
+	                  <DayNames />
+	                    {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
+	              </div>
+	              <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
+	                     selectDate={this.props.selectDate}
+	                     selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
+	                <div className='legend'>
+	                  <span className='marca'>A sua marcação</span>
+	                  <span className='ocupado'>Ocupado</span>
+	                  <span className='vasio'>Vasio</span>
+	              </div>
 	            </div>*/
 
 	            React.createElement(
 	                'article',
-	                { className: 'doctor__item' },
+	                { className: 'calendar' },
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor__image' },
-	                    this.props.ind === 'isDoctorPage' ? React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', width: '115', height: '115', alt: 'Doctor\'s name' }) : React.createElement(
-	                        Link,
-	                        { to: '/doctors/' + this.props.data.doctor_id },
-	                        React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png',
-	                            width: '115', height: '115', alt: 'Doctor\'s name' })
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__block' },
-	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
-	                        'div',
-	                        { className: 'doctor__title' },
-	                        React.createElement(
-	                            'h2',
-	                            { className: 'doctor__name' },
-	                            React.createElement(
-	                                Link,
-	                                { to: '/doctors/' + this.props.data.doctor_id },
-	                                this.props.data.firstName,
-	                                ' ',
-	                                this.props.data.lastName
-	                            )
-	                        ),
-	                        this.props.data.reviewsNumber === 0 ? null : React.createElement(
-	                            'div',
-	                            { className: 'rating' },
-	                            React.createElement(
-	                                'div',
-	                                { className: 'rating__block' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'rating__name' },
-	                                    'Rating'
-	                                ),
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'rating__value' },
-	                                    this.props.data.rating
-	                                ),
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'rating__overall' },
-	                                    '5'
-	                                )
-	                            ),
-	                            React.createElement(
-	                                'div',
-	                                { className: 'rating__block' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'rating__name' },
-	                                    'Avalia\xE7\xF5es'
-	                                ),
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'rating__value' },
-	                                    this.props.data.reviewsNumber
-	                                )
-	                            )
-	                        )
-	                    ),
-	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
-	                        'div',
-	                        { className: 'doctor__specs' },
-	                        this.props.data.specialitiesInString
-	                    ),
-	                    React.createElement(
-	                        'p',
-	                        { className: 'doctor__describe' },
-	                        this.props.data.description
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__additional doctor__additional--experience' },
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Esperi\xEAncia'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__additional-value' },
-	                            new Date().getFullYear() - this.props.data.startedWorking,
-	                            ' anos'
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'doctor__additional' },
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Pre\xE7o'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'doctor__additional-value' },
-	                            this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
-	                        )
-	                    ),
-	                    this.props.ind === 'isClinicPage' ? null : React.createElement(_DoctorClinicsList2.default, { data: this.props.data.clinics,
-	                        doctor: this.props.data }),
-	                    React.createElement(
-	                        'button',
-	                        { type: 'button', className: 'btn btn--center btn--small', onClick: this.handleSchedule },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/schedule', style: { textDecoration: 'none', color: 'white' } },
-	                            'Marcar consulta'
-	                        )
-	                    )
-	                ),
-	                this.props.ind === 'isDoctorPage' ? React.createElement(
-	                    'div',
-	                    { style: { width: '100%' } },
-	                    React.createElement(
-	                        'section',
-	                        { className: 'doctor__section' },
-	                        React.createElement(
-	                            'h3',
-	                            { className: 'doctor__header' },
-	                            'Informa\xE7\xE3o adicional'
-	                        ),
-	                        React.createElement(
-	                            'ul',
-	                            { className: 'doctor__extra-block' },
-	                            React.createElement(
-	                                'li',
-	                                { className: 'doctor__extra-block-item' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__extra-block-item-label' },
-	                                    'Servi\xE7os'
-	                                ),
-	                                React.createElement(
-	                                    'ul',
-	                                    { className: 'doctor__extra-block-list' },
-	                                    React.createElement(
-	                                        'li',
-	                                        { className: 'doctor__extra-block-list-item' },
-	                                        this.props.data.services
-	                                    )
-	                                )
-	                            ),
-	                            React.createElement(
-	                                'li',
-	                                { className: 'doctor__extra-block-item' },
-	                                React.createElement(
-	                                    'span',
-	                                    { className: 'doctor__extra-block-item-label' },
-	                                    'Educa\xE7\xE3o'
-	                                ),
-	                                React.createElement(
-	                                    'ul',
-	                                    { className: 'doctor__extra-block-list' },
-	                                    React.createElement(
-	                                        'li',
-	                                        { className: 'doctor__extra-block-list-item' },
-	                                        this.props.data.education
-	                                    )
-	                                )
-	                            )
-	                        )
-	                    ),
-	                    React.createElement(_Reviews2.default, { data: this.props.data.reviews }),
-	                    React.createElement(_SimilarDoctors2.default, { data: this.props.data })
-	                ) : null
-	            )
-	        );
-	    }
-	});
-
-	module.exports = Doctor;
-
-/***/ },
-/* 302 */
-/***/ function(module, exports, __webpack_require__) {
-
-	"use strict";
-
-	var React = __webpack_require__(27);
-
-	var ReviewsList = React.createClass({
-	    displayName: "ReviewsList",
-
-
-	    render: function render() {
-	        var reviewNodes = this.props.data === null ? null : this.props.data.map(function (review) {
-	            return React.createElement(Review, { key: review.review_id, data: review });
-	        });
-	        return React.createElement(
-	            "section",
-	            { className: "doctor__section" },
-	            React.createElement(
-	                "h3",
-	                { className: "doctor__header" },
-	                "Avalia\xE7\xF5es"
-	            ),
-	            React.createElement(
-	                "ul",
-	                { className: "admin-list admin-list--reviews" },
-	                reviewNodes
-	            )
-	        )
-
-	        /*<div className="avaliacoes brd-cyan-top"><h1>Avaliações</h1>{reviewNodes}</div>*/
-	        ;
-	    }
-	});
-
-	var Review = React.createClass({
-	    displayName: "Review",
-
-	    render: function render() {
-	        return React.createElement(
-	            "li",
-	            { className: "admin-list__line" },
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "admin-list__item" },
-	                    this.props.data.authorName
-	                )
-	            ),
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "rating__block" },
-	                    React.createElement(
-	                        "span",
-	                        { className: "rating__value" },
-	                        this.props.data.score
-	                    ),
-	                    React.createElement(
-	                        "span",
-	                        { className: "rating__overall" },
-	                        "5"
-	                    )
-	                )
-	            ),
-	            React.createElement(
-	                "div",
-	                { className: "admin-list__block" },
-	                React.createElement(
-	                    "div",
-	                    { className: "admin-list__item" },
-	                    "18/06/16"
-	                )
-	            ),
-	            React.createElement(
-	                "section",
-	                { className: "review" },
-	                React.createElement(
-	                    "div",
-	                    { className: "review__block" },
-	                    React.createElement(
-	                        "p",
-	                        { className: "review__describe" },
-	                        this.props.data.reviewText
-	                    )
-	                )
-	            )
-	        )
-
-	        /*<div>
-	            <div>
-	                <div>{this.props.data.authorName}</div>
-	                <div>
-	                    <div>{this.props.data.score}</div>
-	                    <div className={"rating"+this.props.data.score*2}>
-	                        <div className="rating-static"></div>
-	                        Score
-	                    </div>
-	                </div>
-	              </div>
-	            <div>
-	                {this.props.data.reviewText}
-	            </div>
-	        </div>*/
-
-	        ;
-	    }
-	});
-
-	module.exports = ReviewsList;
-
-/***/ },
-/* 303 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-
-	var SimilarDoctorsList = React.createClass({
-	    displayName: 'SimilarDoctorsList',
-
-	    getInitialState: function getInitialState() {
-	        return { data: [] };
-	    },
-
-	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-
-	        $.ajax({
-	            url: "/api/alike/doctors/" + nextProps.data.doctor_id,
-	            dataType: 'json',
-	            cache: false,
-	            success: function (data) {
-	                this.setState({
-	                    data: data
-	                });
-	            }.bind(this),
-	            error: function (xhr, status, err) {
-	                console.error(this.props.url, status, err.toString());
-	            }.bind(this)
-	        });
-	    },
-
-	    render: function render() {
-	        var doctorNodes = this.state.data.map(function (doc) {
-	            return React.createElement(SimilarDoctor, { key: doc.doctor_id, data: doc });
-	        });
-	        return React.createElement(
-	            'section',
-	            { className: 'doctor__section' },
-	            React.createElement(
-	                'h3',
-	                { className: 'doctor__header' },
-	                'Especialistas parecidos'
-	            ),
-	            React.createElement(
-	                'ul',
-	                { className: 'doctor doctor--user doctor--recommend' },
-	                doctorNodes
-	            )
-	        )
-
-	        /*<div className="similars brd-cyan-top">
-	            <div>Especialistas parecidos:</div>
-	            {doctorNodes}
-	        </div>*/
-	        ;
-	    }
-	});
-
-	var SimilarDoctor = React.createClass({
-	    displayName: 'SimilarDoctor',
-
-	    render: function render() {
-	        return React.createElement(
-	            'li',
-	            { className: 'doctor__item' },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__image' },
-	                React.createElement(
-	                    Link,
-	                    { to: '/doctors/' + this.props.data.doctor_id },
-	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Doctor\'s name', width: '115', height: '115' })
-	                )
-	            ),
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__block' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__title' },
-	                    React.createElement(
-	                        'h2',
-	                        { className: 'doctor__name' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/doctors/' + this.props.data.doctor_id },
-	                            this.props.data.firstName + ' ' + this.props.data.lastName
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'rating' },
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Rating'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.rating
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__overall' },
-	                                '5'
-	                            )
-	                        ),
-	                        React.createElement(
-	                            'div',
-	                            { className: 'rating__block' },
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__name' },
-	                                'Avalia\xE7\xF5es'
-	                            ),
-	                            React.createElement(
-	                                'span',
-	                                { className: 'rating__value' },
-	                                this.props.data.reviewsNumber
-	                            )
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__specs' },
-	                    'urologia, cirurgia, andrologia'
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__additional doctor__additional--experience' },
+	                    { className: 'calendar__title' },
 	                    React.createElement(
 	                        'span',
 	                        null,
-	                        'Esperi\xEAncia'
+	                        'o seu calend\xE1rio ter\xE1 este aspeto'
 	                    ),
 	                    React.createElement(
-	                        'span',
-	                        { className: 'doctor__additional-value' },
-	                        '33 anos'
+	                        'a',
+	                        { className: 'tip', tabIndex: '0' },
+	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'tip__text' },
+	                            'Write your tip here'
+	                        )
 	                    )
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor__additional' },
+	                    { className: 'calendar-month' },
+	                    leftArr,
 	                    React.createElement(
 	                        'span',
-	                        null,
-	                        'Pre\xE7o'
+	                        { className: 'calendar-month__value' },
+	                        this.renderMonthLabel()
 	                    ),
-	                    React.createElement(
-	                        'span',
-	                        { className: 'doctor__additional-value' },
-	                        '49\u20AC'
-	                    )
-	                )
-	            )
-	        )
-
-	        /*<div>
-	            <div>
-	                <div>
-	                <Link to={`/doctors/${this.props.data.doctor_id}`}><img
-	                    className="photo_circular"
-	                    src={'/resources/pics/' + this.props.data.image + '.png'}/></Link></div>
-	                <div>
-	                      <Link
-	                        to={`/doctors/${this.props.data.doctor_id}`}>{this.props.data.firstName+' '+this.props.data.lastName}</Link>
-	                </div>
-	            </div>
-	            <div>
-	                <div className="rating">
-	                    <div className="title">Rating</div>
-	                    <div className="value">{this.props.data.rating}</div>
-	                    <div className="total">/10</div>
-	                </div>
-	                <div className="aval">
-	                    <div className="title">Avaliações</div>
-	                    <div className="value">{this.props.data.reviewsNumber}</div>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
-	    }
-	});
-
-	module.exports = SimilarDoctorsList;
-
-/***/ },
-/* 304 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var React = __webpack_require__(27);
-	var Link = __webpack_require__(183).Link;
-
-	var DoctorClinicsList = React.createClass({
-	    displayName: 'DoctorClinicsList',
-
-
-	    render: function render() {
-	        /*console.log("DoctorClinicsList", this.props.doctor)*/
-	        var clinicNodes = this.props.data.map(function (clinic) {
-	            return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
-	        });
-	        return (
-	            /*<div className="list">  </div>*/
-	            React.createElement(
-	                'ul',
-	                { className: 'doctor__clinics-list' },
-	                clinicNodes
-	            )
-	        );
-	    }
-	});
-
-	var DoctorClinic = React.createClass({
-	    displayName: 'DoctorClinic',
-
-
-	    render: function render() {
-	        return React.createElement(
-	            'li',
-	            { className: 'doctor__clinics-list-item' },
-	            React.createElement(
-	                'div',
-	                { className: 'doctor__contacts' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'doctor__contacts-clinic' },
-	                    React.createElement(
-	                        Link,
-	                        { to: '/clinics/' + this.props.data.id.clinic_id },
-	                        this.props.data.commercial_name
-	                    )
+	                    React.createElement('span', { className: 'calendar-month__arrow-right', onClick: this.next })
 	                ),
+	                React.createElement(DayNames, null),
+	                this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks(),
 	                React.createElement(
 	                    'div',
-	                    { className: 'doctor__contacts-item' },
+	                    { className: 'calendar__caption' },
+	                    'Hor\xE1rio'
+	                ),
+	                React.createElement(Times, { selectHours: this.selectHours, day: this.state.selected, hours: this.state.hours,
+	                    selectDate: this.props.selectDate,
+	                    selectBusyHours: this.selectBusyHours, selected: this.state.selectedHour }),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-legend' },
 	                    React.createElement(
 	                        'span',
-	                        { className: 'doctor__contacts-title' },
-	                        'Address'
+	                        { className: 'calendar-legend__chosen' },
+	                        'A sua marca\xE7\xE3o'
 	                    ),
 	                    React.createElement(
 	                        'span',
-	                        { className: 'doctor__contacts-data' },
-	                        this.props.data.address
+	                        { className: 'calendar-legend__busy' },
+	                        'Ocupado'
 	                    ),
-	                    React.createElement('input', { type: 'checkbox', id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-input show-input--map' }),
-	                    React.createElement('label', { htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-label show-label--map' }),
 	                    React.createElement(
-	                        'div',
-	                        { className: 'map' },
-	                        React.createElement('iframe', { width: '540', height: '450', style: { border: 0 }, allowFullScreen: true,
-	                            src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address) })
+	                        'span',
+	                        { className: 'calendar-legend__empty' },
+	                        'Vasio'
 	                    )
 	                )
 	            )
-	        )
-
-	        /*<div className="row">
-	            <Link
-	                to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
-	              <div>{this.props.data.address}</div>
-	            <div className="price">Price: {this.props.data.price.toFixed(2)} &euro;</div>
-	            <div>
-	                <input type="checkbox"
-	                       id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}></input><label
-	                htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}>(click to show
-	                map)</label>
-	                  <div className="map brd">
-	                    <iframe
-	                        width="520"
-	                        height="250"
-	                        frameBorder="0" style={{border:0}}
-	                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-	                        allowFullScreen>
-	                    </iframe>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
-	    }
-	});
-
-	module.exports = DoctorClinicsList;
-
-/***/ },
-/* 305 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _utils = __webpack_require__(233);
-
-	var React = __webpack_require__(27);
-
-
-	var SpecialityList = React.createClass({
-	    displayName: 'SpecialityList',
-
-	    render: function render() {
-	        var specNodes = this.props.data.map(function (speciality) {
-	            return React.createElement(Speciality, { key: speciality.speciality_id, data: speciality.specName });
-	        });
-	        specNodes = (0, _utils.intersperse)(specNodes, ", ");
-
-	        return React.createElement(
-	            'h2',
-	            null,
-	            specNodes
 	        );
-	    }
-	});
+	    },
 
-	var Speciality = React.createClass({
-	    displayName: 'Speciality',
+	    renderWeeks: function renderWeeks() {
+	        var weeks = [],
+	            done = false,
+	            date = this.state.month.clone().startOf('month').add('w' - 1).startOf('isoWeek'),
+	            monthIndex = date.month(),
+	            count = 0;
+	        while (!done) {
+	            weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.state.month, select: this.select,
+	                selected: this.state.selected, schedule: this.state.schedule }));
+	            date.add(1, 'w');
+	            done = count++ > 2 && monthIndex !== date.month();
+	            monthIndex = date.month();
+	        }
 
-	    render: function render() {
+	        return weeks;
+	    },
+
+	    renderMonthLabel: function renderMonthLabel() {
 	        return React.createElement(
 	            'span',
 	            null,
-	            this.props.data
+	            this.state.month.format('MMMM, YYYY')
 	        );
 	    }
 	});
 
-	module.exports = SpecialityList;
-
-/***/ },
-/* 306 */
-/***/ function(module, exports) {
-
-	'use strict';
-
-	Object.defineProperty(exports, "__esModule", {
-	  value: true
-	});
-	var PIC_PATH = exports.PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/';
-
-/***/ },
-/* 307 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _SpecialityList = __webpack_require__(305);
-
-	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
-
-	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-	var React = __webpack_require__(27);
-	var moment = __webpack_require__(308);
-	var Link = __webpack_require__(183).Link;
-
-
-	var PromoList = React.createClass({
-	    displayName: 'PromoList',
+	var DayNames = React.createClass({
+	    displayName: 'DayNames',
 
 	    render: function render() {
-	        var promoNodes = this.props.data.map(function (promo) {
-	            return React.createElement(Promo, { key: promo.promo_id, data: promo });
-	        });
-	        return React.createElement(
-	            'ul',
-	            { className: 'promotion promotion--user' },
-	            promoNodes
-	        );
-	    }
-	});
-
-	var Promo = React.createClass({
-	    displayName: 'Promo',
-
-
-	    render: function render() {
-	        var validity = moment(this.props.data.validTo, "YYYY-MM-DD");
 	        return (
-	            /*<div className="promo">
-	                <div className="title">
-	                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1>{this.props.data.name}</h1></Link>
-	                      <SpecialityList data={this.props.data.specialities}/>
-	                </div>
-	                <div className="info">
-	                    <div className="short">
-	                        <h2>valido até</h2>
-	                          <h1>{validity.day()}</h1>
-	                          <h2>{validity.format("MMMM YYYY")}</h2>
-	                    </div>
-	                    <div className="banner">
-	                        <Link to={`/clinics/${this.props.data.clinic_id}`}><img
-	                            src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/></Link>
-	                    </div>
-	                </div>
-	                <div className="description">
-	                    {this.props.data.text}
-	                </div>
+	            /*<div className='week'>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
+	                <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
 	            </div>*/
 
 	            React.createElement(
-	                'li',
-	                { className: 'promotion__item' },
+	                'div',
+	                { className: 'calendar-week' },
 	                React.createElement(
 	                    'div',
-	                    { className: 'promotion__header' },
-	                    React.createElement(
-	                        'h2',
-	                        { className: 'promotion__title' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            this.props.data.name
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__specs' },
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Urologia'
-	                        ),
-	                        ',',
-	                        React.createElement(
-	                            'span',
-	                            null,
-	                            'Andrologia'
-	                        )
-	                    )
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[1]
 	                ),
 	                React.createElement(
 	                    'div',
-	                    { className: 'promotion__block' },
-	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__valid' },
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text' },
-	                            'valido at\xE9'
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text promotion__valid-text--date' },
-	                            validity.day()
-	                        ),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'promotion__valid-text' },
-	                            validity.format("MMMM YYYY")
-	                        )
-	                    ),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'promotion__banner' },
-	                        React.createElement(
-	                            Link,
-	                            { to: '/clinics/' + this.props.data.clinic_id },
-	                            React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
-	                        )
-	                    )
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[2]
 	                ),
 	                React.createElement(
-	                    'p',
-	                    { className: 'promotion__describe' },
-	                    this.props.data.text
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[3]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[4]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[5]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[6]
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'calendar-week__day' },
+	                    moment.weekdaysShort()[0]
 	                )
 	            )
 	        );
 	    }
 	});
 
-	module.exports = PromoList;
+	var Times = React.createClass({
+	    displayName: 'Times',
+
+
+	    render: function render() {
+	        var handleClick = this.props.selectHours;
+	        var handleBusy = this.props.selectBusyHours;
+	        var selected = this.props.selected;
+	        var hourNodes = this.props.hours.map(function (hour) {
+	            return (
+	                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
+	                    <div key={hour.text}
+	                         className={'time' + (hour.start===selected? ' greenyellow':'')}
+	                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
+
+	                hour.busy ? React.createElement(
+	                    'div',
+	                    { key: hour.text,
+	                        className: 'calendar-times__time',
+	                        onClick: handleBusy.bind(null, hour) },
+	                    React.createElement('div', { className: 'status busy' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'period' },
+	                        hour.text
+	                    )
+	                ) : React.createElement(
+	                    'div',
+	                    { key: hour.text,
+	                        className: 'calendar-times__time',
+	                        onClick: handleClick.bind(null, hour) },
+	                    React.createElement('div', { className: hour.start === selected ? 'status chosen' : 'status' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'period' },
+	                        hour.text
+	                    )
+	                )
+	            );
+	        });
+
+	        return (
+	            /*<div className='times'>
+	                  <span className='title'>Horário</span>
+	                    <div className='times-container'>
+	                      <div className='row'>
+	                          {hourNodes}
+	                      </div>
+	                  </div>
+	              </div>*/
+
+	            React.createElement(
+	                'div',
+	                { className: 'calendar-times' },
+	                hourNodes
+	            )
+	        );
+	    }
+	});
+
+	function isEven(n) {
+	    return n % 2 == 0;
+	}
+
+	var Week = React.createClass({
+	    displayName: 'Week',
+
+	    render: function render() {
+	        var days = [],
+	            date = this.props.date,
+	            month = this.props.month;
+
+	        for (var i = 0; i < 7; i++) {
+	            var day = {
+	                name: date.format('dd').substring(0, 1),
+	                number: date.date(),
+	                isPast: date.isBefore(new Date(), 'day'),
+	                isCurrentMonth: date.month() === month.month(),
+	                isToday: date.isSame(new Date(), 'day'),
+	                date: date
+	            };
+
+	            if (this.props.schedule.length == 0 || day.number > this.props.schedule.length) {
+
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: 'calendar-week__day busy' },
+	                    day.number
+	                ));
+	            } else if (day.isCurrentMonth && day.isPast) {
+
+	                days.push(React.createElement(
+	                    'div',
+	                    { key: day.date.toString(),
+	                        className: 'calendar-week__day busy' },
+	                    day.number
+	                ));
+	            } else if (this.props.schedule.length > 0) {
+
+	                if (this.props.schedule[day.number - 1].spans.length == 0 && day.isCurrentMonth) {
+
+	                    days.push(React.createElement(
+	                        'div',
+	                        { key: day.date.toString(),
+	                            className: 'calendar-week__day busy' + (day.isToday ? ' today' : '') },
+	                        day.number
+	                    ));
+	                } else if (!day.isCurrentMonth) {
+	                    days.push(React.createElement(
+	                        'div',
+	                        { key: day.date.toString(),
+	                            className: 'calendar-week__day another-month' },
+	                        day.number
+	                    ));
+	                } else {
+	                    day.hours = this.props.schedule[day.number - 1].spans;
+	                    days.push(React.createElement(
+	                        'div',
+	                        { key: day.date.toString(),
+	                            className: 'calendar-week__day' + (day.isToday ? ' today' : '') + (day.isCurrentMonth ? '' : ' another-month') + (day.date.isSame(this.props.selected) ? ' chosen' : ''),
+	                            onClick: this.props.select.bind(null, day) },
+	                        day.number
+	                    ));
+	                }
+	            }
+
+	            date = date.clone();
+	            date.add(1, 'd');
+	        }
+
+	        return React.createElement(
+	            'div',
+	            { className: 'calendar-week', key: days[0].toString() },
+	            days
+	        );
+	        /*<div className='week' key={days[0].toString()}>
+	          {days}
+	        </div>*/
+	    }
+	});
+
+	module.exports = Calendar;
 
 /***/ },
-/* 308 */
+/* 298 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(module) {//! moment.js
@@ -33691,7 +32430,7 @@
 	            module && module.exports) {
 	        try {
 	            oldLocale = globalLocale._abbr;
-	            __webpack_require__(309)("./" + name);
+	            __webpack_require__(299)("./" + name);
 	            // because defineLocale currently also sets the global locale, we
 	            // want to undo that for lazy loaded locales
 	            getSetGlobalLocale(oldLocale);
@@ -36182,226 +34921,226 @@
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(18)(module)))
 
 /***/ },
-/* 309 */
+/* 299 */
 /***/ function(module, exports, __webpack_require__) {
 
 	var map = {
-		"./af": 310,
-		"./af.js": 310,
-		"./ar": 311,
-		"./ar-dz": 312,
-		"./ar-dz.js": 312,
-		"./ar-ly": 313,
-		"./ar-ly.js": 313,
-		"./ar-ma": 314,
-		"./ar-ma.js": 314,
-		"./ar-sa": 315,
-		"./ar-sa.js": 315,
-		"./ar-tn": 316,
-		"./ar-tn.js": 316,
-		"./ar.js": 311,
-		"./az": 317,
-		"./az.js": 317,
-		"./be": 318,
-		"./be.js": 318,
-		"./bg": 319,
-		"./bg.js": 319,
-		"./bn": 320,
-		"./bn.js": 320,
-		"./bo": 321,
-		"./bo.js": 321,
-		"./br": 322,
-		"./br.js": 322,
-		"./bs": 323,
-		"./bs.js": 323,
-		"./ca": 324,
-		"./ca.js": 324,
-		"./cs": 325,
-		"./cs.js": 325,
-		"./cv": 326,
-		"./cv.js": 326,
-		"./cy": 327,
-		"./cy.js": 327,
-		"./da": 328,
-		"./da.js": 328,
-		"./de": 329,
-		"./de-at": 330,
-		"./de-at.js": 330,
-		"./de.js": 329,
-		"./dv": 331,
-		"./dv.js": 331,
-		"./el": 332,
-		"./el.js": 332,
-		"./en-au": 333,
-		"./en-au.js": 333,
-		"./en-ca": 334,
-		"./en-ca.js": 334,
-		"./en-gb": 335,
-		"./en-gb.js": 335,
-		"./en-ie": 336,
-		"./en-ie.js": 336,
-		"./en-nz": 337,
-		"./en-nz.js": 337,
-		"./eo": 338,
-		"./eo.js": 338,
-		"./es": 339,
-		"./es-do": 340,
-		"./es-do.js": 340,
-		"./es.js": 339,
-		"./et": 341,
-		"./et.js": 341,
-		"./eu": 342,
-		"./eu.js": 342,
-		"./fa": 343,
-		"./fa.js": 343,
-		"./fi": 344,
-		"./fi.js": 344,
-		"./fo": 345,
-		"./fo.js": 345,
-		"./fr": 346,
-		"./fr-ca": 347,
-		"./fr-ca.js": 347,
-		"./fr-ch": 348,
-		"./fr-ch.js": 348,
-		"./fr.js": 346,
-		"./fy": 349,
-		"./fy.js": 349,
-		"./gd": 350,
-		"./gd.js": 350,
-		"./gl": 351,
-		"./gl.js": 351,
-		"./he": 352,
-		"./he.js": 352,
-		"./hi": 353,
-		"./hi.js": 353,
-		"./hr": 354,
-		"./hr.js": 354,
-		"./hu": 355,
-		"./hu.js": 355,
-		"./hy-am": 356,
-		"./hy-am.js": 356,
-		"./id": 357,
-		"./id.js": 357,
-		"./is": 358,
-		"./is.js": 358,
-		"./it": 359,
-		"./it.js": 359,
-		"./ja": 360,
-		"./ja.js": 360,
-		"./jv": 361,
-		"./jv.js": 361,
-		"./ka": 362,
-		"./ka.js": 362,
-		"./kk": 363,
-		"./kk.js": 363,
-		"./km": 364,
-		"./km.js": 364,
-		"./ko": 365,
-		"./ko.js": 365,
-		"./ky": 366,
-		"./ky.js": 366,
-		"./lb": 367,
-		"./lb.js": 367,
-		"./lo": 368,
-		"./lo.js": 368,
-		"./lt": 369,
-		"./lt.js": 369,
-		"./lv": 370,
-		"./lv.js": 370,
-		"./me": 371,
-		"./me.js": 371,
-		"./mi": 372,
-		"./mi.js": 372,
-		"./mk": 373,
-		"./mk.js": 373,
-		"./ml": 374,
-		"./ml.js": 374,
-		"./mr": 375,
-		"./mr.js": 375,
-		"./ms": 376,
-		"./ms-my": 377,
-		"./ms-my.js": 377,
-		"./ms.js": 376,
-		"./my": 378,
-		"./my.js": 378,
-		"./nb": 379,
-		"./nb.js": 379,
-		"./ne": 380,
-		"./ne.js": 380,
-		"./nl": 381,
-		"./nl-be": 382,
-		"./nl-be.js": 382,
-		"./nl.js": 381,
-		"./nn": 383,
-		"./nn.js": 383,
-		"./pa-in": 384,
-		"./pa-in.js": 384,
-		"./pl": 385,
-		"./pl.js": 385,
-		"./pt": 386,
-		"./pt-br": 387,
-		"./pt-br.js": 387,
-		"./pt.js": 386,
-		"./ro": 388,
-		"./ro.js": 388,
-		"./ru": 389,
-		"./ru.js": 389,
-		"./se": 390,
-		"./se.js": 390,
-		"./si": 391,
-		"./si.js": 391,
-		"./sk": 392,
-		"./sk.js": 392,
-		"./sl": 393,
-		"./sl.js": 393,
-		"./sq": 394,
-		"./sq.js": 394,
-		"./sr": 395,
-		"./sr-cyrl": 396,
-		"./sr-cyrl.js": 396,
-		"./sr.js": 395,
-		"./ss": 397,
-		"./ss.js": 397,
-		"./sv": 398,
-		"./sv.js": 398,
-		"./sw": 399,
-		"./sw.js": 399,
-		"./ta": 400,
-		"./ta.js": 400,
-		"./te": 401,
-		"./te.js": 401,
-		"./tet": 402,
-		"./tet.js": 402,
-		"./th": 403,
-		"./th.js": 403,
-		"./tl-ph": 404,
-		"./tl-ph.js": 404,
-		"./tlh": 405,
-		"./tlh.js": 405,
-		"./tr": 406,
-		"./tr.js": 406,
-		"./tzl": 407,
-		"./tzl.js": 407,
-		"./tzm": 408,
-		"./tzm-latn": 409,
-		"./tzm-latn.js": 409,
-		"./tzm.js": 408,
-		"./uk": 410,
-		"./uk.js": 410,
-		"./uz": 411,
-		"./uz.js": 411,
-		"./vi": 412,
-		"./vi.js": 412,
-		"./x-pseudo": 413,
-		"./x-pseudo.js": 413,
-		"./yo": 414,
-		"./yo.js": 414,
-		"./zh-cn": 415,
-		"./zh-cn.js": 415,
-		"./zh-hk": 416,
-		"./zh-hk.js": 416,
-		"./zh-tw": 417,
-		"./zh-tw.js": 417
+		"./af": 300,
+		"./af.js": 300,
+		"./ar": 301,
+		"./ar-dz": 302,
+		"./ar-dz.js": 302,
+		"./ar-ly": 303,
+		"./ar-ly.js": 303,
+		"./ar-ma": 304,
+		"./ar-ma.js": 304,
+		"./ar-sa": 305,
+		"./ar-sa.js": 305,
+		"./ar-tn": 306,
+		"./ar-tn.js": 306,
+		"./ar.js": 301,
+		"./az": 307,
+		"./az.js": 307,
+		"./be": 308,
+		"./be.js": 308,
+		"./bg": 309,
+		"./bg.js": 309,
+		"./bn": 310,
+		"./bn.js": 310,
+		"./bo": 311,
+		"./bo.js": 311,
+		"./br": 312,
+		"./br.js": 312,
+		"./bs": 313,
+		"./bs.js": 313,
+		"./ca": 314,
+		"./ca.js": 314,
+		"./cs": 315,
+		"./cs.js": 315,
+		"./cv": 316,
+		"./cv.js": 316,
+		"./cy": 317,
+		"./cy.js": 317,
+		"./da": 318,
+		"./da.js": 318,
+		"./de": 319,
+		"./de-at": 320,
+		"./de-at.js": 320,
+		"./de.js": 319,
+		"./dv": 321,
+		"./dv.js": 321,
+		"./el": 322,
+		"./el.js": 322,
+		"./en-au": 323,
+		"./en-au.js": 323,
+		"./en-ca": 324,
+		"./en-ca.js": 324,
+		"./en-gb": 325,
+		"./en-gb.js": 325,
+		"./en-ie": 326,
+		"./en-ie.js": 326,
+		"./en-nz": 327,
+		"./en-nz.js": 327,
+		"./eo": 328,
+		"./eo.js": 328,
+		"./es": 329,
+		"./es-do": 330,
+		"./es-do.js": 330,
+		"./es.js": 329,
+		"./et": 331,
+		"./et.js": 331,
+		"./eu": 332,
+		"./eu.js": 332,
+		"./fa": 333,
+		"./fa.js": 333,
+		"./fi": 334,
+		"./fi.js": 334,
+		"./fo": 335,
+		"./fo.js": 335,
+		"./fr": 336,
+		"./fr-ca": 337,
+		"./fr-ca.js": 337,
+		"./fr-ch": 338,
+		"./fr-ch.js": 338,
+		"./fr.js": 336,
+		"./fy": 339,
+		"./fy.js": 339,
+		"./gd": 340,
+		"./gd.js": 340,
+		"./gl": 341,
+		"./gl.js": 341,
+		"./he": 342,
+		"./he.js": 342,
+		"./hi": 343,
+		"./hi.js": 343,
+		"./hr": 344,
+		"./hr.js": 344,
+		"./hu": 345,
+		"./hu.js": 345,
+		"./hy-am": 346,
+		"./hy-am.js": 346,
+		"./id": 347,
+		"./id.js": 347,
+		"./is": 348,
+		"./is.js": 348,
+		"./it": 349,
+		"./it.js": 349,
+		"./ja": 350,
+		"./ja.js": 350,
+		"./jv": 351,
+		"./jv.js": 351,
+		"./ka": 352,
+		"./ka.js": 352,
+		"./kk": 353,
+		"./kk.js": 353,
+		"./km": 354,
+		"./km.js": 354,
+		"./ko": 355,
+		"./ko.js": 355,
+		"./ky": 356,
+		"./ky.js": 356,
+		"./lb": 357,
+		"./lb.js": 357,
+		"./lo": 358,
+		"./lo.js": 358,
+		"./lt": 359,
+		"./lt.js": 359,
+		"./lv": 360,
+		"./lv.js": 360,
+		"./me": 361,
+		"./me.js": 361,
+		"./mi": 362,
+		"./mi.js": 362,
+		"./mk": 363,
+		"./mk.js": 363,
+		"./ml": 364,
+		"./ml.js": 364,
+		"./mr": 365,
+		"./mr.js": 365,
+		"./ms": 366,
+		"./ms-my": 367,
+		"./ms-my.js": 367,
+		"./ms.js": 366,
+		"./my": 368,
+		"./my.js": 368,
+		"./nb": 369,
+		"./nb.js": 369,
+		"./ne": 370,
+		"./ne.js": 370,
+		"./nl": 371,
+		"./nl-be": 372,
+		"./nl-be.js": 372,
+		"./nl.js": 371,
+		"./nn": 373,
+		"./nn.js": 373,
+		"./pa-in": 374,
+		"./pa-in.js": 374,
+		"./pl": 375,
+		"./pl.js": 375,
+		"./pt": 376,
+		"./pt-br": 377,
+		"./pt-br.js": 377,
+		"./pt.js": 376,
+		"./ro": 378,
+		"./ro.js": 378,
+		"./ru": 379,
+		"./ru.js": 379,
+		"./se": 380,
+		"./se.js": 380,
+		"./si": 381,
+		"./si.js": 381,
+		"./sk": 382,
+		"./sk.js": 382,
+		"./sl": 383,
+		"./sl.js": 383,
+		"./sq": 384,
+		"./sq.js": 384,
+		"./sr": 385,
+		"./sr-cyrl": 386,
+		"./sr-cyrl.js": 386,
+		"./sr.js": 385,
+		"./ss": 387,
+		"./ss.js": 387,
+		"./sv": 388,
+		"./sv.js": 388,
+		"./sw": 389,
+		"./sw.js": 389,
+		"./ta": 390,
+		"./ta.js": 390,
+		"./te": 391,
+		"./te.js": 391,
+		"./tet": 392,
+		"./tet.js": 392,
+		"./th": 393,
+		"./th.js": 393,
+		"./tl-ph": 394,
+		"./tl-ph.js": 394,
+		"./tlh": 395,
+		"./tlh.js": 395,
+		"./tr": 396,
+		"./tr.js": 396,
+		"./tzl": 397,
+		"./tzl.js": 397,
+		"./tzm": 398,
+		"./tzm-latn": 399,
+		"./tzm-latn.js": 399,
+		"./tzm.js": 398,
+		"./uk": 400,
+		"./uk.js": 400,
+		"./uz": 401,
+		"./uz.js": 401,
+		"./vi": 402,
+		"./vi.js": 402,
+		"./x-pseudo": 403,
+		"./x-pseudo.js": 403,
+		"./yo": 404,
+		"./yo.js": 404,
+		"./zh-cn": 405,
+		"./zh-cn.js": 405,
+		"./zh-hk": 406,
+		"./zh-hk.js": 406,
+		"./zh-tw": 407,
+		"./zh-tw.js": 407
 	};
 	function webpackContext(req) {
 		return __webpack_require__(webpackContextResolve(req));
@@ -36414,11 +35153,11 @@
 	};
 	webpackContext.resolve = webpackContextResolve;
 	module.exports = webpackContext;
-	webpackContext.id = 309;
+	webpackContext.id = 299;
 
 
 /***/ },
-/* 310 */
+/* 300 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36426,7 +35165,7 @@
 	//! author : Werner Mollentze : https://github.com/wernerm
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -36496,7 +35235,7 @@
 
 
 /***/ },
-/* 311 */
+/* 301 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36506,7 +35245,7 @@
 	//! author : forabi https://github.com/forabi
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -36643,7 +35382,7 @@
 
 
 /***/ },
-/* 312 */
+/* 302 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36651,7 +35390,7 @@
 	//! author : Noureddine LOUAHEDJ : https://github.com/noureddineme
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -36707,7 +35446,7 @@
 
 
 /***/ },
-/* 313 */
+/* 303 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36715,7 +35454,7 @@
 	//! author : Ali Hmer: https://github.com/kikoanis
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -36838,7 +35577,7 @@
 
 
 /***/ },
-/* 314 */
+/* 304 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36847,7 +35586,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -36903,7 +35642,7 @@
 
 
 /***/ },
-/* 315 */
+/* 305 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -36911,7 +35650,7 @@
 	//! author : Suhail Alkowaileet : https://github.com/xsoh
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37013,7 +35752,7 @@
 
 
 /***/ },
-/* 316 */
+/* 306 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37021,7 +35760,7 @@
 	//! author : Nader Toukabri : https://github.com/naderio
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37077,7 +35816,7 @@
 
 
 /***/ },
-/* 317 */
+/* 307 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37085,7 +35824,7 @@
 	//! author : topchiyev : https://github.com/topchiyev
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37187,7 +35926,7 @@
 
 
 /***/ },
-/* 318 */
+/* 308 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37197,7 +35936,7 @@
 	//! Author : Menelion Elensúle : https://github.com/Oire
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37326,7 +36065,7 @@
 
 
 /***/ },
-/* 319 */
+/* 309 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37334,7 +36073,7 @@
 	//! author : Krasen Borisov : https://github.com/kraz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37421,7 +36160,7 @@
 
 
 /***/ },
-/* 320 */
+/* 310 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37429,7 +36168,7 @@
 	//! author : Kaushik Gandhi : https://github.com/kaushikgandhi
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37545,7 +36284,7 @@
 
 
 /***/ },
-/* 321 */
+/* 311 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37553,7 +36292,7 @@
 	//! author : Thupten N. Chakrishar : https://github.com/vajradog
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37669,7 +36408,7 @@
 
 
 /***/ },
-/* 322 */
+/* 312 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37677,7 +36416,7 @@
 	//! author : Jean-Baptiste Le Duigou : https://github.com/jbleduigou
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37782,7 +36521,7 @@
 
 
 /***/ },
-/* 323 */
+/* 313 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37791,7 +36530,7 @@
 	//! based on (hr) translation by Bojan Marković
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -37930,7 +36669,7 @@
 
 
 /***/ },
-/* 324 */
+/* 314 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -37938,7 +36677,7 @@
 	//! author : Juan G. Hurtado : https://github.com/juanghurtado
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38016,7 +36755,7 @@
 
 
 /***/ },
-/* 325 */
+/* 315 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38024,7 +36763,7 @@
 	//! author : petrbela : https://github.com/petrbela
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38193,7 +36932,7 @@
 
 
 /***/ },
-/* 326 */
+/* 316 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38201,7 +36940,7 @@
 	//! author : Anatoly Mironov : https://github.com/mirontoli
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38261,7 +37000,7 @@
 
 
 /***/ },
-/* 327 */
+/* 317 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38270,7 +37009,7 @@
 	//! author : https://github.com/ryangreaves
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38347,7 +37086,7 @@
 
 
 /***/ },
-/* 328 */
+/* 318 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38355,7 +37094,7 @@
 	//! author : Ulrik Nielsen : https://github.com/mrbase
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38412,7 +37151,7 @@
 
 
 /***/ },
-/* 329 */
+/* 319 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38422,7 +37161,7 @@
 	//! author : Mikolaj Dadela : https://github.com/mik01aj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38495,7 +37234,7 @@
 
 
 /***/ },
-/* 330 */
+/* 320 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38506,7 +37245,7 @@
 	//! author : Mikolaj Dadela : https://github.com/mik01aj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38579,7 +37318,7 @@
 
 
 /***/ },
-/* 331 */
+/* 321 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38587,7 +37326,7 @@
 	//! author : Jawish Hameed : https://github.com/jawish
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38684,7 +37423,7 @@
 
 
 /***/ },
-/* 332 */
+/* 322 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38692,7 +37431,7 @@
 	//! author : Aggelos Karalias : https://github.com/mehiel
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38787,7 +37526,7 @@
 
 
 /***/ },
-/* 333 */
+/* 323 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38795,7 +37534,7 @@
 	//! author : Jared Morse : https://github.com/jarcoal
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38859,7 +37598,7 @@
 
 
 /***/ },
-/* 334 */
+/* 324 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38867,7 +37606,7 @@
 	//! author : Jonathan Abourbih : https://github.com/jonbca
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38927,7 +37666,7 @@
 
 
 /***/ },
-/* 335 */
+/* 325 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -38935,7 +37674,7 @@
 	//! author : Chris Gedrim : https://github.com/chrisgedrim
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -38999,7 +37738,7 @@
 
 
 /***/ },
-/* 336 */
+/* 326 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39007,7 +37746,7 @@
 	//! author : Chris Cartlidge : https://github.com/chriscartlidge
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39071,7 +37810,7 @@
 
 
 /***/ },
-/* 337 */
+/* 327 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39079,7 +37818,7 @@
 	//! author : Luke McGregor : https://github.com/lukemcgregor
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39143,7 +37882,7 @@
 
 
 /***/ },
-/* 338 */
+/* 328 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39153,7 +37892,7 @@
 	//!          Se ne, bonvolu korekti kaj avizi min por ke mi povas lerni!
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39221,7 +37960,7 @@
 
 
 /***/ },
-/* 339 */
+/* 329 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39229,7 +37968,7 @@
 	//! author : Julio Napurí : https://github.com/julionc
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39307,14 +38046,14 @@
 
 
 /***/ },
-/* 340 */
+/* 330 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
 	//! locale : Spanish (Dominican Republic) [es-do]
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39392,7 +38131,7 @@
 
 
 /***/ },
-/* 341 */
+/* 331 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39401,7 +38140,7 @@
 	//! improvements : Illimar Tambek : https://github.com/ragulka
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39477,7 +38216,7 @@
 
 
 /***/ },
-/* 342 */
+/* 332 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39485,7 +38224,7 @@
 	//! author : Eneko Illarramendi : https://github.com/eillarra
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39548,7 +38287,7 @@
 
 
 /***/ },
-/* 343 */
+/* 333 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39556,7 +38295,7 @@
 	//! author : Ebrahim Byagowi : https://github.com/ebraminio
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39660,7 +38399,7 @@
 
 
 /***/ },
-/* 344 */
+/* 334 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39668,7 +38407,7 @@
 	//! author : Tarmo Aidantausta : https://github.com/bleadof
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39772,7 +38511,7 @@
 
 
 /***/ },
-/* 345 */
+/* 335 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39780,7 +38519,7 @@
 	//! author : Ragnar Johannesen : https://github.com/ragnar123
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39837,7 +38576,7 @@
 
 
 /***/ },
-/* 346 */
+/* 336 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39845,7 +38584,7 @@
 	//! author : John Fischer : https://github.com/jfroffice
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39906,7 +38645,7 @@
 
 
 /***/ },
-/* 347 */
+/* 337 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39914,7 +38653,7 @@
 	//! author : Jonathan Abourbih : https://github.com/jonbca
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -39971,7 +38710,7 @@
 
 
 /***/ },
-/* 348 */
+/* 338 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -39979,7 +38718,7 @@
 	//! author : Gaspard Bucher : https://github.com/gaspard
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40040,7 +38779,7 @@
 
 
 /***/ },
-/* 349 */
+/* 339 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40048,7 +38787,7 @@
 	//! author : Robin van der Vliet : https://github.com/robin0van0der0v
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40118,7 +38857,7 @@
 
 
 /***/ },
-/* 350 */
+/* 340 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40126,7 +38865,7 @@
 	//! author : Jon Ashdown : https://github.com/jonashdown
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40199,7 +38938,7 @@
 
 
 /***/ },
-/* 351 */
+/* 341 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40207,7 +38946,7 @@
 	//! author : Juan G. Hurtado : https://github.com/juanghurtado
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40281,7 +39020,7 @@
 
 
 /***/ },
-/* 352 */
+/* 342 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40291,7 +39030,7 @@
 	//! author : Tal Ater : https://github.com/TalAter
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40385,7 +39124,7 @@
 
 
 /***/ },
-/* 353 */
+/* 343 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40393,7 +39132,7 @@
 	//! author : Mayank Singhal : https://github.com/mayanksinghal
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40514,7 +39253,7 @@
 
 
 /***/ },
-/* 354 */
+/* 344 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40522,7 +39261,7 @@
 	//! author : Bojan Marković : https://github.com/bmarkovic
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40664,7 +39403,7 @@
 
 
 /***/ },
-/* 355 */
+/* 345 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40672,7 +39411,7 @@
 	//! author : Adam Brunner : https://github.com/adambrunner
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40778,7 +39517,7 @@
 
 
 /***/ },
-/* 356 */
+/* 346 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40786,7 +39525,7 @@
 	//! author : Armendarabyan : https://github.com/armendarabyan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40878,7 +39617,7 @@
 
 
 /***/ },
-/* 357 */
+/* 347 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40887,7 +39626,7 @@
 	//! reference: http://id.wikisource.org/wiki/Pedoman_Umum_Ejaan_Bahasa_Indonesia_yang_Disempurnakan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -40966,7 +39705,7 @@
 
 
 /***/ },
-/* 358 */
+/* 348 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -40974,7 +39713,7 @@
 	//! author : Hinrik Örn Sigurðsson : https://github.com/hinrik
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41098,7 +39837,7 @@
 
 
 /***/ },
-/* 359 */
+/* 349 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41107,7 +39846,7 @@
 	//! author: Mattia Larentis: https://github.com/nostalgiaz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41173,7 +39912,7 @@
 
 
 /***/ },
-/* 360 */
+/* 350 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41181,7 +39920,7 @@
 	//! author : LI Long : https://github.com/baryon
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41254,7 +39993,7 @@
 
 
 /***/ },
-/* 361 */
+/* 351 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41263,7 +40002,7 @@
 	//! reference: http://jv.wikipedia.org/wiki/Basa_Jawa
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41342,7 +40081,7 @@
 
 
 /***/ },
-/* 362 */
+/* 352 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41350,7 +40089,7 @@
 	//! author : Irakli Janiashvili : https://github.com/irakli-janiashvili
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41436,7 +40175,7 @@
 
 
 /***/ },
-/* 363 */
+/* 353 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41444,7 +40183,7 @@
 	//! authors : Nurlan Rakhimzhanov : https://github.com/nurlan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41528,7 +40267,7 @@
 
 
 /***/ },
-/* 364 */
+/* 354 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41536,7 +40275,7 @@
 	//! author : Kruy Vanna : https://github.com/kruyvanna
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41591,7 +40330,7 @@
 
 
 /***/ },
-/* 365 */
+/* 355 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41600,7 +40339,7 @@
 	//! author : Jeeeyul Lee <jeeeyul@gmail.com>
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41661,7 +40400,7 @@
 
 
 /***/ },
-/* 366 */
+/* 356 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41669,7 +40408,7 @@
 	//! author : Chyngyz Arystan uulu : https://github.com/chyngyz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41754,7 +40493,7 @@
 
 
 /***/ },
-/* 367 */
+/* 357 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41763,7 +40502,7 @@
 	//! author : David Raison : https://github.com/kwisatz
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41896,7 +40635,7 @@
 
 
 /***/ },
-/* 368 */
+/* 358 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41904,7 +40643,7 @@
 	//! author : Ryan Hart : https://github.com/ryanhart2
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -41971,7 +40710,7 @@
 
 
 /***/ },
-/* 369 */
+/* 359 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -41979,7 +40718,7 @@
 	//! author : Mindaugas Mozūras : https://github.com/mmozuras
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42093,7 +40832,7 @@
 
 
 /***/ },
-/* 370 */
+/* 360 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42102,7 +40841,7 @@
 	//! author : Jānis Elmeris : https://github.com/JanisE
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42195,7 +40934,7 @@
 
 
 /***/ },
-/* 371 */
+/* 361 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42203,7 +40942,7 @@
 	//! author : Miodrag Nikač <miodrag@restartit.me> : https://github.com/miodragnikac
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42311,7 +41050,7 @@
 
 
 /***/ },
-/* 372 */
+/* 362 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42319,7 +41058,7 @@
 	//! author : John Corrigan <robbiecloset@gmail.com> : https://github.com/johnideal
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42380,7 +41119,7 @@
 
 
 /***/ },
-/* 373 */
+/* 363 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42388,7 +41127,7 @@
 	//! author : Borislav Mickov : https://github.com/B0k0
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42475,7 +41214,7 @@
 
 
 /***/ },
-/* 374 */
+/* 364 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42483,7 +41222,7 @@
 	//! author : Floyd Pink : https://github.com/floydpink
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42561,7 +41300,7 @@
 
 
 /***/ },
-/* 375 */
+/* 365 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42570,7 +41309,7 @@
 	//! author : Vivek Athalye : https://github.com/vnathalye
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42725,7 +41464,7 @@
 
 
 /***/ },
-/* 376 */
+/* 366 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42733,7 +41472,7 @@
 	//! author : Weldan Jamili : https://github.com/weldan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42812,7 +41551,7 @@
 
 
 /***/ },
-/* 377 */
+/* 367 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42821,7 +41560,7 @@
 	//! author : Weldan Jamili : https://github.com/weldan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -42900,7 +41639,7 @@
 
 
 /***/ },
-/* 378 */
+/* 368 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -42910,7 +41649,7 @@
 	//! author : Tin Aung Lin : https://github.com/thanyawzinmin
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43001,7 +41740,7 @@
 
 
 /***/ },
-/* 379 */
+/* 369 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43010,7 +41749,7 @@
 	//!           Sigurd Gartmann : https://github.com/sigurdga
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43069,7 +41808,7 @@
 
 
 /***/ },
-/* 380 */
+/* 370 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43077,7 +41816,7 @@
 	//! author : suvash : https://github.com/suvash
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43197,7 +41936,7 @@
 
 
 /***/ },
-/* 381 */
+/* 371 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43206,7 +41945,7 @@
 	//! author : Jacob Middag : https://github.com/middagj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43288,7 +42027,7 @@
 
 
 /***/ },
-/* 382 */
+/* 372 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43297,7 +42036,7 @@
 	//! author : Jacob Middag : https://github.com/middagj
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43379,7 +42118,7 @@
 
 
 /***/ },
-/* 383 */
+/* 373 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43387,7 +42126,7 @@
 	//! author : https://github.com/mechuwind
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43444,7 +42183,7 @@
 
 
 /***/ },
-/* 384 */
+/* 374 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43452,7 +42191,7 @@
 	//! author : Harpreet Singh : https://github.com/harpreetkhalsagtbit
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43573,7 +42312,7 @@
 
 
 /***/ },
-/* 385 */
+/* 375 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43581,7 +42320,7 @@
 	//! author : Rafal Hirsz : https://github.com/evoL
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43683,7 +42422,7 @@
 
 
 /***/ },
-/* 386 */
+/* 376 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43691,7 +42430,7 @@
 	//! author : Jefferson : https://github.com/jalex79
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43753,7 +42492,7 @@
 
 
 /***/ },
-/* 387 */
+/* 377 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43761,7 +42500,7 @@
 	//! author : Caio Ribeiro Pereira : https://github.com/caio-ribeiro-pereira
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43819,7 +42558,7 @@
 
 
 /***/ },
-/* 388 */
+/* 378 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43828,7 +42567,7 @@
 	//! author : Valentin Agachi : https://github.com/avaly
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -43899,7 +42638,7 @@
 
 
 /***/ },
-/* 389 */
+/* 379 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -43909,7 +42648,7 @@
 	//! author : Коренберг Марк : https://github.com/socketpair
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44087,7 +42826,7 @@
 
 
 /***/ },
-/* 390 */
+/* 380 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44095,7 +42834,7 @@
 	//! authors : Bård Rolstad Henriksen : https://github.com/karamell
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44153,7 +42892,7 @@
 
 
 /***/ },
-/* 391 */
+/* 381 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44161,7 +42900,7 @@
 	//! author : Sampath Sitinamaluwa : https://github.com/sampathsris
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44229,7 +42968,7 @@
 
 
 /***/ },
-/* 392 */
+/* 382 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44238,7 +42977,7 @@
 	//! based on work of petrbela : https://github.com/petrbela
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44384,7 +43123,7 @@
 
 
 /***/ },
-/* 393 */
+/* 383 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44392,7 +43131,7 @@
 	//! author : Robert Sedovšek : https://github.com/sedovsek
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44551,7 +43290,7 @@
 
 
 /***/ },
-/* 394 */
+/* 384 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44561,7 +43300,7 @@
 	//! author : Oerd Cukalla : https://github.com/oerd
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44626,7 +43365,7 @@
 
 
 /***/ },
-/* 395 */
+/* 385 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44634,7 +43373,7 @@
 	//! author : Milan Janačković<milanjanackovic@gmail.com> : https://github.com/milan-j
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44741,7 +43480,7 @@
 
 
 /***/ },
-/* 396 */
+/* 386 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44749,7 +43488,7 @@
 	//! author : Milan Janačković<milanjanackovic@gmail.com> : https://github.com/milan-j
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44856,7 +43595,7 @@
 
 
 /***/ },
-/* 397 */
+/* 387 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44864,7 +43603,7 @@
 	//! author : Nicolai Davies<mail@nicolai.io> : https://github.com/nicolaidavies
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -44950,7 +43689,7 @@
 
 
 /***/ },
-/* 398 */
+/* 388 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -44958,7 +43697,7 @@
 	//! author : Jens Alm : https://github.com/ulmus
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45024,7 +43763,7 @@
 
 
 /***/ },
-/* 399 */
+/* 389 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45032,7 +43771,7 @@
 	//! author : Fahad Kassim : https://github.com/fadsel
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45088,7 +43827,7 @@
 
 
 /***/ },
-/* 400 */
+/* 390 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45096,7 +43835,7 @@
 	//! author : Arjunkumar Krishnamoorthy : https://github.com/tk120404
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45223,7 +43962,7 @@
 
 
 /***/ },
-/* 401 */
+/* 391 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45231,7 +43970,7 @@
 	//! author : Krishna Chaitanya Thota : https://github.com/kcthota
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45317,7 +44056,7 @@
 
 
 /***/ },
-/* 402 */
+/* 392 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45326,7 +44065,7 @@
 	//! author : Onorio De J. Afonso : https://github.com/marobo
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45390,7 +44129,7 @@
 
 
 /***/ },
-/* 403 */
+/* 393 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45398,7 +44137,7 @@
 	//! author : Kridsada Thanabulpong : https://github.com/sirn
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45462,7 +44201,7 @@
 
 
 /***/ },
-/* 404 */
+/* 394 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45470,7 +44209,7 @@
 	//! author : Dan Hagman : https://github.com/hagmandan
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45529,7 +44268,7 @@
 
 
 /***/ },
-/* 405 */
+/* 395 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45537,7 +44276,7 @@
 	//! author : Dominika Kruk : https://github.com/amaranthrose
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45654,7 +44393,7 @@
 
 
 /***/ },
-/* 406 */
+/* 396 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45663,7 +44402,7 @@
 	//!           Burak Yiğit Kaya: https://github.com/BYK
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45749,7 +44488,7 @@
 
 
 /***/ },
-/* 407 */
+/* 397 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45758,7 +44497,7 @@
 	//! author : Iustì Canun
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45845,7 +44584,7 @@
 
 
 /***/ },
-/* 408 */
+/* 398 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45853,7 +44592,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45908,7 +44647,7 @@
 
 
 /***/ },
-/* 409 */
+/* 399 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45916,7 +44655,7 @@
 	//! author : Abdel Said : https://github.com/abdelsaid
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -45971,7 +44710,7 @@
 
 
 /***/ },
-/* 410 */
+/* 400 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -45980,7 +44719,7 @@
 	//! Author : Menelion Elensúle : https://github.com/Oire
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46122,7 +44861,7 @@
 
 
 /***/ },
-/* 411 */
+/* 401 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46130,7 +44869,7 @@
 	//! author : Sardor Muminov : https://github.com/muminoff
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46185,7 +44924,7 @@
 
 
 /***/ },
-/* 412 */
+/* 402 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46193,7 +44932,7 @@
 	//! author : Bang Nguyen : https://github.com/bangnk
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46269,7 +45008,7 @@
 
 
 /***/ },
-/* 413 */
+/* 403 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46277,7 +45016,7 @@
 	//! author : Andrew Hood : https://github.com/andrewhood125
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46342,7 +45081,7 @@
 
 
 /***/ },
-/* 414 */
+/* 404 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46350,7 +45089,7 @@
 	//! author : Atolagbe Abisoye : https://github.com/andela-batolagbe
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46407,7 +45146,7 @@
 
 
 /***/ },
-/* 415 */
+/* 405 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46416,7 +45155,7 @@
 	//! author : Zeno Zeng : https://github.com/zenozeng
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46539,7 +45278,7 @@
 
 
 /***/ },
-/* 416 */
+/* 406 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46549,7 +45288,7 @@
 	//! author : Konstantin : https://github.com/skfd
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46649,7 +45388,7 @@
 
 
 /***/ },
-/* 417 */
+/* 407 */
 /***/ function(module, exports, __webpack_require__) {
 
 	//! moment.js locale configuration
@@ -46658,7 +45397,7 @@
 	//! author : Chris Lam : https://github.com/hehachris
 
 	;(function (global, factory) {
-	    true ? factory(__webpack_require__(308)) :
+	    true ? factory(__webpack_require__(298)) :
 	   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
 	   factory(global.moment)
 	}(this, (function (moment) { 'use strict';
@@ -46758,7 +45497,1700 @@
 
 
 /***/ },
+/* 408 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _utils = __webpack_require__(233);
+
+	var React = __webpack_require__(27);
+
+
+	var SpecialityList = React.createClass({
+	    displayName: 'SpecialityList',
+
+	    render: function render() {
+	        var specNodes = this.props.data.map(function (speciality) {
+	            return React.createElement(Speciality, { key: speciality.speciality_id, data: speciality.specName });
+	        });
+	        specNodes = (0, _utils.intersperse)(specNodes, ", ");
+
+	        return React.createElement(
+	            'h2',
+	            null,
+	            specNodes
+	        );
+	    }
+	});
+
+	var Speciality = React.createClass({
+	    displayName: 'Speciality',
+
+	    render: function render() {
+	        return React.createElement(
+	            'span',
+	            null,
+	            this.props.data
+	        );
+	    }
+	});
+
+	module.exports = SpecialityList;
+
+/***/ },
+/* 409 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _Breadcrumbs = __webpack_require__(410);
+
+	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
+
+	var _Header = __webpack_require__(26);
+
+	var _Header2 = _interopRequireDefault(_Header);
+
+	var _SearchField = __webpack_require__(231);
+
+	var _SearchField2 = _interopRequireDefault(_SearchField);
+
+	var _PageHeader = __webpack_require__(411);
+
+	var _PageHeader2 = _interopRequireDefault(_PageHeader);
+
+	var _Clinic = __webpack_require__(412);
+
+	var _Clinic2 = _interopRequireDefault(_Clinic);
+
+	var _Doctor = __webpack_require__(413);
+
+	var _Doctor2 = _interopRequireDefault(_Doctor);
+
+	var _SimilarClinics = __webpack_require__(419);
+
+	var _SimilarClinics2 = _interopRequireDefault(_SimilarClinics);
+
+	var _SideBar = __webpack_require__(420);
+
+	var _SideBar2 = _interopRequireDefault(_SideBar);
+
+	var _mapstatetoprops = __webpack_require__(243);
+
+	var _utils = __webpack_require__(233);
+
+	var _Footer = __webpack_require__(242);
+
+	var _Footer2 = _interopRequireDefault(_Footer);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+	var ClinContainer = React.createClass({
+	    displayName: 'ClinContainer',
+
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            clinicTab: 'doctors',
+	            searchable: true,
+	            doctors: [],
+	            data: [],
+	            promos: { resultList: [] }
+	        };
+	    },
+
+	    loadPromosFromServer: function loadPromosFromServer(clinic, specId) {
+	        var newurl = '/api/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
+	        $.ajax({
+	            url: newurl,
+	            dataType: 'json',
+	            cache: false,
+	            success: function (data) {
+	                this.setState({ promos: data });
+	            }.bind(this),
+	            error: function (xhr, status, err) {
+	                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+	            }.bind(this)
+	        });
+	    },
+
+	    handleTab: function handleTab() {
+	        this.props.dispatch(searchTypeCreator('doctors'));
+	        var url = (0, _utils.formUrl)('/search/doctors', [{
+	            name: 'speciality',
+	            value: this.props.specialityId
+	        }, {
+	            name: 'region',
+	            value: this.props.regionId
+	        }, {
+	            name: 'kids',
+	            value: this.props.kids
+	        }, {
+	            name: 'home',
+	            value: this.props.home
+	        }, {
+	            name: 'page',
+	            value: 1
+	        }, {
+	            name: 'orderBy',
+	            value: this.props.orderBy
+	        }]);
+	        this.context.history.pushState(null, url);
+	    },
+
+	    clinicTabClick: function clinicTabClick(value) {
+	        this.setState({ clinicTab: value });
+	        if (value === 'promos') {
+	            this.loadPromosFromServer(this.props.clinic, this.state.specId);
+	        }
+	    },
+
+	    render: function render() {
+	        var index = false;
+	        var ind = 'isClinicPage';
+	        var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
+
+	        return React.createElement(
+	            'div',
+	            { className: 'container container--user' },
+	            React.createElement(_Header2.default, null),
+	            React.createElement(
+	                'section',
+	                { className: 'main' },
+	                React.createElement(
+	                    Link,
+	                    { to: '/promos', className: 'promo-btn' },
+	                    'Promo\xE7\xF5es'
+	                ),
+	                React.createElement(_SearchField2.default, _extends({ history: this.context.history,
+	                    index: index
+	                }, this.props)),
+	                React.createElement(
+	                    'section',
+	                    { className: 'main__content' },
+	                    React.createElement(
+	                        'section',
+	                        { className: 'main__content-block' },
+	                        React.createElement(_Breadcrumbs2.default, _extends({ ind: ind }, this.props)),
+	                        React.createElement(_PageHeader2.default, _extends({ ind: ind }, this.props)),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'main__content-additional' },
+	                            this.props.clinic.regions === null ? '' : React.createElement(
+	                                Link,
+	                                { to: '#' },
+	                                this.props.clinic.regions.regName
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'section',
+	                            { className: 'doctor doctor--user doctor--doctor-page' },
+	                            React.createElement(_Clinic2.default, { ind: ind, data: this.props.clinic,
+	                                clindocs: this.props.clindocs,
+	                                clinicTab: this.state.clinicTab,
+	                                promosResultList: this.state.promos.resultList,
+	                                clinicTabClick: this.clinicTabClick,
+	                                dispatch: this.props.dispatch })
+	                        )
+	                    ),
+	                    React.createElement(_SideBar2.default, this.props)
+	                )
+	            ),
+	            React.createElement(_Footer2.default, null)
+	        )
+
+	        /*<div id="div_clinicas">
+	            <Header />
+	            <SearchField history={this.context.history} index={index}
+	                {...this.props}/>
+	              <div id="main">
+	                <div className="info">
+	                    <Breadcrumbs ind={ind} {...this.props}/>
+	                      <h1>{'Clinics ' + district}</h1>
+	                      <h2 className="brd-cyan-bottom">{this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}</h2>
+	                      <Clinic data={this.props.clinic} ind={ind}/>
+	                      <div className="completa">
+	                        <div className="buttons">
+	                            <a className={this.state.clinicTab=='doctors'?'green':'cyan'}
+	                               onClick={this.state.clinicTab!=='doctors'?this.clinicTabClick.bind(null, 'doctors'):''}>Médicos</a>
+	                            <a
+	                                className={this.state.clinicTab=='reviews'?'green':'cyan'}
+	                                onClick={this.state.clinicTab!=='reviews'?this.clinicTabClick.bind(null, 'reviews'):''}>Avaliações</a>
+	                            <a
+	                                className='red'
+	                                onClick={this.state.clinicTab!=='promos'?this.clinicTabClick.bind(null, 'promos'):''}>Ações</a>
+	                        </div>
+	                    </div>
+	                        {this.state.clinicTab == 'doctors' ?
+	                        <ClinicDoctorsList {...this.props}/> : this.state.clinicTab == 'reviews' ?
+	                        <ReviewsList data={this.props.clinic.reviews}/> :
+	                        <PromoList data={this.state.promos.resultList}/>}
+	                    <hr />
+	                    <SimilarClinicsList clinic={this.props.clinic}/>
+	                  </div>
+	                <SideBar {...this.props}/>
+	            </div>
+	            <Footer />
+	        </div>*/
+	        ;
+	    }
+	});
+	ClinContainer.contextTypes = {
+	    history: React.PropTypes.object.isRequired
+	};
+
+	var Clin = connect(_mapstatetoprops.mapStateToProps)(ClinContainer);
+
+	module.exports = Clin;
+
+/***/ },
+/* 410 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _actions = __webpack_require__(232);
+
+	var _utils = __webpack_require__(233);
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+
+
+	var clinicName = React.createClass({
+	    displayName: 'clinicName',
+
+	    render: function render() {
+	        /*console.log("Name: ", this.props)*/
+	        return React.createElement(
+	            'a',
+	            { className: 'current' },
+	            this.props.clinic.commercial_name
+	        );
+	    }
+	});
+
+	var doctorName = React.createClass({
+	    displayName: 'doctorName',
+
+	    render: function render() {
+	        /*console.log("Name: ", this.props)*/
+	        return React.createElement(
+	            'a',
+	            { className: 'current' },
+	            this.props.doctor.firstName + ' ' + this.props.doctor.lastName
+	        );
+	    }
+	});
+
+	var Breadcrumbs = React.createClass({
+	    displayName: 'Breadcrumbs',
+
+
+	    handleClick: function handleClick() {
+	        this.props.dispatch((0, _actions.currentRegIdCreator)('all'));
+	        this.props.dispatch((0, _actions.currentSpecIdCreator)('all'));
+	    },
+
+	    render: function render() {
+	        var query = this.props.searchType == 'doctors' ? (0, _utils.formQuery)([{
+	            name: 'kids',
+	            value: this.props.kids
+	        }, {
+	            name: 'home',
+	            value: this.props.home
+	        }, {
+	            name: 'page',
+	            value: 1
+	        }, {
+	            name: 'orderBy',
+	            value: this.props.orderBy
+	        }]) : (0, _utils.formQuery)([{
+	            name: 'network',
+	            value: this.props.network
+	        }, {
+	            name: 'page',
+	            value: 1
+	        }, {
+	            name: 'orderBy',
+	            value: this.props.orderBy
+	        }]);
+	        /*console.log("this.props.ind = ", this.props.ind)*/
+	        return React.createElement(
+	            'nav',
+	            { className: 'breadcrumbs' },
+	            React.createElement(
+	                'ul',
+	                { className: 'breadcrumbs__list' },
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/', className: 'breadcrumbs__link' },
+	                        'Home'
+	                    )
+	                ),
+	                React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/search/' + this.props.searchType,
+	                            query: query,
+	                            onClick: this.handleClick,
+	                            className: 'breadcrumbs__link' },
+	                        this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'
+	                    )
+	                ),
+	                this.props.ind === 'isDoctorPage' || this.props.ind === 'isClinicPage' ? null : React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/search/' + this.props.searchType,
+	                            query: { speciality: this.props.specialityId },
+	                            className: 'breadcrumbs__link' },
+	                        this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName
+	                    )
+	                ),
+	                this.props.ind === 'isSearchPage' ? null : React.createElement(
+	                    'li',
+	                    { className: 'breadcrumbs__item' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'breadcrumbs__link' },
+	                        this.props.ind === 'isClinicPage' ? this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null
+	                    )
+	                )
+	            )
+	        )
+
+	        /*<div className="breadcrumbs">
+	            <Link to="/"> Home </Link> /
+	            <Link to={`/search/${this.props.searchType}`}
+	                  query={query}
+	                  onClick={this.handleClick}>
+	                  {this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
+	            </Link>
+	            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : ' / ' }
+	            <Link to={`/search/${this.props.searchType}`}
+	                  query={{speciality: this.props.specialityId}}>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</Link>
+	            {this.props.ind === 'isClinicPage' ? ' / ' + this.props.clinic.commercial_name : this.props.ind === 'isDoctorPage' ? ' / ' + this.props.doctor.firstName + ' ' + this.props.doctor.lastName : null}
+	        </div>*/
+	        ;
+	    }
+	});
+
+	module.exports = Breadcrumbs;
+
+/***/ },
+/* 411 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var React = __webpack_require__(27);
+
+	var PageHeader = React.createClass({
+	  displayName: 'PageHeader',
+
+	  render: function render() {
+	    console.log('2');
+	    return React.createElement(
+	      'section',
+	      { className: 'main__content-wrapper' },
+	      React.createElement(
+	        'h1',
+	        { className: 'main__content-header' },
+	        React.createElement(
+	          'span',
+	          null,
+	          this.props.ind === 'isClinicPage' ? this.props.clinic.commercial_name : this.props.doctor.firstName + ' ' + this.props.doctor.lastName
+	        )
+	      ),
+	      this.props.clinic.reviewsNumber === 0 || this.props.doctor.reviewsNumber === null ? null : React.createElement(
+	        'div',
+	        { className: 'rating' },
+	        React.createElement(
+	          'div',
+	          { className: 'rating__block' },
+	          React.createElement(
+	            'span',
+	            { className: 'rating__name' },
+	            'Rating'
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'rating__value' },
+	            this.props.ind === 'isClinicPage' ? this.props.clinic.rating : this.props.doctor.rating
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'rating__overall' },
+	            '5'
+	          )
+	        ),
+	        React.createElement(
+	          'div',
+	          { className: 'rating__block' },
+	          React.createElement(
+	            'span',
+	            { className: 'rating__name' },
+	            'Avalia\xE7\xF5es'
+	          ),
+	          React.createElement(
+	            'span',
+	            { className: 'rating__value' },
+	            this.props.ind === 'isClinicPage' ? this.props.clinic.reviewsNumber : this.props.doctor.reviewsNumber
+	          )
+	        )
+	      )
+	    );
+	  }
+	});
+
+	module.exports = PageHeader;
+
+/***/ },
+/* 412 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+	var _Doctor = __webpack_require__(413);
+
+	var _Doctor2 = _interopRequireDefault(_Doctor);
+
+	var _Reviews = __webpack_require__(414);
+
+	var _Reviews2 = _interopRequireDefault(_Reviews);
+
+	var _Promos = __webpack_require__(418);
+
+	var _Promos2 = _interopRequireDefault(_Promos);
+
+	var _SimilarClinics = __webpack_require__(419);
+
+	var _SimilarClinics2 = _interopRequireDefault(_SimilarClinics);
+
+	var _SpecialityList = __webpack_require__(408);
+
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
+
+	var _env_variables = __webpack_require__(417);
+
+	var _actions = __webpack_require__(232);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+	var ClinicMakeAppointment = React.createClass({
+	    displayName: 'ClinicMakeAppointment',
+
+	    render: function render() {
+	        return React.createElement(
+	            'button',
+	            { type: 'button', className: 'btn btn--center btn--small' },
+	            React.createElement(
+	                Link,
+	                { to: '/clinics/' + this.props.data.clinic_id, style: { textDecoration: 'none', color: 'white' } },
+	                'Marcar consulta'
+	            )
+	        );
+	    }
+	});
+
+	var Clinic = React.createClass({
+	    displayName: 'Clinic',
+
+
+	    render: function render() {
+	        /*console.log("Rendering clinic, ", this.props.data);*/
+	        return React.createElement(
+	            'article',
+	            { className: 'doctor__item' },
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__image doctor__image--clinic-image' },
+	                this.props.ind === 'isClinicPage' ? React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png', alt: 'Clinic\'s name', width: '115', height: '115' }) : React.createElement(
+	                    Link,
+	                    { to: '/clinics/' + this.props.data.clinic_id },
+	                    React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png',
+	                        alt: 'Clinic\'s name', width: '115', height: '115' })
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__block' },
+	                this.props.ind === 'isClinicPage' ? null : React.createElement(
+	                    'div',
+	                    { className: 'doctor__title' },
+	                    React.createElement(
+	                        'h2',
+	                        { className: 'doctor__name' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.clinic_id },
+	                            this.props.data.commercial_name
+	                        )
+	                    ),
+	                    this.props.data.reviewsNumber === 0 ? null : React.createElement(
+	                        'div',
+	                        { className: 'rating' },
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating__block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Rating'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.rating
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__overall' },
+	                                '5'
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating__block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Avalia\xE7\xF5es'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.reviewsNumber
+	                            )
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'p',
+	                    { className: 'doctor__describe' },
+	                    this.props.data.description
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__contacts' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__contacts-item' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-title' },
+	                            'Address'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-data' },
+	                            this.props.data.address
+	                        ),
+	                        React.createElement('input', { type: 'checkbox', id: this.props.data.clinic_id, className: 'show-input show-input--map' }),
+	                        React.createElement('label', { htmlFor: this.props.data.clinic_id, className: 'show-label show-label--map' }),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'map' },
+	                            React.createElement('iframe', {
+	                                src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address),
+	                                width: '540', height: '450', style: { border: 0 }, allowFullScreen: true })
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__contacts-item' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-title' },
+	                            'Horario'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__contacts-data' },
+	                            this.props.data.schedule
+	                        )
+	                    )
+	                ),
+	                this.props.ind ? null : React.createElement(ClinicMakeAppointment, { data: this.props.data })
+	            ),
+	            this.props.ind === 'isClinicPage' ? React.createElement(
+	                'div',
+	                { style: { width: '100%' } },
+	                React.createElement(
+	                    'section',
+	                    { className: 'doctor__section' },
+	                    React.createElement(
+	                        'ul',
+	                        { className: 'doctor__tabs' },
+	                        React.createElement(
+	                            'li',
+	                            { className: this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                                onClick: this.props.clinicTab !== 'doctors' ? this.props.clinicTabClick.bind(null, 'doctors') : '' },
+	                            React.createElement(
+	                                'a',
+	                                { href: '#doctors', className: 'doctor__tabs-link' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'doctor__tabs-link-text' },
+	                                    'M\xE9dicos'
+	                                )
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'li',
+	                            { className: this.props.clinicTab === 'reviews' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                                onClick: this.props.clinicTab !== 'reviews' ? this.props.clinicTabClick.bind(null, 'reviews') : '' },
+	                            React.createElement(
+	                                'a',
+	                                { href: '#reviews', className: 'doctor__tabs-link' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'doctor__tabs-link-text' },
+	                                    'Avalia\xE7\xF5es'
+	                                )
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'li',
+	                            { className: this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item',
+	                                onClick: this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : '' },
+	                            React.createElement(
+	                                'a',
+	                                { href: '#discounts', className: 'doctor__tabs-link' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'doctor__tabs-link-text' },
+	                                    'Promo\xE7\xF5es'
+	                                )
+	                            )
+	                        )
+	                    ),
+	                    this.props.clinicTab == 'doctors' ? React.createElement(ClinicDoctorsList, _extends({}, this.props, { dispatch: this.props.dispatch })) : this.props.clinicTab === 'reviews' ? React.createElement(_Reviews2.default, { data: this.props.clinic.reviews }) : React.createElement(_Promos2.default, { data: this.props.promosResultList })
+	                ),
+	                React.createElement(_SimilarClinics2.default, { data: this.props.data })
+	            ) : null
+	        )
+
+	        /*{this.props.clinicTab == 'doctors' ?
+	          <ClinicDoctorsList {...this.props}/> : this.props.clinicTab == 'reviews' ?
+	          <ReviewsList data={this.props.clinic.reviews}/> :
+	          <PromoList data={this.props.promosResultList}/>}*/
+
+	        /*<div className="clinica">
+	            <div className="photo_container">
+	                <Link to={`/clinics/${this.props.data.clinic_id}`}>
+	                  <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+	                       className="photo_circular"/></Link>
+	            </div>
+	              <div className="info_container">
+	                <div className="ratings">
+	                    <div className="name">
+	                        <Link to={`/clinics/${this.props.data.clinic_id}`}>
+	                            <h1>{this.props.data.commercial_name}</h1></Link>
+	                    </div>
+	                    <div className="rating">
+	                        <div className="title">Rating</div>
+	                        <div className="value">{this.props.data.rating}</div>
+	                        <div className="total">/10</div>
+	                    </div>
+	                    <div className="aval">
+	                        <div className="title">Avaliações</div>
+	                        <div className="value">{this.props.data.reviewsNumber}</div>
+	                    </div>
+	                </div>
+	                  <div className="descr">
+	                    {this.props.data.description}
+	                </div>
+	                  <div className="buttons">
+	                    {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
+	                    <div className="worktime">
+	                        {this.props.data.schedule}
+	                    </div>
+	                </div>
+	                  <div className="list">
+	                    <div className="row">
+	                        <div>{this.props.data.address}</div>
+	                          <div>
+	                            <input type="checkbox" id={this.props.data.clinic_id}/><label
+	                            htmlFor={this.props.data.clinic_id}>(click to show map)</label>
+	                              <div className="map brd">
+	                                <iframe
+	                                    width="520"
+	                                    height="250"
+	                                    frameBorder="0" style={{border:0}}
+	                                    src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+	                                    allowFullScreen>
+	                                </iframe>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	              </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	var ClinicDoctorsList = React.createClass({
+	    displayName: 'ClinicDoctorsList',
+
+
+	    componentDidMount: function componentDidMount() {
+	        this.loadDoctorsFromServer(this.props.data, this.state.specId);
+	    },
+
+	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+	        if (nextProps.data.clinic_id !== this.props.data.clinic_id) {
+	            this.loadDoctorsFromServer(nextProps.data, this.state.specId);
+	        }
+	    },
+
+	    loadDoctorsFromServer: function loadDoctorsFromServer(clinic, specId) {
+	        var newurl = '/api/doctorsbyclinic/' + clinic.clinic_id + '?speciality=' + specId;
+	        $.ajax({
+	            url: newurl,
+	            dataType: 'json',
+	            cache: false,
+	            success: function (data) {
+	                this.props.dispatch((0, _actions.setClinDocsCreator)(data));
+	            }.bind(this),
+	            error: function (xhr, status, err) {
+	                console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
+	            }.bind(this)
+	        });
+	    },
+
+	    getInitialState: function getInitialState() {
+	        return {
+	            clinicTab: 'doctors',
+	            searchable: true
+	        };
+	    },
+
+	    propTypes: {
+	        label: React.PropTypes.string,
+	        searchable: React.PropTypes.bool
+	    },
+
+	    renderOption: function renderOption(option) {
+	        return React.createElement(
+	            'span',
+	            { style: { color: option.color } },
+	            option.label,
+	            ' '
+	        );
+	    },
+
+	    renderSpecValue: function renderSpecValue(option) {
+	        return React.createElement(
+	            'strong',
+	            { style: { color: '#add2af' } },
+	            option.label
+	        );
+	    },
+
+	    updateSpecValue: function updateSpecValue(newValue) {
+	        this.loadDoctorsFromServer(this.props.clinic, newValue);
+	        this.setState({
+	            specId: newValue
+	        });
+	    },
+
+
+	    render: function render() {
+	        var ind = 'isClinicPage';
+	        var docNodes = this.props.clindocs.map(function (doc) {
+	            return React.createElement(
+	                'li',
+	                { key: doc.doctor_id },
+	                React.createElement(_Doctor2.default, { data: doc, ind: ind })
+	            );
+	        });
+	        return React.createElement(
+	            'div',
+	            null,
+	            React.createElement(Select, { ref: 'stateSelect',
+	                options: this.props.optionsSpec,
+	                optionRenderer: this.renderOption,
+	                value: this.state.specId,
+	                onChange: this.updateSpecValue,
+	                valueRenderer: this.renderSpecValue,
+	                searchable: this.state.searchable,
+	                placeholder: 'Enter speciality to find doctor' }),
+	            React.createElement(
+	                'ul',
+	                { className: 'doctor doctor--clinic-page' },
+	                docNodes
+	            )
+	        )
+
+	        /*<div className="persons">
+	          <div name="especialidade" id="especialidade">
+	            <Select ref="stateSelect"
+	                    options={this.props.optionsSpec}
+	                    optionRenderer={this.renderOption}
+	                    value={this.state.specId}
+	                    onChange={this.updateSpecValue}
+	                    valueRenderer={this.renderSpecValue}
+	                    searchable={this.state.searchable}
+	                    placeholder="Enter speciality to find doctor"/>
+	          </div>
+	          {docNodes}
+	        </div>*/
+	        ;
+	    }
+	});
+
+	module.exports = Clinic;
+
+/***/ },
+/* 413 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _Reviews = __webpack_require__(414);
+
+	var _Reviews2 = _interopRequireDefault(_Reviews);
+
+	var _SimilarDoctors = __webpack_require__(415);
+
+	var _SimilarDoctors2 = _interopRequireDefault(_SimilarDoctors);
+
+	var _DoctorClinicsList = __webpack_require__(416);
+
+	var _DoctorClinicsList2 = _interopRequireDefault(_DoctorClinicsList);
+
+	var _SpecialityList = __webpack_require__(408);
+
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
+
+	var _dispatchers = __webpack_require__(234);
+
+	var _env_variables = __webpack_require__(417);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+
+
+	var Doctor = React.createClass({
+	    displayName: 'Doctor',
+
+
+	    handleSchedule: function handleSchedule() {
+	        (0, _dispatchers.docIndDispatcher)(this.props.data);
+	    },
+
+	    render: function render() {
+	        return (
+	            /*<div className="person">
+	                <div className="photo_container">
+	                    {this.props.ind === 'isDoctorPage' ?
+	                    <img src={'/resources/pics/' + this.props.data.image + '.png'} className="photo_circular"/> :
+	                        <Link to={`/doctors/${this.props.data.doctor_id}`}><img
+	                            src={this.props.data.image?PIC_PATH+this.props.data.image:'/resources/pics/no_photo.png'}
+	                            className="photo_circular"/></Link>}
+	                        <div>esperiençia</div>
+	                    <div> {new Date().getFullYear() - this.props.data.startedWorking} anos
+	                    </div>
+	                </div>
+	                  <div className="info_container">
+	                    <div className="ratings">
+	                        <div className="name">
+	                            {this.props.ind === 'isDoctorPage' ? null :
+	                                <Link to={`/doctors/${this.props.data.doctor_id}`}>
+	                                    <h1>{this.props.data.firstName} {this.props.data.lastName}</h1></Link>}
+	                              {this.props.ind === 'isDoctorPage' ? null : <h2>{this.props.data.specialitiesInString}</h2>}
+	                        </div>
+	                        <div className="rating">
+	                            <div className="title">Rating</div>
+	                            <div className="value">{this.props.data.rating}</div>
+	                            <div className="total">/10</div>
+	                        </div>
+	                        <div className="aval">
+	                            <div className="title">Avaliações</div>
+	                            <div className="value">{this.props.data.reviewsNumber}</div>
+	                        </div>
+	                    </div>
+	                    <div className="descr">{this.props.data.description}</div>
+	                        <div className="buttons">
+	                            <Link to={`/schedule`} className="button" onClick={this.handleSchedule}>Marcar consulta</Link>
+	                          /*<div className="price">
+	                            <div
+	                                className="title">{this.props.data.price == null || this.props.ind  === 'isDoctorPage' ? null : 'Preço: '}</div>
+	                            <div className="value">{this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind!=='isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null}</div>
+	                        </div>
+	                    </div>
+	                      {this.props.ind ==='isClinicPage' ? null :
+	                        <DoctorClinicsList data={this.props.data.clinics}
+	                                           doctor={this.props.data}/>}
+	                </div>
+	            </div>*/
+
+	            React.createElement(
+	                'article',
+	                { className: 'doctor__item' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__image' },
+	                    this.props.ind === 'isDoctorPage' ? React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', width: '115', height: '115', alt: 'Doctor\'s name' }) : React.createElement(
+	                        Link,
+	                        { to: '/doctors/' + this.props.data.doctor_id },
+	                        React.createElement('img', { src: this.props.data.image ? _env_variables.PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png',
+	                            width: '115', height: '115', alt: 'Doctor\'s name' })
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__block' },
+	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
+	                        'div',
+	                        { className: 'doctor__title' },
+	                        React.createElement(
+	                            'h2',
+	                            { className: 'doctor__name' },
+	                            React.createElement(
+	                                Link,
+	                                { to: '/doctors/' + this.props.data.doctor_id },
+	                                this.props.data.firstName,
+	                                ' ',
+	                                this.props.data.lastName
+	                            )
+	                        ),
+	                        this.props.data.reviewsNumber === 0 ? null : React.createElement(
+	                            'div',
+	                            { className: 'rating' },
+	                            React.createElement(
+	                                'div',
+	                                { className: 'rating__block' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__name' },
+	                                    'Rating'
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__value' },
+	                                    this.props.data.rating
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__overall' },
+	                                    '5'
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'div',
+	                                { className: 'rating__block' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__name' },
+	                                    'Avalia\xE7\xF5es'
+	                                ),
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'rating__value' },
+	                                    this.props.data.reviewsNumber
+	                                )
+	                            )
+	                        )
+	                    ),
+	                    this.props.ind === 'isDoctorPage' ? null : React.createElement(
+	                        'div',
+	                        { className: 'doctor__specs' },
+	                        this.props.data.specialitiesInString
+	                    ),
+	                    React.createElement(
+	                        'p',
+	                        { className: 'doctor__describe' },
+	                        this.props.data.description
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__additional doctor__additional--experience' },
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Esperi\xEAncia'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__additional-value' },
+	                            new Date().getFullYear() - this.props.data.startedWorking,
+	                            ' anos'
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'doctor__additional' },
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Pre\xE7o'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'doctor__additional-value' },
+	                            this.props.data.price != null && this.props.ind != 'isDoctorPage' ? this.props.data.price.toFixed(2) + ' €' : this.props.data.price == null && this.props.ind !== 'isDoctorPage' && this.props.data.clinics.length > 0 ? this.props.data.clinics[0].price.toFixed(2) + ' €' : null
+	                        )
+	                    ),
+	                    this.props.ind === 'isClinicPage' ? null : React.createElement(_DoctorClinicsList2.default, { data: this.props.data.clinics,
+	                        doctor: this.props.data }),
+	                    React.createElement(
+	                        'button',
+	                        { type: 'button', className: 'btn btn--center btn--small', onClick: this.handleSchedule },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/schedule', style: { textDecoration: 'none', color: 'white' } },
+	                            'Marcar consulta'
+	                        )
+	                    )
+	                ),
+	                this.props.ind === 'isDoctorPage' ? React.createElement(
+	                    'div',
+	                    { style: { width: '100%' } },
+	                    React.createElement(
+	                        'section',
+	                        { className: 'doctor__section' },
+	                        React.createElement(
+	                            'h3',
+	                            { className: 'doctor__header' },
+	                            'Informa\xE7\xE3o adicional'
+	                        ),
+	                        React.createElement(
+	                            'ul',
+	                            { className: 'doctor__extra-block' },
+	                            React.createElement(
+	                                'li',
+	                                { className: 'doctor__extra-block-item' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'doctor__extra-block-item-label' },
+	                                    'Servi\xE7os'
+	                                ),
+	                                React.createElement(
+	                                    'ul',
+	                                    { className: 'doctor__extra-block-list' },
+	                                    React.createElement(
+	                                        'li',
+	                                        { className: 'doctor__extra-block-list-item' },
+	                                        this.props.data.services
+	                                    )
+	                                )
+	                            ),
+	                            React.createElement(
+	                                'li',
+	                                { className: 'doctor__extra-block-item' },
+	                                React.createElement(
+	                                    'span',
+	                                    { className: 'doctor__extra-block-item-label' },
+	                                    'Educa\xE7\xE3o'
+	                                ),
+	                                React.createElement(
+	                                    'ul',
+	                                    { className: 'doctor__extra-block-list' },
+	                                    React.createElement(
+	                                        'li',
+	                                        { className: 'doctor__extra-block-list-item' },
+	                                        this.props.data.education
+	                                    )
+	                                )
+	                            )
+	                        )
+	                    ),
+	                    React.createElement(_Reviews2.default, { data: this.props.data.reviews }),
+	                    React.createElement(_SimilarDoctors2.default, { data: this.props.data })
+	                ) : null
+	            )
+	        );
+	    }
+	});
+
+	module.exports = Doctor;
+
+/***/ },
+/* 414 */
+/***/ function(module, exports, __webpack_require__) {
+
+	"use strict";
+
+	var React = __webpack_require__(27);
+
+	var ReviewsList = React.createClass({
+	    displayName: "ReviewsList",
+
+
+	    render: function render() {
+	        var reviewNodes = this.props.data === null ? null : this.props.data.map(function (review) {
+	            return React.createElement(Review, { key: review.review_id, data: review });
+	        });
+	        return React.createElement(
+	            "section",
+	            { className: "doctor__section" },
+	            React.createElement(
+	                "h3",
+	                { className: "doctor__header" },
+	                "Avalia\xE7\xF5es"
+	            ),
+	            React.createElement(
+	                "ul",
+	                { className: "admin-list admin-list--reviews" },
+	                reviewNodes
+	            )
+	        )
+
+	        /*<div className="avaliacoes brd-cyan-top"><h1>Avaliações</h1>{reviewNodes}</div>*/
+	        ;
+	    }
+	});
+
+	var Review = React.createClass({
+	    displayName: "Review",
+
+	    render: function render() {
+	        return React.createElement(
+	            "li",
+	            { className: "admin-list__line" },
+	            React.createElement(
+	                "div",
+	                { className: "admin-list__block" },
+	                React.createElement(
+	                    "div",
+	                    { className: "admin-list__item" },
+	                    this.props.data.authorName
+	                )
+	            ),
+	            React.createElement(
+	                "div",
+	                { className: "admin-list__block" },
+	                React.createElement(
+	                    "div",
+	                    { className: "rating__block" },
+	                    React.createElement(
+	                        "span",
+	                        { className: "rating__value" },
+	                        this.props.data.score
+	                    ),
+	                    React.createElement(
+	                        "span",
+	                        { className: "rating__overall" },
+	                        "5"
+	                    )
+	                )
+	            ),
+	            React.createElement(
+	                "div",
+	                { className: "admin-list__block" },
+	                React.createElement(
+	                    "div",
+	                    { className: "admin-list__item" },
+	                    "18/06/16"
+	                )
+	            ),
+	            React.createElement(
+	                "section",
+	                { className: "review" },
+	                React.createElement(
+	                    "div",
+	                    { className: "review__block" },
+	                    React.createElement(
+	                        "p",
+	                        { className: "review__describe" },
+	                        this.props.data.reviewText
+	                    )
+	                )
+	            )
+	        )
+
+	        /*<div>
+	            <div>
+	                <div>{this.props.data.authorName}</div>
+	                <div>
+	                    <div>{this.props.data.score}</div>
+	                    <div className={"rating"+this.props.data.score*2}>
+	                        <div className="rating-static"></div>
+	                        Score
+	                    </div>
+	                </div>
+	              </div>
+	            <div>
+	                {this.props.data.reviewText}
+	            </div>
+	        </div>*/
+
+	        ;
+	    }
+	});
+
+	module.exports = ReviewsList;
+
+/***/ },
+/* 415 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+
+	var SimilarDoctorsList = React.createClass({
+	    displayName: 'SimilarDoctorsList',
+
+	    getInitialState: function getInitialState() {
+	        return { data: [] };
+	    },
+
+	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
+
+	        $.ajax({
+	            url: "/api/alike/doctors/" + nextProps.data.doctor_id,
+	            dataType: 'json',
+	            cache: false,
+	            success: function (data) {
+	                this.setState({
+	                    data: data
+	                });
+	            }.bind(this),
+	            error: function (xhr, status, err) {
+	                console.error(this.props.url, status, err.toString());
+	            }.bind(this)
+	        });
+	    },
+
+	    render: function render() {
+	        var doctorNodes = this.state.data.map(function (doc) {
+	            return React.createElement(SimilarDoctor, { key: doc.doctor_id, data: doc });
+	        });
+	        return React.createElement(
+	            'section',
+	            { className: 'doctor__section' },
+	            React.createElement(
+	                'h3',
+	                { className: 'doctor__header' },
+	                'Especialistas parecidos'
+	            ),
+	            React.createElement(
+	                'ul',
+	                { className: 'doctor doctor--user doctor--recommend' },
+	                doctorNodes
+	            )
+	        )
+
+	        /*<div className="similars brd-cyan-top">
+	            <div>Especialistas parecidos:</div>
+	            {doctorNodes}
+	        </div>*/
+	        ;
+	    }
+	});
+
+	var SimilarDoctor = React.createClass({
+	    displayName: 'SimilarDoctor',
+
+	    render: function render() {
+	        return React.createElement(
+	            'li',
+	            { className: 'doctor__item' },
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__image' },
+	                React.createElement(
+	                    Link,
+	                    { to: '/doctors/' + this.props.data.doctor_id },
+	                    React.createElement('img', { src: '/resources/pics/' + this.props.data.image + '.png', alt: 'Doctor\'s name', width: '115', height: '115' })
+	                )
+	            ),
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__block' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__title' },
+	                    React.createElement(
+	                        'h2',
+	                        { className: 'doctor__name' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/doctors/' + this.props.data.doctor_id },
+	                            this.props.data.firstName + ' ' + this.props.data.lastName
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'rating' },
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating__block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Rating'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.rating
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__overall' },
+	                                '5'
+	                            )
+	                        ),
+	                        React.createElement(
+	                            'div',
+	                            { className: 'rating__block' },
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__name' },
+	                                'Avalia\xE7\xF5es'
+	                            ),
+	                            React.createElement(
+	                                'span',
+	                                { className: 'rating__value' },
+	                                this.props.data.reviewsNumber
+	                            )
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__specs' },
+	                    'urologia, cirurgia, andrologia'
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__additional doctor__additional--experience' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Esperi\xEAncia'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__additional-value' },
+	                        '33 anos'
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__additional' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Pre\xE7o'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__additional-value' },
+	                        '49\u20AC'
+	                    )
+	                )
+	            )
+	        )
+
+	        /*<div>
+	            <div>
+	                <div>
+	                <Link to={`/doctors/${this.props.data.doctor_id}`}><img
+	                    className="photo_circular"
+	                    src={'/resources/pics/' + this.props.data.image + '.png'}/></Link></div>
+	                <div>
+	                      <Link
+	                        to={`/doctors/${this.props.data.doctor_id}`}>{this.props.data.firstName+' '+this.props.data.lastName}</Link>
+	                </div>
+	            </div>
+	            <div>
+	                <div className="rating">
+	                    <div className="title">Rating</div>
+	                    <div className="value">{this.props.data.rating}</div>
+	                    <div className="total">/10</div>
+	                </div>
+	                <div className="aval">
+	                    <div className="title">Avaliações</div>
+	                    <div className="value">{this.props.data.reviewsNumber}</div>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	module.exports = SimilarDoctorsList;
+
+/***/ },
+/* 416 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var React = __webpack_require__(27);
+	var Link = __webpack_require__(183).Link;
+
+	var DoctorClinicsList = React.createClass({
+	    displayName: 'DoctorClinicsList',
+
+
+	    render: function render() {
+	        /*console.log("DoctorClinicsList", this.props.doctor)*/
+	        var clinicNodes = this.props.data.map(function (clinic) {
+	            return React.createElement(DoctorClinic, { key: clinic.id.clinic_id, data: clinic });
+	        });
+	        return (
+	            /*<div className="list">  </div>*/
+	            React.createElement(
+	                'ul',
+	                { className: 'doctor__clinics-list' },
+	                clinicNodes
+	            )
+	        );
+	    }
+	});
+
+	var DoctorClinic = React.createClass({
+	    displayName: 'DoctorClinic',
+
+
+	    render: function render() {
+	        return React.createElement(
+	            'li',
+	            { className: 'doctor__clinics-list-item' },
+	            React.createElement(
+	                'div',
+	                { className: 'doctor__contacts' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__contacts-clinic' },
+	                    React.createElement(
+	                        Link,
+	                        { to: '/clinics/' + this.props.data.id.clinic_id },
+	                        this.props.data.commercial_name
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'doctor__contacts-item' },
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__contacts-title' },
+	                        'Address'
+	                    ),
+	                    React.createElement(
+	                        'span',
+	                        { className: 'doctor__contacts-data' },
+	                        this.props.data.address
+	                    ),
+	                    React.createElement('input', { type: 'checkbox', id: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-input show-input--map' }),
+	                    React.createElement('label', { htmlFor: this.props.data.id.clinic_id + '-' + this.props.data.id.doctor_id, className: 'show-label show-label--map' }),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'map' },
+	                        React.createElement('iframe', { width: '540', height: '450', style: { border: 0 }, allowFullScreen: true,
+	                            src: "https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q=" + encodeURIComponent(this.props.data.address) })
+	                    )
+	                )
+	            )
+	        )
+
+	        /*<div className="row">
+	            <Link
+	                to={`/clinics/${this.props.data.id.clinic_id}`}>{this.props.data.commercial_name}</Link>
+	              <div>{this.props.data.address}</div>
+	            <div className="price">Price: {this.props.data.price.toFixed(2)} &euro;</div>
+	            <div>
+	                <input type="checkbox"
+	                       id={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}></input><label
+	                htmlFor={this.props.data.id.clinic_id+'-'+this.props.data.id.doctor_id}>(click to show
+	                map)</label>
+	                  <div className="map brd">
+	                    <iframe
+	                        width="520"
+	                        height="250"
+	                        frameBorder="0" style={{border:0}}
+	                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+	                        allowFullScreen>
+	                    </iframe>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	module.exports = DoctorClinicsList;
+
+/***/ },
+/* 417 */
+/***/ function(module, exports) {
+
+	'use strict';
+
+	Object.defineProperty(exports, "__esModule", {
+	  value: true
+	});
+	var PIC_PATH = exports.PIC_PATH = 'https://s3-us-west-2.amazonaws.com/elasticbeanstalk-us-west-2-486166072030/pics/';
+
+/***/ },
 /* 418 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _SpecialityList = __webpack_require__(408);
+
+	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
+
+	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+	var React = __webpack_require__(27);
+	var moment = __webpack_require__(298);
+	var Link = __webpack_require__(183).Link;
+
+
+	var PromoList = React.createClass({
+	    displayName: 'PromoList',
+
+	    render: function render() {
+	        var promoNodes = this.props.data.map(function (promo) {
+	            return React.createElement(Promo, { key: promo.promo_id, data: promo });
+	        });
+	        return React.createElement(
+	            'ul',
+	            { className: 'promotion promotion--user' },
+	            promoNodes
+	        );
+	    }
+	});
+
+	var Promo = React.createClass({
+	    displayName: 'Promo',
+
+
+	    render: function render() {
+	        var validity = moment(this.props.data.validTo, "YYYY-MM-DD");
+	        return (
+	            /*<div className="promo">
+	                <div className="title">
+	                    <Link to={`/clinics/${this.props.data.clinic_id}`}><h1>{this.props.data.name}</h1></Link>
+	                      <SpecialityList data={this.props.data.specialities}/>
+	                </div>
+	                <div className="info">
+	                    <div className="short">
+	                        <h2>valido até</h2>
+	                          <h1>{validity.day()}</h1>
+	                          <h2>{validity.format("MMMM YYYY")}</h2>
+	                    </div>
+	                    <div className="banner">
+	                        <Link to={`/clinics/${this.props.data.clinic_id}`}><img
+	                            src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="500"/></Link>
+	                    </div>
+	                </div>
+	                <div className="description">
+	                    {this.props.data.text}
+	                </div>
+	            </div>*/
+
+	            React.createElement(
+	                'li',
+	                { className: 'promotion__item' },
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__header' },
+	                    React.createElement(
+	                        'h2',
+	                        { className: 'promotion__title' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.clinic_id },
+	                            this.props.data.name
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__specs' },
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Urologia'
+	                        ),
+	                        ',',
+	                        React.createElement(
+	                            'span',
+	                            null,
+	                            'Andrologia'
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'div',
+	                    { className: 'promotion__block' },
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__valid' },
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text' },
+	                            'valido at\xE9'
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text promotion__valid-text--date' },
+	                            validity.day()
+	                        ),
+	                        React.createElement(
+	                            'span',
+	                            { className: 'promotion__valid-text' },
+	                            validity.format("MMMM YYYY")
+	                        )
+	                    ),
+	                    React.createElement(
+	                        'div',
+	                        { className: 'promotion__banner' },
+	                        React.createElement(
+	                            Link,
+	                            { to: '/clinics/' + this.props.data.clinic_id },
+	                            React.createElement('img', { src: '/resources/pics/banners/' + this.props.data.image + '.png', width: '520', height: '150', alt: 'Write your alternative text here' })
+	                        )
+	                    )
+	                ),
+	                React.createElement(
+	                    'p',
+	                    { className: 'promotion__describe' },
+	                    this.props.data.text
+	                )
+	            )
+	        );
+	    }
+	});
+
+	module.exports = PromoList;
+
+/***/ },
+/* 419 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -46953,7 +47385,7 @@
 	module.exports = SimilarClinicsList;
 
 /***/ },
-/* 419 */
+/* 420 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47075,7 +47507,7 @@
 	module.exports = SideBar;
 
 /***/ },
-/* 420 */
+/* 421 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47084,7 +47516,7 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _Breadcrumbs = __webpack_require__(298);
+	var _Breadcrumbs = __webpack_require__(410);
 
 	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
@@ -47096,23 +47528,23 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _PageHeader = __webpack_require__(299);
+	var _PageHeader = __webpack_require__(411);
 
 	var _PageHeader2 = _interopRequireDefault(_PageHeader);
 
-	var _Doctor = __webpack_require__(301);
+	var _Doctor = __webpack_require__(413);
 
 	var _Doctor2 = _interopRequireDefault(_Doctor);
 
-	var _SimilarDoctors = __webpack_require__(303);
+	var _SimilarDoctors = __webpack_require__(415);
 
 	var _SimilarDoctors2 = _interopRequireDefault(_SimilarDoctors);
 
-	var _SideBar = __webpack_require__(419);
+	var _SideBar = __webpack_require__(420);
 
 	var _SideBar2 = _interopRequireDefault(_SideBar);
 
-	var _Reviews = __webpack_require__(302);
+	var _Reviews = __webpack_require__(414);
 
 	var _Reviews2 = _interopRequireDefault(_Reviews);
 
@@ -47124,7 +47556,7 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _SpecialityList = __webpack_require__(305);
+	var _SpecialityList = __webpack_require__(408);
 
 	var _SpecialityList2 = _interopRequireDefault(_SpecialityList);
 
@@ -47196,7 +47628,7 @@
 	module.exports = Doc;
 
 /***/ },
-/* 421 */
+/* 422 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47205,7 +47637,7 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _Breadcrumbs = __webpack_require__(298);
+	var _Breadcrumbs = __webpack_require__(410);
 
 	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
@@ -47217,21 +47649,21 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _clinicslist = __webpack_require__(422);
+	var _clinicslist = __webpack_require__(423);
 
 	var _clinicslist2 = _interopRequireDefault(_clinicslist);
 
-	var _ClinicsFilters = __webpack_require__(423);
+	var _ClinicsFilters = __webpack_require__(424);
 
 	var _ClinicsFilters2 = _interopRequireDefault(_ClinicsFilters);
 
-	var _SideBar = __webpack_require__(419);
+	var _SideBar = __webpack_require__(420);
 
 	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _mapstatetoprops = __webpack_require__(243);
 
-	var _PageList = __webpack_require__(425);
+	var _PageList = __webpack_require__(426);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
@@ -47334,12 +47766,12 @@
 	module.exports = Clinics;
 
 /***/ },
-/* 422 */
+/* 423 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Clinic = __webpack_require__(300);
+	var _Clinic = __webpack_require__(412);
 
 	var _Clinic2 = _interopRequireDefault(_Clinic);
 
@@ -47378,7 +47810,7 @@
 	module.exports = ClinicsList;
 
 /***/ },
-/* 423 */
+/* 424 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47387,7 +47819,7 @@
 
 	var _utils = __webpack_require__(233);
 
-	var _ClinicsTypeFilter = __webpack_require__(424);
+	var _ClinicsTypeFilter = __webpack_require__(425);
 
 	var _ClinicsTypeFilter2 = _interopRequireDefault(_ClinicsTypeFilter);
 
@@ -47474,7 +47906,7 @@
 	                        to: '/search/clinics',
 	                        query: queryRating,
 	                        onClick: this.handleRating,
-	                        className: 'filters__sort-item filters__sort-item--active' },
+	                        className: this.props.orderBy === 'rating' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item" },
 	                    'Rating'
 	                ),
 	                React.createElement(
@@ -47483,7 +47915,7 @@
 	                        to: '/search/clinics',
 	                        query: queryReviews,
 	                        onClick: this.handleReviews,
-	                        className: 'filters__sort-item' },
+	                        className: this.props.orderBy === 'reviewsNumber' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item" },
 	                    'Avalia\xE7\xF5es'
 	                )
 	            ),
@@ -47512,7 +47944,7 @@
 	module.exports = ClinicsFilters;
 
 /***/ },
-/* 424 */
+/* 425 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47558,7 +47990,7 @@
 	            React.createElement(
 	                'li',
 	                { className: 'filters__type-item' },
-	                React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'all', id: 'networkall', onChange: this.handleChange, checked: true }),
+	                React.createElement('input', { type: 'radio', name: 'myRadioInput', value: 'all', id: 'networkall', onChange: this.handleChange, defaultChecked: true }),
 	                React.createElement(
 	                    'label',
 	                    { htmlFor: 'networkall' },
@@ -47611,7 +48043,7 @@
 	module.exports = ClinicsTypeFilter;
 
 /***/ },
-/* 425 */
+/* 426 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47968,7 +48400,7 @@
 	module.exports = PageList;
 
 /***/ },
-/* 426 */
+/* 427 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -47977,7 +48409,7 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _Breadcrumbs = __webpack_require__(298);
+	var _Breadcrumbs = __webpack_require__(410);
 
 	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
@@ -47989,25 +48421,25 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _Doctor = __webpack_require__(301);
+	var _Doctor = __webpack_require__(413);
 
 	var _Doctor2 = _interopRequireDefault(_Doctor);
 
-	var _SideBar = __webpack_require__(419);
+	var _SideBar = __webpack_require__(420);
 
 	var _SideBar2 = _interopRequireDefault(_SideBar);
 
 	var _mapstatetoprops = __webpack_require__(243);
 
-	var _DoctorsFilters = __webpack_require__(427);
+	var _DoctorsFilters = __webpack_require__(428);
 
 	var _DoctorsFilters2 = _interopRequireDefault(_DoctorsFilters);
 
-	var _doctorslist = __webpack_require__(429);
+	var _doctorslist = __webpack_require__(430);
 
 	var _doctorslist2 = _interopRequireDefault(_doctorslist);
 
-	var _PageList = __webpack_require__(425);
+	var _PageList = __webpack_require__(426);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
@@ -48118,7 +48550,7 @@
 	module.exports = Doctors;
 
 /***/ },
-/* 427 */
+/* 428 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48127,7 +48559,7 @@
 
 	var _utils = __webpack_require__(233);
 
-	var _DoctorsTypeFilter = __webpack_require__(428);
+	var _DoctorsTypeFilter = __webpack_require__(429);
 
 	var _DoctorsTypeFilter2 = _interopRequireDefault(_DoctorsTypeFilter);
 
@@ -48241,7 +48673,7 @@
 	                    { to: '/search/' + this.props.searchType,
 	                        query: queryReviews,
 	                        onClick: this.handleReviews,
-	                        className: 'filters__sort-item filters__sort-item--active' },
+	                        className: this.props.orderBy === 'reviewsNumber' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item" },
 	                    'Avalia\xE7\xF5es'
 	                ),
 	                React.createElement(
@@ -48249,7 +48681,7 @@
 	                    { to: '/search/' + this.props.searchType,
 	                        query: queryRating,
 	                        onClick: this.handleRating,
-	                        className: 'filters__sort-item' },
+	                        className: this.props.orderBy === 'rating' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item" },
 	                    'Rating'
 	                ),
 	                React.createElement(
@@ -48257,7 +48689,7 @@
 	                    { to: '/search/' + this.props.searchType,
 	                        query: queryPrice,
 	                        onClick: this.handlePrice,
-	                        className: 'filters__sort-item' },
+	                        className: this.props.orderBy === 'price' ? "filters__sort-item filters__sort-item--active" : "filters__sort-item" },
 	                    'Pre\xE7o'
 	                )
 	            ),
@@ -48287,7 +48719,7 @@
 	module.exports = DoctorsFilters;
 
 /***/ },
-/* 428 */
+/* 429 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48361,17 +48793,7 @@
 	            React.createElement(
 	                'li',
 	                { className: 'filters__type-item' },
-	                React.createElement('input', { id: 'all', type: 'radio', name: 'type-clinics', defaultChecked: true }),
-	                React.createElement(
-	                    'label',
-	                    { htmlFor: 'all' },
-	                    'All'
-	                )
-	            ),
-	            React.createElement(
-	                'li',
-	                { className: 'filters__type-item' },
-	                React.createElement('input', { id: 'home', type: 'radio', name: 'type-clinics', defaultChecked: this.props.home === 'all' ? false : true,
+	                React.createElement('input', { id: 'home', type: 'checkbox', name: 'type-clinics', defaultChecked: this.props.home === 'all' ? false : true,
 	                    onChange: this.handleChange.bind(this, 'home') }),
 	                React.createElement(
 	                    'label',
@@ -48382,7 +48804,7 @@
 	            React.createElement(
 	                'li',
 	                { className: 'filters__type-item' },
-	                React.createElement('input', { id: 'kids', type: 'radio', name: 'type-clinics', defaultChecked: this.props.kids === 'all' ? false : true,
+	                React.createElement('input', { id: 'kids', type: 'checkbox', name: 'type-clinics', defaultChecked: this.props.kids === 'all' ? false : true,
 	                    onChange: this.handleChange.bind(this, 'kids') }),
 	                React.createElement(
 	                    'label',
@@ -48411,12 +48833,12 @@
 	module.exports = DoctorsTypeFilter;
 
 /***/ },
-/* 429 */
+/* 430 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
 
-	var _Doctor = __webpack_require__(301);
+	var _Doctor = __webpack_require__(413);
 
 	var _Doctor2 = _interopRequireDefault(_Doctor);
 
@@ -48448,7 +48870,7 @@
 	module.exports = DoctorsList;
 
 /***/ },
-/* 430 */
+/* 431 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48457,7 +48879,7 @@
 
 	var _actions = __webpack_require__(232);
 
-	var _Breadcrumbs = __webpack_require__(298);
+	var _Breadcrumbs = __webpack_require__(410);
 
 	var _Breadcrumbs2 = _interopRequireDefault(_Breadcrumbs);
 
@@ -48469,19 +48891,19 @@
 
 	var _SearchField2 = _interopRequireDefault(_SearchField);
 
-	var _Doctor = __webpack_require__(301);
+	var _Doctor = __webpack_require__(413);
 
 	var _Doctor2 = _interopRequireDefault(_Doctor);
 
-	var _SimilarDoctors = __webpack_require__(303);
+	var _SimilarDoctors = __webpack_require__(415);
 
 	var _SimilarDoctors2 = _interopRequireDefault(_SimilarDoctors);
 
-	var _SideBar = __webpack_require__(419);
+	var _SideBar = __webpack_require__(420);
 
 	var _SideBar2 = _interopRequireDefault(_SideBar);
 
-	var _Reviews = __webpack_require__(302);
+	var _Reviews = __webpack_require__(414);
 
 	var _Reviews2 = _interopRequireDefault(_Reviews);
 
@@ -48493,11 +48915,11 @@
 
 	var _Footer2 = _interopRequireDefault(_Footer);
 
-	var _PageList = __webpack_require__(425);
+	var _PageList = __webpack_require__(426);
 
 	var _PageList2 = _interopRequireDefault(_PageList);
 
-	var _Promos = __webpack_require__(307);
+	var _Promos = __webpack_require__(418);
 
 	var _Promos2 = _interopRequireDefault(_Promos);
 
@@ -48605,7 +49027,7 @@
 	module.exports = Promos;
 
 /***/ },
-/* 431 */
+/* 432 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -48614,7 +49036,7 @@
 
 	var _Header2 = _interopRequireDefault(_Header);
 
-	var _RegisterClinicForm = __webpack_require__(432);
+	var _RegisterClinicForm = __webpack_require__(433);
 
 	var _RegisterClinicForm2 = _interopRequireDefault(_RegisterClinicForm);
 
@@ -48648,7 +49070,7 @@
 	module.exports = RegisterClinicPage;
 
 /***/ },
-/* 432 */
+/* 433 */
 /***/ function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -49666,9 +50088,174 @@
 	module.exports = RegisterClinicForm;
 
 /***/ },
-/* 433 */,
-/* 434 */,
+/* 434 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _mapstatetoprops = __webpack_require__(243);
+
+	var React = __webpack_require__(27);
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+
+	var RegistrationModalWindow = React.createClass({
+	    displayName: 'RegistrationModalWindow',
+
+
+	    componentDidMount: function componentDidMount() {
+	        setTimeout(function () {
+	            window.location = '/login';
+	        }, 5000);
+	    },
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { id: 'success-alert', className: 'alert' },
+	            React.createElement(
+	                'div',
+	                { className: 'alert-block alert-block--success' },
+	                React.createElement(
+	                    'h2',
+	                    { className: 'alert__title' },
+	                    'Registration successful'
+	                ),
+	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
+	                React.createElement(
+	                    'p',
+	                    { id: 'success-text', className: 'alert__text' },
+	                    'Please check your email for account activation. You will be redirected to login page shortly.'
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Fechar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { id: 'success-alert-close', className: 'alert__close' },
+	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
+	                )
+	            )
+	        )
+
+	        /*<div id="div_success" className="brd">
+	            <div className="header">
+	                <div className="comment"></div>
+	                <div className="title">Registration successful</div>
+	                <div className="logo-container"><a href="/" className="logo"></a></div>
+	            </div>
+	              <div>
+	                <div className="messages">
+	                    <label>Please check your email for account activation. You will be redirected to login page shortly.</label>
+	                </div>
+	                <div className="messages">
+	                    <label></label>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	RegistrationModalWindow.contextTypes = {
+	    history: React.PropTypes.object.isRequired
+	};
+
+	module.exports = RegistrationModalWindow;
+
+/***/ },
 /* 435 */
+/***/ function(module, exports, __webpack_require__) {
+
+	'use strict';
+
+	var _mapstatetoprops = __webpack_require__(243);
+
+	var React = __webpack_require__(27);
+	var Select = __webpack_require__(235);
+	var connect = __webpack_require__(244).connect;
+
+
+	var MakeAppointmentModalWindow = React.createClass({
+	    displayName: 'MakeAppointmentModalWindow',
+
+
+	    componentDidMount: function componentDidMount() {
+	        var self = this;
+	        setTimeout(function () {
+	            self.context.history.pushState(null, '/search/doctors?page=1&orderBy=rating');
+	        }, 5000);
+	    },
+
+	    render: function render() {
+	        return React.createElement(
+	            'div',
+	            { id: 'success-alert', className: 'alert' },
+	            React.createElement(
+	                'div',
+	                { className: 'alert-block alert-block--success' },
+	                React.createElement(
+	                    'h2',
+	                    { className: 'alert__title' },
+	                    'Scheduling successful'
+	                ),
+	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
+	                React.createElement(
+	                    'p',
+	                    { id: 'success-text', className: 'alert__text' },
+	                    'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
+	                ),
+	                React.createElement(
+	                    'button',
+	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
+	                    React.createElement(
+	                        'span',
+	                        null,
+	                        'Fechar'
+	                    )
+	                ),
+	                React.createElement(
+	                    'a',
+	                    { id: 'success-alert-close', className: 'alert__close' },
+	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
+	                )
+	            )
+	        )
+
+	        /*<div id="div_success" className="brd">
+	            <div className="header">
+	                <div className="comment"></div>
+	                <div className="title">Scheduling successful</div>
+	                <div className="logo-container"><a href="/" className="logo"></a></div>
+	            </div>
+	              <div>
+	                <div className="messages">
+	                    <label>Please check your email for appointment confirmation. You will be redirected to main page shortly.</label>
+	                </div>
+	                <div className="messages">
+	                    <label></label>
+	                </div>
+	            </div>
+	        </div>*/
+	        ;
+	    }
+	});
+
+	MakeAppointmentModalWindow.contextTypes = {
+	    history: React.PropTypes.object.isRequired
+	};
+
+	module.exports = MakeAppointmentModalWindow;
+
+/***/ },
+/* 436 */
 /***/ function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(process) {'use strict';
@@ -49850,595 +50437,6 @@
 	exports['default'] = createBrowserHistory;
 	module.exports = exports['default'];
 	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(4)))
-
-/***/ },
-/* 436 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var React = __webpack_require__(27);
-	var moment = __webpack_require__(308);
-
-	var LeftArrow = React.createClass({
-	    displayName: 'LeftArrow',
-
-	    render: function render() {
-	        return React.createElement('span', { className: 'calendar-month__arrow-left', onClick: this.props.previous });
-	        /*<span className='outobro_before' onClick={this.props.previous}></span>*/
-	    }
-	});
-
-	var LeftArrowEmpty = React.createClass({
-	    displayName: 'LeftArrowEmpty',
-
-	    render: function render() {
-	        return React.createElement('span', { className: 'calendar-month__arrow-left invisible' });
-	        // <span className='outobro_before_off'></span>
-	    }
-	});
-
-	var Calendar = React.createClass({
-	    displayName: 'Calendar',
-
-	    getInitialState: function getInitialState() {
-	        return {
-	            month: this.props.selected.clone(),
-	            selected: this.props.selected.clone(),
-	            schedule: [],
-	            hours: []
-	        };
-	    },
-
-	    getData: function getData(clinicId, doctorId, month, year) {
-	        $.ajax({
-	            url: '/api/getScheduleForClinicDoctor?clinicId=' + clinicId + '&doctorId=' + doctorId + '&month=' + month + '&year=' + year,
-	            dataType: 'json',
-	            headers: {
-	                'Accept': 'application/json',
-	                'Content-Type': 'application/json'
-	            },
-	            type: 'GET',
-	            cache: false,
-	            success: function (data) {
-
-	                this.setState({ schedule: data });
-	            }.bind(this),
-	            error: function (xhr, status, err) {
-	                console.error(this.props.url, status, err.toString());
-	                this.setState({ schedule: [], hours: [] });
-	            }.bind(this)
-	        });
-	    },
-
-	    componentWillReceiveProps: function componentWillReceiveProps(nextProps) {
-	        if (nextProps.clinic_id != null && nextProps.clinic_id != this.props.clinic_id) {
-	            this.getData(nextProps.clinic_id, nextProps.doctor_id, this.state.month.month(), this.state.month.year());
-	        }
-	        if (nextProps.clinic_id != this.props.clinic_id) {
-	            this.setState({
-	                hours: []
-	            });
-	        }
-	    },
-
-	    previous: function previous() {
-	        var month = this.state.month.add(-1, 'M');
-	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
-	        this.setState({ month: month, hours: [] });
-	    },
-
-	    next: function next() {
-	        var month = this.state.month.add(1, 'M');
-	        this.getData(this.props.clinic_id, this.props.doctor_id, month.month(), month.year());
-	        this.setState({ month: month, hours: [] });
-	    },
-
-	    select: function select(day) {
-	        this.setState({ month: day.date, selected: day.date, hours: day.hours });
-	    },
-
-	    selectHours: function selectHours(hour) {
-	        var selectedDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.start, 'YYYY-MM-DD-hh:mm');
-	        var endDate = moment.utc(this.state.selected.format('YYYY-MM-DD') + '-' + hour.end, 'YYYY-MM-DD-hh:mm');
-	        this.props.selectDate(selectedDate, endDate);
-	        this.setState({ selectedHour: hour.start });
-	    },
-
-	    selectBusyHours: function selectBusyHours(hour) {
-	        var selectedDate = this.state.selected.format('YYYY-MM-DD') + '-' + hour.start;
-	        this.props.loadSimilars(selectedDate);
-	    },
-
-	    render: function render() {
-
-	        var leftArr;
-	        if (this.state.month.isAfter(this.props.selected, 'month')) {
-	            leftArr = React.createElement(LeftArrow, { previous: this.previous });
-	        } else {
-	            leftArr = React.createElement(LeftArrowEmpty, null);
-	        }
-
-	        return (
-	            /*<div id='calendar'>
-	              <div className='top'>
-	                  {leftArr}
-	                  <span className='outobro'>{this.renderMonthLabel()}</span>
-	                  <span className='outobro_after' onClick={this.next}></span>
-	              </div>
-	              <div className='days'>
-	                  <DayNames />
-	                    {this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks()}
-	              </div>
-	              <Times selectHours={this.selectHours} day={this.state.selected} hours={this.state.hours}
-	                     selectDate={this.props.selectDate}
-	                     selectBusyHours={this.selectBusyHours} selected={this.state.selectedHour}/>
-	                <div className='legend'>
-	                  <span className='marca'>A sua marcação</span>
-	                  <span className='ocupado'>Ocupado</span>
-	                  <span className='vasio'>Vasio</span>
-	              </div>
-	            </div>*/
-
-	            React.createElement(
-	                'article',
-	                { className: 'calendar' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar__title' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'o seu calend\xE1rio ter\xE1 este aspeto'
-	                    ),
-	                    React.createElement(
-	                        'a',
-	                        { className: 'tip', tabIndex: '0' },
-	                        React.createElement('i', { className: 'fa fa-question-circle', 'aria-hidden': 'true' }),
-	                        React.createElement(
-	                            'span',
-	                            { className: 'tip__text' },
-	                            'Write your tip here'
-	                        )
-	                    )
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-month' },
-	                    leftArr,
-	                    React.createElement(
-	                        'span',
-	                        { className: 'calendar-month__value' },
-	                        this.renderMonthLabel()
-	                    ),
-	                    React.createElement('span', { className: 'calendar-month__arrow-right', onClick: this.next })
-	                ),
-	                React.createElement(DayNames, null),
-	                this.props.clinic_id == null ? this.renderWeeks() : this.renderWeeks(),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar__caption' },
-	                    'Hor\xE1rio'
-	                ),
-	                React.createElement(Times, { selectHours: this.selectHours, day: this.state.selected, hours: this.state.hours,
-	                    selectDate: this.props.selectDate,
-	                    selectBusyHours: this.selectBusyHours, selected: this.state.selectedHour }),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-legend' },
-	                    React.createElement(
-	                        'span',
-	                        { className: 'calendar-legend__chosen' },
-	                        'A sua marca\xE7\xE3o'
-	                    ),
-	                    React.createElement(
-	                        'span',
-	                        { className: 'calendar-legend__busy' },
-	                        'Ocupado'
-	                    ),
-	                    React.createElement(
-	                        'span',
-	                        { className: 'calendar-legend__empty' },
-	                        'Vasio'
-	                    )
-	                )
-	            )
-	        );
-	    },
-
-	    renderWeeks: function renderWeeks() {
-	        var weeks = [],
-	            done = false,
-	            date = this.state.month.clone().startOf('month').add('w' - 1).startOf('isoWeek'),
-	            monthIndex = date.month(),
-	            count = 0;
-	        while (!done) {
-	            weeks.push(React.createElement(Week, { key: date.toString(), date: date.clone(), month: this.state.month, select: this.select,
-	                selected: this.state.selected, schedule: this.state.schedule }));
-	            date.add(1, 'w');
-	            done = count++ > 2 && monthIndex !== date.month();
-	            monthIndex = date.month();
-	        }
-
-	        return weeks;
-	    },
-
-	    renderMonthLabel: function renderMonthLabel() {
-	        return React.createElement(
-	            'span',
-	            null,
-	            this.state.month.format('MMMM, YYYY')
-	        );
-	    }
-	});
-
-	var DayNames = React.createClass({
-	    displayName: 'DayNames',
-
-	    render: function render() {
-	        return (
-	            /*<div className='week'>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
-	                <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
-	            </div>*/
-
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-week' },
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[1]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[2]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[3]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[4]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[5]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[6]
-	                ),
-	                React.createElement(
-	                    'div',
-	                    { className: 'calendar-week__day' },
-	                    moment.weekdaysShort()[0]
-	                )
-	            )
-	        );
-	    }
-	});
-
-	var Times = React.createClass({
-	    displayName: 'Times',
-
-
-	    render: function render() {
-	        var handleClick = this.props.selectHours;
-	        var handleBusy = this.props.selectBusyHours;
-	        var selected = this.props.selected;
-	        var hourNodes = this.props.hours.map(function (hour) {
-	            return (
-	                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-	                    <div key={hour.text} className={'time' + (hour.start===selected? ' greenyellow':'')}
-	                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
-
-	                hour.busy ? React.createElement(
-	                    'div',
-	                    { key: hour.text,
-	                        className: 'calendar-times__time',
-	                        onClick: handleBusy.bind(null, hour) },
-	                    React.createElement('div', { className: 'status busy' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'period' },
-	                        hour.text
-	                    )
-	                ) : React.createElement(
-	                    'div',
-	                    { key: hour.text,
-	                        className: 'calendar-times__time',
-	                        onClick: handleClick.bind(null, hour) },
-	                    React.createElement('div', { className: selectedTime == hour.start ? 'status chosen' : 'status' }),
-	                    React.createElement(
-	                        'div',
-	                        { className: 'period' },
-	                        hour.text
-	                    )
-	                )
-	            );
-	        });
-
-	        return (
-	            /*<div className='times'>
-	                  <span className='title'>Horário</span>
-	                    <div className='times-container'>
-	                      <div className='row'>
-	                          {hourNodes}
-	                      </div>
-	                  </div>
-	              </div>*/
-
-	            React.createElement(
-	                'div',
-	                { className: 'calendar-times' },
-	                hourNodes
-	            )
-	        );
-	    }
-	});
-
-	function isEven(n) {
-	    return n % 2 == 0;
-	}
-
-	var Week = React.createClass({
-	    displayName: 'Week',
-
-	    render: function render() {
-	        var days = [],
-	            date = this.props.date,
-	            month = this.props.month;
-
-	        for (var i = 0; i < 7; i++) {
-	            var day = {
-	                name: date.format('dd').substring(0, 1),
-	                number: date.date(),
-	                isPast: date.isBefore(new Date(), 'day'),
-	                isCurrentMonth: date.month() === month.month(),
-	                isToday: date.isSame(new Date(), 'day'),
-	                date: date
-	            };
-
-	            if (this.props.schedule.length == 0 || day.number > this.props.schedule.length) {
-
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: 'calendar-week__day busy' },
-	                    day.number
-	                ));
-	            } else if (day.isCurrentMonth && day.isPast) {
-
-	                days.push(React.createElement(
-	                    'div',
-	                    { key: day.date.toString(),
-	                        className: 'calendar-week__day busy' },
-	                    day.number
-	                ));
-	            } else if (this.props.schedule.length > 0) {
-
-	                if (this.props.schedule[day.number - 1].spans.length == 0 && day.isCurrentMonth) {
-
-	                    days.push(React.createElement(
-	                        'div',
-	                        { key: day.date.toString(),
-	                            className: 'calendar-week__day busy' + (day.isToday ? ' today' : '') },
-	                        day.number
-	                    ));
-	                } else if (!day.isCurrentMonth) {
-	                    days.push(React.createElement(
-	                        'div',
-	                        { key: day.date.toString(),
-	                            className: 'calendar-week__day another-month' },
-	                        day.number
-	                    ));
-	                } else {
-	                    day.hours = this.props.schedule[day.number - 1].spans;
-	                    days.push(React.createElement(
-	                        'div',
-	                        { key: day.date.toString(),
-	                            className: 'calendar-week__day' + (day.isToday ? ' today' : '') + (day.isCurrentMonth ? '' : ' another-month') + (day.date.isSame(this.props.selected) ? ' chosen' : ''),
-	                            onClick: this.props.select.bind(null, day) },
-	                        day.number
-	                    ));
-	                }
-	            }
-
-	            date = date.clone();
-	            date.add(1, 'd');
-	        }
-
-	        return React.createElement(
-	            'div',
-	            { className: 'calendar-week', key: days[0].toString() },
-	            days
-	        );
-	        /*<div className='week' key={days[0].toString()}>
-	          {days}
-	        </div>*/
-	    }
-	});
-
-	module.exports = Calendar;
-
-/***/ },
-/* 437 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _mapstatetoprops = __webpack_require__(243);
-
-	var React = __webpack_require__(27);
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
-
-
-	var RegistrationModalWindow = React.createClass({
-	    displayName: 'RegistrationModalWindow',
-
-
-	    componentDidMount: function componentDidMount() {
-	        setTimeout(function () {
-	            window.location = '/login';
-	        }, 5000);
-	    },
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { id: 'success-alert', className: 'alert' },
-	            React.createElement(
-	                'div',
-	                { className: 'alert-block alert-block--success' },
-	                React.createElement(
-	                    'h2',
-	                    { className: 'alert__title' },
-	                    'Registration successful'
-	                ),
-	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
-	                React.createElement(
-	                    'p',
-	                    { id: 'success-text', className: 'alert__text' },
-	                    'Please check your email for account activation. You will be redirected to login page shortly.'
-	                ),
-	                React.createElement(
-	                    'button',
-	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'Fechar'
-	                    )
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { id: 'success-alert-close', className: 'alert__close' },
-	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
-	                )
-	            )
-	        )
-
-	        /*<div id="div_success" className="brd">
-	            <div className="header">
-	                <div className="comment"></div>
-	                <div className="title">Registration successful</div>
-	                <div className="logo-container"><a href="/" className="logo"></a></div>
-	            </div>
-	              <div>
-	                <div className="messages">
-	                    <label>Please check your email for account activation. You will be redirected to login page shortly.</label>
-	                </div>
-	                <div className="messages">
-	                    <label></label>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
-	    }
-	});
-
-	RegistrationModalWindow.contextTypes = {
-	    history: React.PropTypes.object.isRequired
-	};
-
-	module.exports = RegistrationModalWindow;
-
-/***/ },
-/* 438 */
-/***/ function(module, exports, __webpack_require__) {
-
-	'use strict';
-
-	var _mapstatetoprops = __webpack_require__(243);
-
-	var React = __webpack_require__(27);
-	var Select = __webpack_require__(235);
-	var connect = __webpack_require__(244).connect;
-
-
-	var MakeAppointmentModalWindow = React.createClass({
-	    displayName: 'MakeAppointmentModalWindow',
-
-
-	    componentDidMount: function componentDidMount() {
-	        var self = this;
-	        setTimeout(function () {
-	            self.context.history.pushState(null, '/search/doctors?page=1&orderBy=rating');
-	        }, 5000);
-	    },
-
-	    render: function render() {
-	        return React.createElement(
-	            'div',
-	            { id: 'success-alert', className: 'alert' },
-	            React.createElement(
-	                'div',
-	                { className: 'alert-block alert-block--success' },
-	                React.createElement(
-	                    'h2',
-	                    { className: 'alert__title' },
-	                    'Scheduling successful'
-	                ),
-	                React.createElement('p', { id: 'success-header', className: 'alert__text alert__text--additional' }),
-	                React.createElement(
-	                    'p',
-	                    { id: 'success-text', className: 'alert__text' },
-	                    'Please check your email for appointment confirmation. You will be redirected to main page shortly.'
-	                ),
-	                React.createElement(
-	                    'button',
-	                    { id: 'success-alert-closeButton', className: 'btn btn--center' },
-	                    React.createElement(
-	                        'span',
-	                        null,
-	                        'Fechar'
-	                    )
-	                ),
-	                React.createElement(
-	                    'a',
-	                    { id: 'success-alert-close', className: 'alert__close' },
-	                    React.createElement('i', { className: 'fa fa-close', 'aria-hidden': 'true' })
-	                )
-	            )
-	        )
-
-	        /*<div id="div_success" className="brd">
-	            <div className="header">
-	                <div className="comment"></div>
-	                <div className="title">Scheduling successful</div>
-	                <div className="logo-container"><a href="/" className="logo"></a></div>
-	            </div>
-	              <div>
-	                <div className="messages">
-	                    <label>Please check your email for appointment confirmation. You will be redirected to main page shortly.</label>
-	                </div>
-	                <div className="messages">
-	                    <label></label>
-	                </div>
-	            </div>
-	        </div>*/
-	        ;
-	    }
-	});
-
-	MakeAppointmentModalWindow.contextTypes = {
-	    history: React.PropTypes.object.isRequired
-	};
-
-	module.exports = MakeAppointmentModalWindow;
 
 /***/ }
 /******/ ]);
