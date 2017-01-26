@@ -139,11 +139,11 @@ var MakeAppointmentContainer = React.createClass({
     },
 
     renderOption: function (option) {
-        return <span style={{ color: '#add2af' }}>{option.label} </span>;
+        return <span>{option.label}</span>;
     },
 
     renderValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span>{option.label}</span>;
     },
 
     updateClinicValue (newValue) {
@@ -588,17 +588,13 @@ var MakeAppointmentContainer = React.createClass({
         									<div className="doctor__contacts-item">
         										<span className="doctor__contacts-title">Clinica</span>
         										<span className="doctor__contacts-data">
-                              {this.state.similarClinic === undefined ?
-                               this.state.clinic.commercial_name :
-                               this.state.similarClinic.commercial_name}
+                              {this.state.similarClinic === undefined ? this.state.clinic.commercial_name : this.state.similarClinic.commercial_name}
                             </span>
         									</div>
                           <div className="doctor__contacts-item">
         										<span className="doctor__contacts-title">Address</span>
         										<span className="doctor__contacts-data">
-                              {this.state.similarClinic === undefined ?
-                               this.state.clinic.address :
-                               this.state.similarClinic.address}
+                              {this.state.similarClinic === undefined ? this.state.clinic.address : this.state.similarClinic.address}
                             </span>
         									</div>
         									<div className="doctor__contacts-item">
@@ -611,10 +607,7 @@ var MakeAppointmentContainer = React.createClass({
         									<div className="doctor__contacts-item">
         										<span className="doctor__contacts-title">Preço por consulta</span>
         										<span className="doctor__contacts-data">
-                              {this.state.similarClinic !== undefined ?
-                               this.state.similarClinic.price.toFixed(2) + ' €' :
-                               this.state.clinic.price == undefined ? null :
-                               this.state.clinic.price.toFixed(2) + ' €'}
+                              {this.state.similarClinic !== undefined ? this.state.similarClinic.price.toFixed(2) + ' €' : this.state.clinic.price == undefined ? null : this.state.clinic.price.toFixed(2) + ' €'}
                             </span>
         									</div>
         								</div>
@@ -663,8 +656,8 @@ var MakeAppointmentContainer = React.createClass({
                             </div>*/
 
                             /*<div><label htmlFor="marada">Marada</label><input type="text"
-                                                                              name="marada"
-                                                                              style={this.state.wrongFields['patient.address']?redBorder:{}}
+                                      name="marada"
+                                        style={this.state.wrongFields['patient.address']?redBorder:{}}
                                                                               id="marada"
                                                                               onChange={this.addFieldToComponentState.bind(null, 'patient.address', 'notNull')}></input>
                             </div>*/
