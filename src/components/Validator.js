@@ -60,8 +60,9 @@ export const Validator = {
     password: function (value) {
         var errors = [];
 
-        if (value.length < 8) {
-            errors.push(' Your password must be at least 8 characters')
+        if (!value || value.length < 8) {
+            errors.push(' Your password must be at least 8 characters');
+            return errors;
         }
         if (value.search(/[a-z]/i) < 0) {
             errors.push(' Your password must contain at least one letter.')

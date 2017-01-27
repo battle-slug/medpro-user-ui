@@ -21,15 +21,9 @@ var RegisterContainer = React.createClass({
         return ({
             clinic: {
                 clinic: {
-                    specialities:[],
-                    insuranceCompanies:[],
-                    regions: {},
-                    state: {}
-                },
-                user: {}
-            },
-            wrongFields: {clinic: {}, user: {}},
-            insuranceCompanies: [],
+                    specialities: [], insuranceCompanies: [], regions: {}, state: {}
+                }, user: {}
+            }, wrongFields: {clinic: {}, user: {}}, insuranceCompanies: [],
             specialities: JSON.parse(JSON.stringify(this.props.optionsSpec)),
             regions: JSON.parse(JSON.stringify(this.props.optionsReg)), agreed: false
         })
@@ -51,8 +45,12 @@ var RegisterContainer = React.createClass({
                 var options = [];
                 for (var i = 0; i < data.length; i++) {
                     options.push(new option(data[i].id, data[i].name))
-                };
-                this.setState({insuranceCompanies: options, insuranceCompaniesBackup: JSON.parse(JSON.stringify(options))})
+                }
+                ;
+                this.setState({
+                    insuranceCompanies: options,
+                    insuranceCompaniesBackup: JSON.parse(JSON.stringify(options))
+                })
             }).bind(this), error: (function (xhr, status, err) {
 
             }).bind(this)
@@ -139,7 +137,7 @@ var RegisterContainer = React.createClass({
     },
 
     deleteFromArrayById: function (array, id, mode) {
-        console.log('array:',array,'id to delete:',id,'mode:',mode);
+        console.log('array:', array, 'id to delete:', id, 'mode:', mode);
         var fieldName = mode === "specialities" ? "speciality_id" :
             mode === 'options' ? 'value' : "id";
         console.log(fieldName);
@@ -225,14 +223,9 @@ var RegisterContainer = React.createClass({
     setField: function (fieldName, wrong, value, type) {
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
-        if (fieldName === 'state') {
-            tempClinicFields.clinic.state.type = value;
-        }
-        else {
-            tempWrongFields[type][fieldName] = wrong;
-            tempClinicFields[type][fieldName] = value;
-        }
-        console.log('setField', tempClinicFields);
+        tempWrongFields[type][fieldName] = wrong;
+        tempClinicFields[type][fieldName] = value;
+
         this.setState({
             wrongFields: tempWrongFields, clinic: tempClinicFields
         })
@@ -348,7 +341,7 @@ var RegisterContainer = React.createClass({
     },
 
     onChangeAgree: function (event) {
-        console.log('onChangeAgree',event.target.checked);
+        console.log('onChangeAgree', event.target.checked);
         this.setState({agreed: event.target.checked})
     },
 
@@ -369,8 +362,9 @@ var RegisterContainer = React.createClass({
             var validationResult = Validator[fieldName](value);
         }
         else {
+            console.log('Validating password');
             var validationResult = Validator.password(value);
-            if (!validationResult && (this.state.clinic.user.passwordNew != this.state.clinic.user.passwordNewRepeat)) {
+            if (fieldName == 'passwordNewRepeat' && (this.state.clinic.user.passwordNew != value)) {
                 var validationResult = REPEATE_PASSWORD_ERROR;
             }
         }
@@ -416,24 +410,25 @@ var RegisterContainer = React.createClass({
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
-            url: "/api/saveMyInfo", dataType: 'json', headers: {
+            url: "/api/register", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
-            }, type: 'POST', data: JSON.stringify({
-                    clinic: this.props.ClinicInfo, user: this.props.UserInfo, obcervacoes: '',
-                    recaptchaResponse: ''
-                }), cache: false, success: function (data) {
+            }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false, success: function (data) {
                 hideSpinner();
                 showMessage('success', 'Success', ['Clinic saved successfully']);
             }.bind(this), error: function (xhr, status, err) {
-                console.log("Error", xhr, status, err);
-                switch (err.toString) {
-                    case 'Forbidden':
+                hideSpinner();
+                console.log("xhr.responseJSON:", xhr.responseJSON,'xhr.status',xhr.status, "status:", status, "err:", err);
+                switch (xhr.status) {
+                    case 403:
                         showMessage('fail', 'Error', ['Please login first']);
+                        break;
+                    case 422:
+                        showMessage('fail', 'Error', xhr.responseJSON);
                         break;
                     default:
                         showMessage('fail', 'Error',
-                            ['Error saving clinic details', 'Please try' + ' again later']);
+                            ['Error saving clinic details', 'yeeeeeaaah']);
                 }
             }.bind(this)
         });
@@ -599,14 +594,16 @@ var RegisterContainer = React.createClass({
                     </div>
 
                 </fieldset>
-                    <div className="captcha" ref="recaptchaTarget"></div>
+                <div className="captcha" ref="recaptchaTarget"></div>
                 <div className="form__item form__item--terms-checkbox">
-                    <input type="checkbox" id="terms" name="terms-agree" onChange={this.onChangeAgree}/>
+                    <input type="checkbox" id="terms" name="terms-agree"
+                           onChange={this.onChangeAgree}/>
                     <label htmlFor="terms">
                         <span>Li e aceito os <a href="">termos e condições</a> do MedPRO</span>
                     </label>
                 </div>
-                {this.state.agreed ? <button className="btn form__btn" onClick={this.handleSaveButtonClick}><span>Confirmar
+                {this.state.agreed ?
+                    <button className="btn form__btn" onClick={this.handleSaveButtonClick}><span>Confirmar
                         registracação</span></button> : null}
             </form>
         );

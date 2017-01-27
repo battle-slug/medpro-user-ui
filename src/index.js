@@ -8,6 +8,8 @@ var Provider = require('react-redux').Provider;
 //import {setOptReducer} from './components/reducers.js'// comment when
 //var createStore = require('redux').createStore;// served from tomcat
 
+import {hideMessage} from './components/utils.js'
+
 import store from './components/store.js' // uncomment when served from tomcat
 import Index from './components/IndexPage.js'
 import MakeAppointmentPage from './components/MakeAppointmentPage.js'
@@ -84,6 +86,19 @@ var initialState = {
 //const store = createStore(setOptReducer, initialState); // comment when served from tomcat
 
 function init() {
+    document.getElementById("fail-alert-close").addEventListener("click",
+        hideMessage.bind(null, 'fail'));
+    document.getElementById("success-alert-close").addEventListener("click",
+        hideMessage.bind(null, 'success'));
+    document.getElementById("confirm-alert-close").addEventListener("click",
+        hideMessage.bind(null, 'confirm'));
+    document.getElementById("fail-alert-closeButton").addEventListener("click",
+        hideMessage.bind(null, 'fail'));
+    document.getElementById("success-alert-closeButton").addEventListener("click",
+        hideMessage.bind(null, 'success'));
+    document.getElementById("confirm-alert-closeButton").addEventListener("click",
+        hideMessage.bind(null, 'confirm'));
+
     loadRegionsFromServer(regDispatcher);
     loadSpecialitiesFromServer(specDispatcher);
 };
