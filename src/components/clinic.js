@@ -29,7 +29,7 @@ var Clinic = React.createClass({
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
               {this.props.ind === 'isClinicPage' ?
-              <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'} alt="Clinic's name" width="115" height="115"/> :
+              <img src={this.props.data.image ? PIC_PATH + this.props.data.image : null} alt="Clinic's name" width="115" height="115"/> :
               <Link to={`/clinics/${this.props.data.clinic_id}`}>
                 <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
                      alt="Clinic's name" width="115" height="115"/>
@@ -223,7 +223,7 @@ var ClinicDoctorsList = React.createClass({
 
 
     renderSpecValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span>{option.label}</span>;
     },
 
 

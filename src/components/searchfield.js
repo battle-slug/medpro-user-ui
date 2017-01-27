@@ -117,7 +117,7 @@ var SearchField = React.createClass({
 
 
     renderRegValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span>{option.label}</span>;
     },
 
 
@@ -396,12 +396,13 @@ var SearchField = React.createClass({
                   searchable={this.state.searchable}
                   placeholder="enter region"/>
 
-                <Link className="select__search-btn"
-                  to={`/search/${this.props.searchType}`}
-                  query={query}>
-                  <i className="fa fa-search" aria-hidden="true"></i>
-                  <span>Pesquisar</span>
-                </Link>
+                {this.props.index ?
+                  <Link className="select__search-btn"
+                    to={`/search/${this.props.searchType}`}
+                    query={query}>
+                    <i className="fa fa-search" aria-hidden="true"></i>
+                    <span>Pesquisar</span>
+                  </Link> : null}
               </div>
             </div>
           </section>
