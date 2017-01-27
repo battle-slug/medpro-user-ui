@@ -143,3 +143,52 @@ export function loadResultsFromServer(url, callback) {
         }).bind(this)
     });
 }
+
+
+export function showSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.remove("invisible");
+}
+
+export function hideSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.add("invisible");
+}
+
+export function showMessage(name, header, text) {
+    var headerNode = document.getElementById(name + "-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
+    }
+    headerNode.appendChild(document.createTextNode(header));
+    var textNode = document.getElementById(name + "-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    if (typeof text !== 'string') {
+        for (var i = 0; i < text.length; i++) {
+            textNode.appendChild(document.createTextNode(text[i]));
+            textNode.appendChild(document.createElement('BR'));
+        }
+    }
+    else {
+        textNode.appendChild(document.createTextNode(text[i]));
+    }
+
+
+    var alertElement = document.getElementById(name+"-alert");
+    alertElement.classList.remove("invisible");
+}
+
+export function hideMessage(name) {
+    var headerNode = document.getElementById(name+"-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
+    }
+    var textNode = document.getElementById(name+"-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    var el = document.getElementById(name+"-alert");
+    el.classList.add("invisible");
+}
