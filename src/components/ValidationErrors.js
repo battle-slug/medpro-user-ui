@@ -15,4 +15,5 @@ export const SELECT_MUST_BE_SELECTED = " must be selected.";
 export const PRICE_ERROR = "Price must be entered.";
 export const REGION_ERROR = "Region must be selected.";
 export const DOCTOR_NOT_SELECTED_ERROR = "Doctor must be selected.";
+export const CLINIC_NOT_SELECTED_ERROR = "Clinic must be selected.";
 export const TIME_NOT_SELECTED_ERROR = "Appointment time must be selected.";
