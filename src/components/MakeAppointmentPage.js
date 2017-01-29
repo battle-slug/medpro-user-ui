@@ -166,8 +166,12 @@ var MakeAppointmentContainer = React.createClass({
                 break;
             }
         }
+        var startTime = this.state.scheduleFields.startTime;
+        var endTime = this.state.scheduleFields.endTime;
         var tempFields = JSON.parse(JSON.stringify(this.state.scheduleFields));
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        tempFields.startTime = startTime;
+        tempFields.endTime = endTime;
         tempFields.clinicId = newValue;
         tempWrongFields.clinicId = false;
         this.setState({
@@ -208,6 +212,7 @@ var MakeAppointmentContainer = React.createClass({
         tempFields.startTime = startTime;
         tempFields.endTime = endTime;
         this.setState({scheduleFields: tempFields})
+        //this.setState({startTime: startTime, endTime: endTime})
     },
 
     loadSimilars: function (date) {
@@ -277,6 +282,8 @@ var MakeAppointmentContainer = React.createClass({
     setField: function (fieldName, wrong, value, type) {
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempFields = (JSON.parse(JSON.stringify(this.state.scheduleFields)));
+        var startTime = this.state.scheduleFields.startTime;
+        var endTime = this.state.scheduleFields.endTime;
         if (type) {
             tempWrongFields[type][fieldName] = wrong;
             tempFields[type][fieldName] = value;
@@ -285,6 +292,9 @@ var MakeAppointmentContainer = React.createClass({
             tempWrongFields[fieldName] = wrong;
             tempFields[fieldName] = value;
         }
+
+        tempFields.startTime = startTime;
+        tempFields.endTime = endTime;
         this.setState({
             wrongFields: tempWrongFields, scheduleFields: tempFields
         });
@@ -676,7 +686,7 @@ var MakeAppointmentContainer = React.createClass({
                                             <div className="doctor__contacts-item">
                                                 <span className="doctor__contacts-title">Data e hora escolhida</span>
         										<span className="doctor__contacts-data">
-                              {this.state.scheduleFields.startTime === undefined ?
+                              {this.state.scheduleFields.startTime == undefined ?
                                   "Date not selected" :
                                   this.state.scheduleFields.startTime.format('MMMM Do YYYY, HH:mm')}
                             </span>
