@@ -461,7 +461,7 @@ var MakeAppointmentContainer = React.createClass({
             data: JSON.stringify(this.prepareForSaving(JSON.parse(JSON.stringify(this.state.scheduleFields)))),
             cache: false, success: function (data) {
                 hideSpinner();
-                showMessage('success', 'Success', ['Appointment saved successfully']);
+                this.context.history.pushState(null, '/scheduling_successful');
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 console.log("xhr.responseJSON:", xhr.responseJSON, 'xhr.status', xhr.status,
