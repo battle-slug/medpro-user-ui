@@ -415,7 +415,7 @@ var RegisterContainer = React.createClass({
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false, success: function (data) {
                 hideSpinner();
-                showMessage('success', 'Success', ['Clinic saved successfully']);
+                this.context.history.pushState(null, '/registration_successful')
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 console.log("xhr.responseJSON:", xhr.responseJSON,'xhr.status',xhr.status, "status:", status, "err:", err);
