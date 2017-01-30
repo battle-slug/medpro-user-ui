@@ -75,7 +75,7 @@ var Doctor = React.createClass({
                 {this.props.ind === 'isDoctorPage' ?
                 <img src={'/resources/pics/' + this.props.data.image + '.png'} width="115" height="115" alt="Doctor's name"/> :
                 <Link to={`/doctors/${this.props.data.doctor_id}`}>
-                  <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png'}
+                  <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png'}
                        width="115" height="115" alt="Doctor's name"/>
                 </Link>}
 							</div>
@@ -96,7 +96,7 @@ var Doctor = React.createClass({
     											<span className="rating__name">Avaliações</span>
     											<span className="rating__value">{this.props.data.reviewsNumber}</span>
     										</div>
-    									</div>}		
+    									</div>}
   								</div>}
 
                 {this.props.ind === 'isDoctorPage' ? null :

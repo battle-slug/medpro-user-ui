@@ -3,4 +3,5 @@
 build/
 node_modules/
 .gitignore
+main.js
 webpack.config.js

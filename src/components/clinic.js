@@ -8,7 +8,7 @@ import ReviewsList from './Reviews.js'
 import PromoList from './Promos.js'
 import SimilarClinicsList from './SimilarClinics.js'
 import SpecialityList from './SpecialityList.js'
-import {PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH} from './env_variables.js'
 import {setClinDocsCreator, searchTypeCreator} from './actions.js'
 
 var ClinicMakeAppointment = React.createClass({
@@ -29,9 +29,9 @@ var Clinic = React.createClass({
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
               {this.props.ind === 'isClinicPage' ?
-              <img src={this.props.data.image ? PIC_PATH + this.props.data.image : null} alt="Clinic's name" width="115" height="115"/> :
+              <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : null} alt="Clinic's name" width="115" height="115"/> :
               <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+                <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
                      alt="Clinic's name" width="115" height="115"/>
               </Link>}
 						</div>
@@ -117,7 +117,7 @@ var Clinic = React.createClass({
             /*<div className="clinica">
                 <div className="photo_container">
                     <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                      <img src={this.props.data.image ? PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+                      <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
                            className="photo_circular"/></Link>
                 </div>
 
