@@ -16,7 +16,7 @@ import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
 import SpecialityList from './SpecialityList.js'
 
-var DocContainer = React.createClass({
+var DoctorContainer = React.createClass({
 
     render: function () {
         var index = false;
@@ -51,10 +51,10 @@ var DocContainer = React.createClass({
     }
 });
 
-DocContainer.contextTypes = {
+DoctorContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-var Doc = connect(mapStateToProps)(DocContainer);
+var DoctorPage = connect(mapStateToProps)(DoctorContainer);
 
-module.exports = Doc;
+module.exports = DoctorPage;

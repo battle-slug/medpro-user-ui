@@ -2,7 +2,7 @@ var React = require('react');
 
 var PageHeader = React.createClass({
   render: function() {
-    console.log('2');
+    /*console.log('2');*/
     return (
       <section className="main__content-wrapper">
         <h1 className="main__content-header">
