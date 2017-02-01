@@ -213,11 +213,17 @@ var RegisterContainer = React.createClass({
     },
 
     onFileChange: function (e) {
-        e.target.files[0].size > 200000 ? this.setState({
-            logoName: "Sorry, file size should not exceed 200 kb"
-        }) : this.setState({
-            logoName: e.target.files[0].name, logoFile: e.target.files[0]
-        })
+        if (e.target.files[0].size > 200000) {
+            this.setState({
+                logoName: "Sorry, file size should not exceed 200 kb"
+            })
+        }
+        else {
+            this.setState({
+                logoName: e.target.files[0].name
+            });
+            this.getBase64Image(e.target.files[0], this.setStateCallback);
+        }
     },
 
     setField: function (fieldName, wrong, value, type) {
@@ -353,6 +359,10 @@ var RegisterContainer = React.createClass({
         reader.readAsDataURL(imgElem);
     },
 
+    setStateCallback: function(object) {
+        this.setState({imageBase64: object});
+    },
+
     addFieldToInfo(fieldName, type, event) {
         var value = event.target.value;
         // Validate value with a function of which name coincides with the field name.
@@ -375,6 +385,14 @@ var RegisterContainer = React.createClass({
         var prohibitedTagsError = sanitizedValue !== value ? SANITIZING_ERROR : false;
         this.setField(fieldName, prohibitedTagsError ? prohibitedTagsError : validationResult,
             value, type);
+    },
+
+
+    prepareForSaving: function (data) {
+
+
+        data.clinic.imageBase64 = this.state.imageBase64;
+        return data;
     },
 
     handleSaveButtonClick: function (event) {
@@ -413,7 +431,7 @@ var RegisterContainer = React.createClass({
             url: "/api/register", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
-            }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false, success: function (data) {
+            }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)), cache: false, success: function (data) {
                 hideSpinner();
                 this.context.history.pushState(null, '/registration_successful')
             }.bind(this), error: function (xhr, status, err) {
