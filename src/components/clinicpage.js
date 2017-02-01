@@ -15,7 +15,7 @@ import {mapStateToProps} from './mapstatetoprops.js'
 import {formQuery, formUrl} from './utils.js'
 import Footer from './Footer.js'
 
-var ClinContainer = React.createClass({
+var ClinicContainer = React.createClass({
 
     getInitialState: function () {
       return ({
@@ -106,7 +106,8 @@ var ClinContainer = React.createClass({
                                       clinicTab={this.state.clinicTab}
                                       promosResultList={this.state.promos.resultList}
                                       clinicTabClick={this.clinicTabClick}
-                                      dispatch = {this.props.dispatch}/>
+                                      dispatch = {this.props.dispatch}
+                                      optionsSpec={this.props.optionsSpec}/>
                   </section>
                 </section>
                 <SideBar {...this.props}/>
@@ -159,10 +160,10 @@ var ClinContainer = React.createClass({
         );
     }
 });
-ClinContainer.contextTypes = {
+ClinicContainer.contextTypes = {
     history: React.PropTypes.object.isRequired
 };
 
-var Clin = connect(mapStateToProps)(ClinContainer);
+var ClinicPage = connect(mapStateToProps)(ClinicContainer);
 
-module.exports = Clin;
+module.exports = ClinicPage;

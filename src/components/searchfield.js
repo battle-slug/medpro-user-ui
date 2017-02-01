@@ -112,7 +112,7 @@ var SearchField = React.createClass({
 
 
     renderOption: function (option) {
-        return <span style={{ color: option.color }}>{option.label} </span>;
+        return <span>{option.label}</span>;
     },
 
 
@@ -122,7 +122,7 @@ var SearchField = React.createClass({
 
 
     renderSpecValue: function (option) {
-        return <strong style={{ color: '#add2af' }}>{option.label}</strong>;
+        return <span>{option.label}</span>;
     },
 
 
@@ -385,7 +385,7 @@ var SearchField = React.createClass({
                   onChange={this.updateSpecValue}
                   valueRenderer={this.renderSpecValue}
                   searchable={this.state.searchable}
-                  placeholder="enter speciality"/>
+                  placeholder="Enter speciality"/>
 
                 <Select ref="stateSelect"
                   options={this.props.optionsReg}
@@ -394,7 +394,7 @@ var SearchField = React.createClass({
                   onChange={this.updateRegValue}
                   valueRenderer={this.renderRegValue}
                   searchable={this.state.searchable}
-                  placeholder="enter region"/>
+                  placeholder="Enter region"/>
 
                 {this.props.index ?
                   <Link className="select__search-btn"

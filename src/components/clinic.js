@@ -25,6 +25,7 @@ var Clinic = React.createClass({
 
     render: function () {
         /*console.log("Rendering clinic, ", this.props.data);*/
+        /*console.log('options in Clinic are',  this.props.optionsSpec);*/
         return (
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
@@ -218,7 +219,7 @@ var ClinicDoctorsList = React.createClass({
 
 
     renderOption: function (option) {
-        return <span style={{ color: option.color }}>{option.label} </span>;
+        return <span>{option.label}</span>;
     },
 
 
@@ -228,7 +229,7 @@ var ClinicDoctorsList = React.createClass({
 
 
     updateSpecValue (newValue) {
-        this.loadDoctorsFromServer(this.props.clinic, newValue)
+        this.loadDoctorsFromServer(this.props.data, newValue)
         this.setState({
             specId: newValue
         });

@@ -13,8 +13,8 @@ import {hideMessage} from './components/utils.js'
 import store from './components/store.js' // uncomment when served from tomcat
 import Index from './components/IndexPage.js'
 import MakeAppointmentPage from './components/MakeAppointmentPage.js'
-import Clin from './components/ClinicPage.js'
-import Doc from './components/DoctorPage.js'
+import ClinicPage from './components/ClinicPage.js'
+import DoctorPage from './components/DoctorPage.js'
 import Clinics from './components/ClinicsSearchPage.js'
 import Doctors from './components/DoctorsSearchPage.js'
 import Promos from './components/promospage.js'
@@ -113,8 +113,8 @@ ReactDOM.render(
             <Route path="/" component={Index}/>
             <Route path="/search/doctors" component={Doctors}/>
             <Route path="/search/clinics" component={Clinics}/>
-            <Route path="/clinics/:clinic_id" component={Clin}/>
-            <Route path="/doctors/:doctor_id" component={Doc}/>
+            <Route path="/clinics/:clinic_id" component={ClinicPage}/>
+            <Route path="/doctors/:doctor_id" component={DoctorPage}/>
             <Route path="/schedule" component={MakeAppointmentPage}/>
             <Route path="/scheduling_successful" component={MakeAppointmentModalWindow}/>
             <Route path="/promos" component={Promos}/>
