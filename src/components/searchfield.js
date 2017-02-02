@@ -110,22 +110,6 @@ var SearchField = React.createClass({
         };
     },
 
-
-    renderOption: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-
-    renderRegValue: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-
-    renderSpecValue: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-
     updateSpecValue (newValue) {
 
         var tempValue = newValue == "" ? 'all' : newValue
@@ -380,19 +364,15 @@ var SearchField = React.createClass({
               <div className="select__search">
                 <Select ref="stateSelect" autofocus
                   options={this.props.optionsSpec}
-                  optionRenderer={this.renderOption}
                   value={this.props.specialityId == 'all' ? undefined : this.props.specialityId}
                   onChange={this.updateSpecValue}
-                  valueRenderer={this.renderSpecValue}
                   searchable={this.state.searchable}
                   placeholder="Enter speciality"/>
 
                 <Select ref="stateSelect"
                   options={this.props.optionsReg}
-                  optionRenderer={this.renderOption}
                   value={this.state.selectRegValue}
                   onChange={this.updateRegValue}
-                  valueRenderer={this.renderRegValue}
                   searchable={this.state.searchable}
                   placeholder="Enter region"/>
 

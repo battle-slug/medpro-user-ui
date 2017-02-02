@@ -149,14 +149,6 @@ var MakeAppointmentContainer = React.createClass({
 
     },
 
-    renderOption: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-    renderValue: function (option) {
-        return <span>{option.label}</span>;
-    },
-
     updateClinicValue (newValue) {
         this.getInsuranceCompanies(newValue);
         var clinic = {};
@@ -588,10 +580,8 @@ var MakeAppointmentContainer = React.createClass({
                                 <label>Clinica</label>
                                 <Select ref="stateSelect"
                                         options={this.state.clinicsSelect}
-                                        optionRenderer={this.renderOption}
                                         value={this.state.clinic_id}
                                         onChange={this.updateClinicValue}
-                                        valueRenderer={this.renderValue}
                                         searchable={this.state.searchable}
                                         clearable={this.state.clearable}
                                         placeholder="Choose clinic to see schedule"/>
@@ -602,10 +592,8 @@ var MakeAppointmentContainer = React.createClass({
                                 <label htmlFor="8">Seguro / Subsistema</label>
                                 <Select ref="stateSelect"
                                         options={this.state.optionsIns}
-                                        optionRenderer={this.renderOption}
                                         value={this.state.scheduleFields.insuranceCompanyId}
                                         onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
-                                        valueRenderer={this.renderValue}
                                         searchable={this.state.searchable}
                                         placeholder="Choose your insurance company"/>
                             </div>

@@ -3,26 +3,6 @@ var Link = require('react-router').Link;
 import {currentRegIdCreator, currentSpecIdCreator} from './actions.js'
 import {formQuery} from './utils.js'
 
-
-var clinicName = React.createClass({
-    render: function () {
-        /*console.log("Name: ", this.props)*/
-        return (
-          <a className="current">{this.props.clinic.commercial_name}</a>
-        )
-    }
-});
-
-var doctorName = React.createClass({
-    render: function () {
-        /*console.log("Name: ", this.props)*/
-        return (
-          <a className="current">{this.props.doctor.firstName + ' ' + this.props.doctor.lastName}</a>
-        )
-    }
-});
-
-
 var Breadcrumbs = React.createClass({
 
     handleClick: function () {

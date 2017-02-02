@@ -25,14 +25,15 @@ var Clinic = React.createClass({
 
     render: function () {
         /*console.log("Rendering clinic, ", this.props.data);*/
-        /*console.log('options in Clinic are',  this.props.optionsSpec);*/
+        console.log('data image',  this.props.data.image);
         return (
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
               {this.props.ind === 'isClinicPage' ?
-              <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : null} alt="Clinic's name" width="115" height="115"/> :
+              this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
+              <img src={USER_PIC_PATH + this.props.data.image} alt="Clinic's name" width="115" height="115"/> :
               <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
+                <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : null}
                      alt="Clinic's name" width="115" height="115"/>
               </Link>}
 						</div>
@@ -54,7 +55,7 @@ var Clinic = React.createClass({
                         <span className="rating__value">{this.props.data.reviewsNumber}</span>
                       </div>
                     </div>}
-                </div>}
+                  </div>}
 							<p className="doctor__describe">{this.props.data.description}</p>
 
 							<div className="doctor__contacts">
@@ -217,17 +218,6 @@ var ClinicDoctorsList = React.createClass({
         searchable: React.PropTypes.bool,
     },
 
-
-    renderOption: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-
-    renderSpecValue: function (option) {
-        return <span>{option.label}</span>;
-    },
-
-
     updateSpecValue (newValue) {
         this.loadDoctorsFromServer(this.props.data, newValue)
         this.setState({
@@ -244,14 +234,13 @@ var ClinicDoctorsList = React.createClass({
             </li>
           );
         });
+
         return (
           <div>
             <Select ref="stateSelect"
                     options={this.props.optionsSpec}
-                    optionRenderer={this.renderOption}
                     value={this.state.specId}
                     onChange={this.updateSpecValue}
-                    valueRenderer={this.renderSpecValue}
                     searchable={this.state.searchable}
                     placeholder="Enter speciality to find doctor"/>
             <ul className="doctor doctor--clinic-page">
