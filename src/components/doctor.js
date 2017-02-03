@@ -8,6 +8,26 @@ import {docIndDispatcher} from './dispatchers.js'
 
 import {PIC_PATH} from './env_variables.js'
 
+var IsPhotoUploadedOnThePage = React.createClass({
+  render: function() {
+    return (
+      this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
+      <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.data.firstName + ' ' + this.props.data.lastName} width="115" height="115"/>
+    )
+  }
+});
+
+var IsPhotoUploadedInTheList = React.createClass({
+  render: function() {
+    return(
+      this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
+      <Link to={`/doctors/${this.props.data.doctor_id}`}>
+        <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.data.firstName + ' ' + this.props.data.lastName} width="115" height="115"/>
+      </Link>
+    )
+  }
+});
+
 var Doctor = React.createClass({
 
     handleSchedule: function () {
@@ -72,12 +92,7 @@ var Doctor = React.createClass({
 
             <article className="doctor__item">
 							<div className="doctor__image">
-                {this.props.ind === 'isDoctorPage' ?
-                <img src={'/resources/pics/' + this.props.data.image + '.png'} width="115" height="115" alt="Doctor's name"/> :
-                <Link to={`/doctors/${this.props.data.doctor_id}`}>
-                  <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_photo.png'}
-                       width="115" height="115" alt="Doctor's name"/>
-                </Link>}
+                {this.props.ind === 'isDoctorPage' ? <IsPhotoUploadedOnThePage data={this.props.data}/> : <IsPhotoUploadedInTheList data={this.props.data}/>}
 							</div>
 							<div className="doctor__block">
                 {this.props.ind === 'isDoctorPage' ? null :

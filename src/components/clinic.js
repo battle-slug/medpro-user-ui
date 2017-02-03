@@ -21,21 +21,32 @@ var ClinicMakeAppointment = React.createClass({
     }
 });
 
-var Clinic = React.createClass({
+var IsPhotoUploadedOnThePage = React.createClass({
+  render: function() {
+    return (
+      this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
+      <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.data.commercial_name} width="115" height="115"/>
+    )
+  }
+});
 
+var IsPhotoUploadedInTheList = React.createClass({
+  render: function() {
+    return(
+      this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
+      <Link to={`/clinics/${this.props.data.clinic_id}`}>
+        <img src={USER_PIC_PATH + this.props.data.image} alt={this.props.data.commercial_name} width="115" height="115"/>
+      </Link>
+    )
+  }
+});
+
+var Clinic = React.createClass({
     render: function () {
-        /*console.log("Rendering clinic, ", this.props.data);*/
-        console.log('data image',  this.props.data.image);
         return (
           <article className="doctor__item">
 						<div className="doctor__image doctor__image--clinic-image">
-              {this.props.ind === 'isClinicPage' ?
-              this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
-              <img src={USER_PIC_PATH + this.props.data.image} alt="Clinic's name" width="115" height="115"/> :
-              <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : null}
-                     alt="Clinic's name" width="115" height="115"/>
-              </Link>}
+              {this.props.ind === 'isClinicPage' ? <IsPhotoUploadedOnThePage data={this.props.data}/> : <IsPhotoUploadedInTheList data={this.props.data}/>}
 						</div>
 						<div className="doctor__block">
               {this.props.ind === 'isClinicPage' ? null :
