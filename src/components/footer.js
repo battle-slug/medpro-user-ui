@@ -11,36 +11,36 @@ var Footer = React.createClass({
                 <Link to="/register" className="page-footer__link">Registar clinica</Link>
               </li>
               <li className="page-footer__item">
-                <Link to="/login" className="page-footer__link">Login</Link>
+                <a href="login" className="page-footer__link">Login</a>
               </li>
               <li className="page-footer__item">
-                <Link to="/about" className="page-footer__link">Sobre nos</Link>
+                <a href="about" className="page-footer__link">Sobre nos</a>
               </li>
               <li className="page-footer__item">
-                <Link to="/faq" className="page-footer__link">FAQ</Link>
+                <a href="faq" className="page-footer__link">FAQ</a>
               </li>
               <li className="page-footer__item">
-                <Link to="/terms" className="page-footer__link">Termos e condições</Link>
+                <a href="terms" className="page-footer__link">Termos e condições</a>
               </li>
               <li className="page-footer__item">
-                <Link to="/prices" className="page-footer__link">Programma dos parceiros</Link>
+                <a href="prices" className="page-footer__link">Programma dos parceiros</a>
               </li>
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__link">Contatos</Link>
+                <a href="#" className="page-footer__link">Contatos</a>
               </li>
             </ul>
             <ul className="page-footer__block">
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__social page-footer__social--facebook"></Link>
+                <a href="#" className="page-footer__social page-footer__social--facebook"></a>
               </li>
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__social page-footer__social--twitter"></Link>
+                <a href="#" className="page-footer__social page-footer__social--twitter"></a>
               </li>
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__social page-footer__social--linkedin"></Link>
+                <a href="#" className="page-footer__social page-footer__social--linkedin"></a>
               </li>
               <li className="page-footer__item">
-                <Link to="#" className="page-footer__social page-footer__social--google"></Link>
+                <a href="#" className="page-footer__social page-footer__social--google"></a>
               </li>
             </ul>
             <div className="page-footer__block">
