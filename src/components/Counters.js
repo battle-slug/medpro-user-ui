@@ -30,19 +30,19 @@ var Counters = React.createClass({
           <ul className="counter">
             <li className="counter__item">
               <div className="counter__number">{this.state.data.quantityOfAppointments}</div>
-              <a className="counter__value">marcaçoes por dia</a>
+              <a className="counter__value">Marcações hoje</a>
             </li>
             <li className="counter__item">
               <div className="counter__number">{this.state.data.quantityOfClinics}</div>
-              <a className="counter__value">clinicas em base</a>
+              <a className="counter__value">Clínicas</a>
             </li>
             <li className="counter__item">
               <div className="counter__number">{this.state.data.quantityOfDoctors}</div>
-              <a className="counter__value">especialistas em base</a>
+              <a className="counter__value">Especialistas</a>
             </li>
             <li className="counter__item">
               <div className="counter__number">{this.state.data.quantityOfReviews}</div>
-              <a className="counter__value">avaliaçoes</a>
+              <a className="counter__value">Avaliações</a>
             </li>
           </ul>
         );

@@ -71,12 +71,12 @@ var Tabs = React.createClass({
           {this.props.searchType === 'doctors' ?
           <li className="select__tabs-item select__tabs-item--active">
             <a className="select__tabs-link" href="#">
-              <span className="select__tabs-link-text">Medicos</span>
+              <span className="select__tabs-link-text">Médicos</span>
             </a>
           </li> :
           <li className="select__tabs-item" onClick={this.handleDoctorTab}>
             <a className="select__tabs-link" href="#">
-              <span className="select__tabs-link-text">Medicos</span>
+              <span className="select__tabs-link-text">Médicos</span>
             </a>
           </li>}
           {this.props.searchType === 'clinics' ?
@@ -367,14 +367,14 @@ var SearchField = React.createClass({
                   value={this.props.specialityId == 'all' ? undefined : this.props.specialityId}
                   onChange={this.updateSpecValue}
                   searchable={this.state.searchable}
-                  placeholder="Enter speciality"/>
+                  placeholder="Especialidade"/>
 
                 <Select ref="stateSelect"
                   options={this.props.optionsReg}
                   value={this.state.selectRegValue}
                   onChange={this.updateRegValue}
                   searchable={this.state.searchable}
-                  placeholder="Enter region"/>
+                  placeholder="Região"/>
 
                 {this.props.index ?
                   <Link className="select__search-btn"
