@@ -85,6 +85,29 @@ var ClinicContainer = React.createClass({
         var ind = 'isClinicPage';
         var district = this.props.clinic.address === null ? '' : this.props.clinic.address.split(',')[0];
 
+        var query = formQuery([
+            {
+                name: 'speciality',
+                value: this.props.specialityId
+            },
+            {
+                name: 'region',
+                value: this.props.clinic == undefined || this.props.clinic.regions == undefined?-1:this.props.clinic.regions.region_id
+            },
+            {
+                name: 'network',
+                value: this.props.network
+            },
+            {
+                name: 'page',
+                value: 1
+            },
+            {
+                name: 'orderBy',
+                value: this.props.orderBy
+            },
+        ]);
+
         return (
           <div className="container container--user">
             <Header />
@@ -98,7 +121,8 @@ var ClinicContainer = React.createClass({
                   <Breadcrumbs ind={ind} {...this.props}/>
                   <PageHeader ind={ind} {...this.props}/>
                   <div className="main__content-additional">
-						        {this.props.clinic.regions === null ? '' : <Link to="#">{this.props.clinic.regions.regName}</Link>}
+						        {this.props.clinic.regions === null ? '' : <Link to={`/search/clinics`}
+                                                                                 query={query}>{this.props.clinic.regions.regName}</Link>}
 					        </div>
                   <section className="doctor doctor--user doctor--doctor-page">
                     <Clinic ind={ind} data={this.props.clinic}
