@@ -85,22 +85,6 @@ var ClinicsFilters = React.createClass({
 						</div>
 						<ClinicsTypeFilter {...this.props}/>
 					</div>
-
-            /*<div className="head">
-                <div className="medicos"><h1>{this.props.clinics.totalFound}</h1> <h2>clinicas</h2></div>
-                <div className="order">
-                    Ordenar por:
-                    <Link
-                        to={`/search/clinics`}
-                        query={queryRating}
-                        onClick={this.handleRating}>Rating</Link>
-                    <Link
-                        to={`/search/clinics`}
-                        query={queryReviews}
-                        onClick={this.handleReviews}>Avaliações</Link>
-                </div>
-                <ClinicsTypeFilter {...this.props}/>
-            </div>*/
         );
     }
 });

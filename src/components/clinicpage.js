@@ -139,48 +139,6 @@ var ClinicContainer = React.createClass({
             </section>
             <Footer/>
           </div>
-
-            /*<div id="div_clinicas">
-                <Header />
-                <SearchField history={this.context.history} index={index}
-                    {...this.props}/>
-
-                <div id="main">
-                    <div className="info">
-                        <Breadcrumbs ind={ind} {...this.props}/>
-
-                        <h1>{'Clinics ' + district}</h1>
-
-                        <h2 className="brd-cyan-bottom">{this.props.clinic.regions === null ? '' : this.props.clinic.regions.regName}</h2>
-
-                        <Clinic data={this.props.clinic} ind={ind}/>
-
-                        <div className="completa">
-                            <div className="buttons">
-                                <a className={this.state.clinicTab=='doctors'?'green':'cyan'}
-                                   onClick={this.state.clinicTab!=='doctors'?this.clinicTabClick.bind(null, 'doctors'):''}>Médicos</a>
-                                <a
-                                    className={this.state.clinicTab=='reviews'?'green':'cyan'}
-                                    onClick={this.state.clinicTab!=='reviews'?this.clinicTabClick.bind(null, 'reviews'):''}>Avaliações</a>
-                                <a
-                                    className='red'
-                                    onClick={this.state.clinicTab!=='promos'?this.clinicTabClick.bind(null, 'promos'):''}>Ações</a>
-                            </div>
-                        </div>
-
-
-                        {this.state.clinicTab == 'doctors' ?
-                            <ClinicDoctorsList {...this.props}/> : this.state.clinicTab == 'reviews' ?
-                            <ReviewsList data={this.props.clinic.reviews}/> :
-                            <PromoList data={this.state.promos.resultList}/>}
-                        <hr />
-                        <SimilarClinicsList clinic={this.props.clinic}/>
-
-                    </div>
-                    <SideBar {...this.props}/>
-                </div>
-                <Footer />
-            </div>*/
         );
     }
 });

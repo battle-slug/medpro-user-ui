@@ -15,7 +15,7 @@ var ClinicMakeAppointment = React.createClass({
     render: function () {
       return (
         <button type="button" className="btn btn--center btn--small">
-          <Link to={`/clinics/${this.props.data.clinic_id}`} style={{textDecoration: 'none', color: 'white'}}>Marcar consulta</Link>
+          <Link to={`/clinics/${this.props.data.clinic_id}`}>Marcar consulta</Link>
         </button>
       );
     }
@@ -79,7 +79,7 @@ var Clinic = React.createClass({
 									<div className="map">
 										<iframe
                     src= {"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-                    width="540" height="450" style={{border: 0}} allowFullScreen></iframe>
+                    width="540" height="450" allowFullScreen></iframe>
 									</div>
 								</div>
 
@@ -91,7 +91,7 @@ var Clinic = React.createClass({
               {this.props.ind ? null : <ClinicMakeAppointment data={this.props.data}/>}
 						</div>
             {this.props.ind === 'isClinicPage' ?
-              <div style={{ width: '100%' }}>
+              <div className="doctor__wrapper">
                 <section className="doctor__section">
                   <ul className="doctor__tabs">
                     <li className={this.props.clinicTab === 'doctors' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
@@ -121,70 +121,6 @@ var Clinic = React.createClass({
                 <SimilarClinicsList data={this.props.data}/>
               </div> : null}
 					</article>
-
-          /*{this.props.clinicTab == 'doctors' ?
-            <ClinicDoctorsList {...this.props}/> : this.props.clinicTab == 'reviews' ?
-            <ReviewsList data={this.props.clinic.reviews}/> :
-            <PromoList data={this.props.promosResultList}/>}*/
-
-            /*<div className="clinica">
-                <div className="photo_container">
-                    <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                      <img src={this.props.data.image ? USER_PIC_PATH + this.props.data.image : '/resources/pics/no_logo.png'}
-                           className="photo_circular"/></Link>
-                </div>
-
-                <div className="info_container">
-                    <div className="ratings">
-                        <div className="name">
-                            <Link to={`/clinics/${this.props.data.clinic_id}`}>
-                                <h1>{this.props.data.commercial_name}</h1></Link>
-                        </div>
-                        <div className="rating">
-                            <div className="title">Rating</div>
-                            <div className="value">{this.props.data.rating}</div>
-                            <div className="total">/10</div>
-                        </div>
-                        <div className="aval">
-                            <div className="title">Avaliações</div>
-                            <div className="value">{this.props.data.reviewsNumber}</div>
-                        </div>
-                    </div>
-
-                    <div className="descr">
-                        {this.props.data.description}
-                    </div>
-
-                    <div className="buttons">
-                        {this.props.ind ? null : <ClinMarcar data={this.props.data}/>}
-                        <div className="worktime">
-                            {this.props.data.schedule}
-                        </div>
-                    </div>
-
-                    <div className="list">
-                        <div className="row">
-                            <div>{this.props.data.address}</div>
-
-                            <div>
-                                <input type="checkbox" id={this.props.data.clinic_id}/><label
-                                htmlFor={this.props.data.clinic_id}>(click to show map)</label>
-
-                                <div className="map brd">
-                                    <iframe
-                                        width="520"
-                                        height="250"
-                                        frameBorder="0" style={{border:0}}
-                                        src={"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
-                                        allowFullScreen>
-                                    </iframe>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>*/
         );
     }
 });

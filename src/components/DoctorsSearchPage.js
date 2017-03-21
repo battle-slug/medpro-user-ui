@@ -21,37 +21,6 @@ var DoctorsContainer = React.createClass({
         var ind = 'isSearchPage';
 
         return (
-            /*<div id="div_especialistas">
-                <Header />
-                <SearchField history={this.context.history} index={index} handleTab={this.handleTab}
-                    {...this.props}/>
-
-                <div id="main">
-                    <div className="info">
-                        <Breadcrumbs {...this.props}/>
-
-                        <div className="note">
-                            <h1>{this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.specName}</h1>
-                            {this.props.specialityId == 'all' ? null : this.props.specialityId == undefined ? null : this.props.doctors.specialityDescription}
-                        </div>
-                        <DoctorsFilters {...this.props}/>
-                        <DoctorsList data={this.props.doctors.resultList}/>
-
-                        <div className="main-footer">
-                            <PageList entities={this.props.doctors}
-                                {...this.props}/>
-
-
-                            <div className="bottom-text">Deixe-nos os seus comentários. Eles permitem-nos tornar o nosso
-                                serviço melhor e mais conveniente para si
-                            </div>
-                        </div>
-                    </div>
-                    <SideBar {...this.props}/>
-                </div>
-                <Footer />
-            </div>*/
-
           <div className="container container--user">
             <Header/>
             <section className="main">

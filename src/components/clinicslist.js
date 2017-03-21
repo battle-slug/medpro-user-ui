@@ -10,15 +10,11 @@ var ClinicsList = React.createClass({
                 <Clinic data={clinic}>
                 </Clinic>
               </li>
-
-              /*<Clinic key={clinic.clinic_id} data={clinic}>
-              </Clinic>*/
             );
         });
 
         return (
           <ul className="doctor doctor--user">{clinicNodes}</ul>
-          /*<div> {clinicNodes} </div>*/
         );
     }
 });

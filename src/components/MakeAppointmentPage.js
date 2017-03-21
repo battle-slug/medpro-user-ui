@@ -23,59 +23,34 @@ var SimilarClinics = React.createClass({
         var selectSimilar = this.props.selectSimilar;
         var selectUseMain = this.props.selectUseMain;
         var similarNodes = this.props.data.map(function (similarSchedule) {
-            return (
-                <li className="suggestion__item"
-                    key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
-                    <input type="radio" name="offer-clinics"
-                           id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
-                           onClick={selectSimilar.bind(null, similarSchedule)}/>
-                    <label
-                        htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
-                        <a href="#" className="suggestion__clinic"
-                           target="_blank">{similarSchedule.clinic.commercial_name}</a>
-                        <a href="#" className="suggestion__doctor"
-                           target="_blank">{similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName}</a>
-                    </label>
+          return (
+            <li className="suggestion__item"
+                key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
+                <input type="radio" name="offer-clinics"
+                       id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
+                       onClick={selectSimilar.bind(null, similarSchedule)}/>
+                <label
+                    htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
+                    <a href="#" className="suggestion__clinic"
+                       target="_blank">{similarSchedule.clinic.commercial_name}</a>
+                    <a href="#" className="suggestion__doctor"
+                       target="_blank">{similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName}</a>
+                </label>
 
-                    <div className="suggestion__info">
-                        <span
-                            className="suggestion__date">{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</span>
-                    </div>
-                </li>
-
-                /*<div className="row"
-                 key={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>
-                 <div><input type="radio" name="clinica"
-                 id={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}
-                 onClick={selectSimilar.bind(null, similarSchedule)}/><label
-                 htmlFor={similarSchedule.clinic.id.clinic_id + '_' + similarSchedule.clinic.id.doctor_id}>{similarSchedule.clinic.commercial_name}
-                 -
-                 {similarSchedule.specialityName} -
-                 {similarSchedule.doctor.firstName} {similarSchedule.doctor.lastName},
-                 price: {similarSchedule.clinic.price.toFixed(2) + ' €'}</label></div>
-                 <div>{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</div>
-                 </div>*/
-            );
+                <div className="suggestion__info">
+                    <span
+                        className="suggestion__date">{moment.utc(similarSchedule.freeDate).format("dddd, MMMM Do YYYY, hh:mm")}</span>
+                </div>
+            </li>
+          );
         });
         return (
-            <section className="suggestion">
-                <div className="suggestion__title">MEDPro oferece consulta vasia em outras
-                    clínicas
-                </div>
-                <ul className="suggestion__block">
-                    {similarNodes}
-                </ul>
-            </section>
-
-            /*<div className="clinica-container">
-             <div className="row">
-             <div><input type="radio" name="clinica"
-             id='useMain' defaultChecked onClick={selectUseMain}/><label
-             htmlFor='useMain'>Choose another date and time for current doctor</label></div>
-             <div></div>
-             </div>
-             {similarNodes}
-             </div>*/
+          <section className="suggestion">
+            <div className="suggestion__title">MEDPro oferece consulta vasia em outras clínicas</div>
+            <ul className="suggestion__block">
+              {similarNodes}
+            </ul>
+          </section>
         )
     }
 });

@@ -83,7 +83,7 @@ var SimilarClinic = React.createClass({
 									<input type="checkbox" id="show-clinic-map-11" className="show-input show-input--map"/>
 									<label htmlFor="show-clinic-map-11" className="show-label show-label--map"></label>
 									<div className="map">
-										<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="540" height="450"  style={{border: '0'}} allowFullScreen></iframe>
+										<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="540" height="450" allowFullScreen></iframe>
 									</div>
 								</div>
 								<div className="doctor__contacts-item">
@@ -96,15 +96,6 @@ var SimilarClinic = React.createClass({
 							</button>
 						</div>
 					</li>
-
-          /*<div>
-              <div><Link to={`/clinics/${this.props.data.clinic_id}`}><img
-                  className="photo_circular photo_small"
-                  src={'/resources/pics/' + this.props.data.image + '.png'}/></Link></div>
-              <div><Link
-                  to={`/clinics/${this.props.data.clinic_id}`}
-                  className="name">{this.props.data.commercial_name}</Link></div>
-          </div>*/
         )
     }
 });

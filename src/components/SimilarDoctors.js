@@ -39,11 +39,6 @@ var SimilarDoctorsList = React.createClass({
             {doctorNodes}
           </ul>
         </section>
-
-        /*<div className="similars brd-cyan-top">
-            <div>Especialistas parecidos:</div>
-            {doctorNodes}
-        </div>*/
       );
     }
 });

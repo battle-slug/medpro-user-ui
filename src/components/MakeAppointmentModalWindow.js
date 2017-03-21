@@ -20,23 +20,6 @@ var MakeAppointmentModalWindow = React.createClass({
           		<p id="success-text" className="alert__text">Please check your email for appointment confirmation. You will be redirected to main page shortly.</p>
           	</div>
           </div>
-
-            /*<div id="div_success" className="brd">
-                <div className="header">
-                    <div className="comment"></div>
-                    <div className="title">Scheduling successful</div>
-                    <div className="logo-container"><a href="/" className="logo"></a></div>
-                </div>
-
-                <div>
-                    <div className="messages">
-                        <label>Please check your email for appointment confirmation. You will be redirected to main page shortly.</label>
-                    </div>
-                    <div className="messages">
-                        <label></label>
-                    </div>
-                </div>
-            </div>*/
         );
     }
 });

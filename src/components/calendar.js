@@ -181,16 +181,6 @@ var Calendar = React.createClass({
 var DayNames = React.createClass({
     render: function () {
         return (
-          /*<div className='week'>
-              <div className='day sandybrown'>{moment.weekdaysShort()[1]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[2]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[3]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[4]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[5]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[6]}</div>
-              <div className='day sandybrown'>{moment.weekdaysShort()[0]}</div>
-          </div>*/
-
           <div className='calendar-week'>
             <div className='calendar-week__day'>{moment.weekdaysShort()[1]}</div>
             <div className='calendar-week__day'>{moment.weekdaysShort()[2]}</div>
@@ -212,42 +202,27 @@ var Times = React.createClass({
         var handleBusy = this.props.selectBusyHours;
         var selected = this.props.selected;
         var hourNodes = this.props.hours.map(function (hour) {
-            return (
-                /*hour.busy ? <div key={hour.text} className='time bred' onClick={handleBusy.bind(null, hour)}>{hour.text}</div> :
-                    <div key={hour.text}
-                         className={'time' + (hour.start===selected? ' greenyellow':'')}
-                         onClick={handleClick.bind(null, hour)}>{hour.text}</div>*/
-
-              hour.busy ?
-              <div key={hour.text}
-                   className='calendar-times__time'
-                   onClick={handleBusy.bind(null, hour)}>
-                <div className='status busy'></div>
-                <div className='period'>{hour.text}</div>
-              </div> :
-              <div key={hour.text}
+          return (
+            hour.busy ?
+            <div key={hour.text}
                  className='calendar-times__time'
-                 onClick={handleClick.bind(null, hour)}>
-                <div className={hour.start === selected ? 'status chosen' : 'status'}></div>
-                <div className='period'>{hour.text}</div>
-              </div>
-            );
+                 onClick={handleBusy.bind(null, hour)}>
+              <div className='status busy'></div>
+              <div className='period'>{hour.text}</div>
+            </div> :
+            <div key={hour.text}
+               className='calendar-times__time'
+               onClick={handleClick.bind(null, hour)}>
+              <div className={hour.start === selected ? 'status chosen' : 'status'}></div>
+              <div className='period'>{hour.text}</div>
+            </div>
+          );
         });
 
         return (
-          /*<div className='times'>
-                <span className='title'>Horário</span>
-
-                <div className='times-container'>
-                    <div className='row'>
-                        {hourNodes}
-                    </div>
-                </div>
-            </div>*/
-
-            <div className='calendar-times'>
-              {hourNodes}
-            </div>
+          <div className='calendar-times'>
+            {hourNodes}
+          </div>
         );
     }
 });
@@ -316,9 +291,6 @@ var Week = React.createClass({
             {days}
           </div>
         );
-        /*<div className='week' key={days[0].toString()}>
-          {days}
-        </div>*/
     }
 });
 

@@ -25,23 +25,6 @@ var RegistrationModalWindow = React.createClass({
           		</a>
           	</div>
           </div>
-
-            /*<div id="div_success" className="brd">
-                <div className="header">
-                    <div className="comment"></div>
-                    <div className="title">Registration successful</div>
-                    <div className="logo-container"><a href="/" className="logo"></a></div>
-                </div>
-
-                <div>
-                    <div className="messages">
-                        <label>Please check your email for account activation. You will be redirected to login page shortly.</label>
-                    </div>
-                    <div className="messages">
-                        <label></label>
-                    </div>
-                </div>
-            </div>*/
         );
     }
 });

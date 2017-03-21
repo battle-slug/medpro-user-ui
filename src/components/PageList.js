@@ -337,59 +337,19 @@ function Pagination(searchType, specialityId, regionId, currentPage, maxPage, pa
 
 var PageList = React.createClass({
     render: function () {
-        /*console.log('PageList ', this.props.location.data.pathname)*/
-        var data = Pagination(this.props.searchType, this.props.specialityId, this.props.regionId, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.data.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
-        var pageNodes = data.map(function (page) {
-            return (
-                <Page key={page.pageValue + page.pageText} data={page}>
-                </Page>
-            );
-        });
-
+      /*console.log('PageList ', this.props.location.data.pathname)*/
+      var data = Pagination(this.props.searchType, this.props.specialityId, this.props.regionId, this.props.entities.currentPage, this.props.entities.maxPage, this.props.location.data.pathname, this.props.kids, this.props.home, this.props.network, this.props.orderBy);
+      var pageNodes = data.map(function (page) {
         return (
-          /*<div className='pagination'>
-            {pageNodes}
-          </div>*/
+          <Page key={page.pageValue + page.pageText} data={page}>
+          </Page>
+        );
+      });
 
-          <ul className='page-nav'>
-            {pageNodes}
-          </ul>
-
-          /*<ul className='page-nav'>
-						<li className='page-nav__switch-page page-nav__switch-page--prev'>
-							<a>Página anterior</a>
-						</li>
-						<li className='page-nav__item'>
-							<a>1</a>
-						</li>
-						<li className='page-nav__item page-nav__item--skip'>
-							<span>...</span>
-						</li>
-						<li className='page-nav__item'>
-							<a>6</a>
-						</li>
-						<li className='page-nav__item page-nav__item--active'>
-							<a>7</a>
-						</li>
-						<li className='page-nav__item'>
-							<a>8</a>
-						</li>
-						<li className='page-nav__item'>
-							<a>9</a>
-						</li>
-						<li className='page-nav__item'>
-							<a>10</a>
-						</li>
-						<li className='page-nav__item page-nav__item--skip'>
-							<span>...</span>
-						</li>
-						<li className='page-nav__item'>
-							<a>12</a>
-						</li>
-						<li className='page-nav__switch-page page-nav__switch-page--next'>
-							<a>Página seguinte</a>
-						</li>
-					</ul>*/
+      return (
+        <ul className='page-nav'>
+          {pageNodes}
+        </ul>
       );
     }
 });

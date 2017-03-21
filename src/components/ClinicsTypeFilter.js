@@ -49,20 +49,6 @@ var ClinicsTypeFilter = React.createClass({
 							<label htmlFor="networktrue">Clínicas de rede</label>
 						</li>
 					</ul>
-
-            /*<div className="checks">
-                <input type="radio" name="myRadioInput" value="all" id="networkall" onChange={this.handleChange}/><label
-                htmlFor="networkall"
-                >all</label>
-                <input type="radio" name="myRadioInput" id="networkfalse" value="false"
-                       onChange={this.handleChange}/><label htmlFor="networkfalse"
-                >Clínicas
-                publicas</label>
-                <input type="radio" name="myRadioInput" id="networktrue" value="true"
-                       onChange={this.handleChange}/><label htmlFor="networktrue"
-                >Clínicas
-                de rede</label>
-            </div>*/
         );
     }
 });

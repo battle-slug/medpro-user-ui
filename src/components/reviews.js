@@ -50,24 +50,6 @@ var Review = React.createClass({
 							</div>
 						</section>
 					</li>
-
-            /*<div>
-                <div>
-                    <div>{this.props.data.authorName}</div>
-                    <div>
-                        <div>{this.props.data.score}</div>
-                        <div className={"rating"+this.props.data.score*2}>
-                            <div className="rating-static"></div>
-                            Score
-                        </div>
-                    </div>
-
-                </div>
-                <div>
-                    {this.props.data.reviewText}
-                </div>
-            </div>*/
-
         );
     }
 });
