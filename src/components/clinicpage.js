@@ -43,7 +43,7 @@ var ClinicContainer = React.createClass({
     },
 
     handleTab: function () {
-        this.props.dispatch(searchTypeCreator('doctors'))
+        this.props.dispatch(searchTypeCreator('doctors'));
         var url = formUrl('/search/doctors', [
             {
                 name: 'speciality',
@@ -74,7 +74,7 @@ var ClinicContainer = React.createClass({
     },
 
     clinicTabClick: function (value) {
-        this.setState({clinicTab: value})
+        this.setState({clinicTab: value});
         if (value === 'promos') {
             this.loadPromosFromServer(this.props.clinic, this.state.specId);
         }

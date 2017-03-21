@@ -115,7 +115,7 @@ var Clinic = React.createClass({
                   </ul>
                   {this.props.clinicTab == 'doctors' ?
                     <ClinicDoctorsList {...this.props} dispatch = {this.props.dispatch}/> : this.props.clinicTab === 'reviews' ?
-                    <ReviewsList data={this.props.clinic.reviews}/> :
+                    <ReviewsList data={this.props.data.reviews}/> :
                     <PromoList data={this.props.promosResultList}/>}
                 </section>
                 <SimilarClinicsList data={this.props.data}/>
