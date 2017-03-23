@@ -117,7 +117,7 @@ ReactDOM.render(
             <Route path="/doctors/:doctor_id" component={DoctorPage}/>
             <Route path="/schedule" component={MakeAppointmentPage}/>
             <Route path="/scheduling_successful" component={MakeAppointmentModalWindow}/>
-            <Route path="/promos" component={Promos}/>
+            <Route path="/search/promos" component={Promos}/>
             <Route path="/register" component={RegisterClinicPage}/>
             <Route path="/registration_successful" component={RegistrationModalWindow}/>
         </Router>

@@ -166,7 +166,7 @@ var ClinicDoctorsList = React.createClass({
     },
 
     updateSpecValue (newValue) {
-        this.loadDoctorsFromServer(this.props.data, newValue)
+        this.loadDoctorsFromServer(this.props.data, newValue);
         this.setState({
             specId: newValue
         });

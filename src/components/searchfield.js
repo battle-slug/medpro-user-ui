@@ -59,9 +59,9 @@ var Tabs = React.createClass({
             {
                 name: 'orderBy',
                 value: this.props.orderBy == 'price' ? 'rating' : this.props.orderBy
-            },
-        ])
-        this.props.dispatch(searchTypeCreator('clinics'))
+            }
+        ]);
+        this.props.dispatch(searchTypeCreator('clinics'));
         this.props.history.pushState(null, url)
     },
 
@@ -170,7 +170,7 @@ var SearchField = React.createClass({
             ])
             this.props.history.pushState(null, url)
         } else {
-            var url = formUrl('/promos', [
+            var url = formUrl('/search/promos', [
                 {
                     name: 'speciality',
                     value: tempValue
@@ -248,14 +248,14 @@ var SearchField = React.createClass({
             ])
             this.props.history.pushState(null, url)
         } else {
-            var url = formUrl('/promos', [
+            var url = formUrl('/search/promos', [
                 {
                     name: 'speciality',
-                    value: tempValue
+                    value: this.props.specialityId
                 },
                 {
                     name: 'region',
-                    value: this.props.regionId
+                    value: tempValue
                 },
                 {
                     name: 'page',
@@ -390,4 +390,4 @@ var SearchField = React.createClass({
     }
 });
 
-module.exports = SearchField
+module.exports = SearchField;

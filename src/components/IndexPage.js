@@ -16,7 +16,7 @@ var IndexContainer = React.createClass({
           <div className="container container--user">
             <Header/>
             <section className="main">
-              <Link to="/promos" className="promo-btn">Promoções</Link>
+              <Link to="/search/promos" className="promo-btn">Promoções</Link>
               <h1 className="index-header">
                 <div className="index-header__item">
                   Encontre o seu médico ou clínica preferida

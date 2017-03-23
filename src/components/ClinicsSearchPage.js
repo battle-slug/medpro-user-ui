@@ -23,7 +23,7 @@ var ClinicsContainer = React.createClass({
           <div className="container container--user">
             <Header/>
             <section className="main">
-              <Link to="/promos" className="promo-btn">Promoções</Link>
+              <Link to="/search/promos" className="promo-btn">Promoções</Link>
 
               <SearchField history={this.context.history}
                            index={index}

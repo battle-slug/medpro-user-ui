@@ -110,6 +110,10 @@ export function fetch(location) {
         loadResultsFromServer(url, clinDispatcher);
         searchTypeDispatcher('clinics')
     }
+    else if (location.pathname.indexOf("search/promos") > -1) {
+        loadResultsFromServer(url, promosDispatcher);
+        searchTypeDispatcher('promos')
+    }
     else if (location.pathname.indexOf("/doctors/") == 0) {
         loadResultsFromServer(url, docIndDispatcher);
         searchTypeDispatcher('doctors')
@@ -118,12 +122,12 @@ export function fetch(location) {
         loadResultsFromServer(url, clinIndDispatcher);
         searchTypeDispatcher('clinics')
     }
-    else if (location.pathname.indexOf("/schedule/") == 0) {
-        loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), docIndDispatcher)
-    }
-    else if (location.pathname.indexOf("/promos") == 0) {
+    else if (location.pathname.indexOf("/promos/") == 0) {
         loadResultsFromServer(url, promosDispatcher);
         searchTypeDispatcher('promos')
+    }
+    else if (location.pathname.indexOf("/schedule/") == 0) {
+        loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), docIndDispatcher)
     }
 
 }
