@@ -28,7 +28,7 @@ var ClinicContainer = React.createClass({
     },
 
     loadPromosFromServer: function (clinic, specId) {
-        var newurl = '/api/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
+        var newurl = '/api/search/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
         $.ajax({
             url: newurl,
             dataType: 'json',
@@ -112,7 +112,7 @@ var ClinicContainer = React.createClass({
           <div className="container container--user">
             <Header />
             <section className="main">
-              <Link to="/promos" className="promo-btn">Promoções</Link>
+              <Link to="/search/promos" className="promo-btn">Promoções</Link>
               <SearchField history={this.context.history}
                            index={index}
                            {...this.props}/>

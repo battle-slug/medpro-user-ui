@@ -7,7 +7,7 @@ var PromoList = React.createClass({
     render: function () {
         var promoNodes = this.props.data.map(function (promo) {
             return (
-                <Promo key={promo.promo_id} data={promo}>
+                <Promo key={promo.id} data={promo}>
                 </Promo>
             );
         });
@@ -31,14 +31,13 @@ var Promo = React.createClass({
                 <Link to={`/clinics/${this.props.data.clinic_id}`}>{this.props.data.name}</Link>
               </h2>
 							<div className="promotion__specs">
-								<span>Urologia</span>,
-								<span>Andrologia</span>
+								<span>{this.props.data.specialitiesInString}</span>
 							</div>
 						</div>
 	          <div className="promotion__block">
 	            <div className="promotion__valid">
 	              <span className="promotion__valid-text">valido até</span>
-	              <span className="promotion__valid-text promotion__valid-text--date">{validity.day()}</span>
+	              <span className="promotion__valid-text promotion__valid-text--date">{validity.date()}</span>
 								<span className="promotion__valid-text">{validity.format("MMMM YYYY")}</span>
 	            </div>
 							<div className="promotion__banner">

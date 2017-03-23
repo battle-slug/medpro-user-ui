@@ -91,7 +91,7 @@ var Spec = React.createClass({
         return (
           <li onClick={this.handleClick}
               className='side-filters__item'>
-            <Link to={this.props.searchType==='promos'?`/promos`:`/search/${this.props.searchType}`}
+            <Link to={`/search/${this.props.searchType}`}
                   query={query}
                   className='side-filters__link'>
                   {this.props.data.label}

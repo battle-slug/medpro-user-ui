@@ -42,14 +42,6 @@ var PromosContainer = React.createClass({
         							<span className="filters__number">{this.props.promos.totalFound}</span>
         							<span className="filters__value">promoções</span>
         						</div>
-        						<div className="filters__sort">
-        							<span className="filters__label">Ordenar por:</span>
-        							<a href="#" className="filters__sort-item filters__sort-item--active">Especialidade</a>
-        							<a href="#" className="filters__sort-item">Data</a>
-        						</div>
-        						<div className="filters__search">
-                      <Select/>
-        						</div>
         					</div>
 
                   <PromoList data={this.props.promos.resultList}/>
