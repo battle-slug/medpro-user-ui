@@ -458,7 +458,7 @@ var RegisterContainer = React.createClass({
                 <h1 className="form__title">Registração do clínica</h1>
 
                 <div className="form__login-help-block">
-                    <a to="/login">I already have an account</a>
+                    <a href="/login">I already have an account</a>
                 </div>
                 <fieldset>
                     <legend className="form__header">General information</legend>

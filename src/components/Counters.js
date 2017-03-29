@@ -1,4 +1,5 @@
 var React = require('react');
+var Link = require('react-router').Link;
 
 var Counters = React.createClass({
 
@@ -26,26 +27,26 @@ var Counters = React.createClass({
 
 
     render: function () {
-        return (
-          <ul className="counter">
-            <li className="counter__item">
-              <div className="counter__number">{this.state.data.quantityOfAppointments}</div>
-              <a className="counter__value">Marcações hoje</a>
-            </li>
-            <li className="counter__item">
-              <div className="counter__number">{this.state.data.quantityOfClinics}</div>
-              <a className="counter__value">Clínicas</a>
-            </li>
-            <li className="counter__item">
-              <div className="counter__number">{this.state.data.quantityOfDoctors}</div>
-              <a className="counter__value">Especialistas</a>
-            </li>
-            <li className="counter__item">
-              <div className="counter__number">{this.state.data.quantityOfReviews}</div>
-              <a className="counter__value">Avaliações</a>
-            </li>
-          </ul>
-        );
+      return (
+        <ul className="counter">
+          <li className="counter__item">
+            <div className="counter__number">{this.state.data.quantityOfClinics}</div>
+            <a href="/search/clinics/" className="counter__value counter__value--link">Clínicas</a>
+          </li>
+          <li className="counter__item">
+            <div className="counter__number">{this.state.data.quantityOfDoctors}</div>
+            <a href="/search/doctors/" className="counter__value counter__value--link">Especialistas</a>
+          </li>
+          <li className="counter__item">
+            <div className="counter__number">{this.state.data.quantityOfReviews}</div>
+            <span className="counter__value">Avaliações</span>
+          </li>
+          <li className="counter__item">
+            <div className="counter__number">{this.state.data.quantityOfAppointments}</div>
+            <span className="counter__value">Marcações hoje</span>
+          </li>
+        </ul>
+      );
     }
 });
 
