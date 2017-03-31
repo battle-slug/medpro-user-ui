@@ -3,7 +3,6 @@ var Link = require('react-router').Link;
 
 var Header = React.createClass({
   render: function () {
-    var isRegisterPage = true;
     return (
       <header className="page-header">
         <Link to="/" className="logo"></Link>
@@ -11,7 +10,7 @@ var Header = React.createClass({
           <i className="fa fa-lock" aria-hidden="true"></i>
           <span>Login for clinics</span>
         </a>
-        {isRegisterPage ? null : <Link to="/search/promos" className="promo-btn">Promoções</Link>}
+        {this.props.ind === 'isRegisterPage' ? null : <Link to="/search/promos" className="promo-btn">Promoções</Link>}
       </header>
     );
   }
