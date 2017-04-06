@@ -37,7 +37,7 @@ var ClinicsContainer = React.createClass({
         					</h1>
 
                   <ClinicsFilters {...this.props}/>
-                  <ClinicsList data={this.props.clinics.resultList}/>
+                  <ClinicsList clinicsList={this.props.clinics.resultList} {...this.props}/>
                   <PageList entities={this.props.clinics}
                             {...this.props}/>
 

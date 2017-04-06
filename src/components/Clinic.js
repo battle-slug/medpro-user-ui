@@ -42,6 +42,7 @@ var IsPhotoUploadedInTheList = React.createClass({
 });
 
 var Clinic = React.createClass({
+
     render: function () {
         return (
           <article className="doctor__item">

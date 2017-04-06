@@ -70,23 +70,23 @@ var Tabs = React.createClass({
         <ul className="select__tabs">
           {this.props.searchType === 'doctors' ?
           <li className="select__tabs-item select__tabs-item--active">
-            <a className="select__tabs-link" href="#">
+            <a className="select__tabs-link">
               <span className="select__tabs-link-text">Médicos</span>
             </a>
           </li> :
           <li className="select__tabs-item" onClick={this.handleDoctorTab}>
-            <a className="select__tabs-link" href="#">
+            <a className="select__tabs-link">
               <span className="select__tabs-link-text">Médicos</span>
             </a>
           </li>}
           {this.props.searchType === 'clinics' ?
           <li className="select__tabs-item select__tabs-item--active">
-            <a className="select__tabs-link" href="#">
+            <a className="select__tabs-link">
               <span className="select__tabs-link-text">Clínicas</span>
             </a>
           </li> :
           <li className="select__tabs-item" onClick={this.handleClinicTab}>
-            <a className="select__tabs-link" href="#">
+            <a className="select__tabs-link">
               <span className="select__tabs-link-text">Clínicas</span>
             </a>
           </li>}
