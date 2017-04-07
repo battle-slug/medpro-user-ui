@@ -35,7 +35,7 @@ var DoctorContainer = React.createClass({
                   <Breadcrumbs ind={ind} {...this.props}/>
                   <PageHeader ind={ind} {...this.props}/>
                   <div className="main__content-additional">
-        						{this.props.doctor.specialitiesInString}
+        						{this.props.doctor==undefined?'':this.props.doctor.specialitiesInString}
         					</div>
                   <section className="doctor doctor--user doctor--doctor-page">
                     <Doctor ind={ind} data={this.props.doctor}/>

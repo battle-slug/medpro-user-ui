@@ -4,14 +4,11 @@ import Clinic from './Clinic.js'
 
 var ClinicsList = React.createClass({
   render: function () {
-    var clinicNodes = this.props.data.map(function (clinic) {
-        return (
+    var clinicNodes = this.props.clinicsList.map(clinic =>
           <li key={clinic.clinic_id}>
-            <Clinic data={clinic}>
+            <Clinic data={clinic} {...this.props}>
             </Clinic>
-          </li>
-        );
-    });
+          </li>);
 
     return (
       <ul className="doctor doctor--user">{clinicNodes}</ul>
