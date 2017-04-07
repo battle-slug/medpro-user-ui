@@ -8,12 +8,6 @@ var Footer = React.createClass({
           <Link to="/" className="logo"></Link>
           <ul className="page-footer__block">
             <li className="page-footer__item">
-              <Link to="/register" className="page-footer__link">Registar clinica</Link>
-            </li>
-            <li className="page-footer__item">
-              <a href="/login" className="page-footer__link">Login</a>
-            </li>
-            <li className="page-footer__item">
               <a href="/about" className="page-footer__link">Sobre nós</a>
             </li>
             <li className="page-footer__item">

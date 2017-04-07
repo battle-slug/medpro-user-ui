@@ -43,7 +43,7 @@ var Breadcrumbs = React.createClass({
                 value: this.props.orderBy
             },
         ]);
-        /*console.log("this.props.ind = ", this.props.ind)*/
+        console.log("this.props.ind = ", this.props.ind)
         return (
           <nav className="breadcrumbs">
 						<ul className="breadcrumbs__list">

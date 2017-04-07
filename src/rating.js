@@ -4,7 +4,6 @@
   var form = document.querySelector('#form-user-rating');
   var formItems =  document.querySelectorAll('input, textarea');
   var spinner = document.querySelector('#spinner');
-  // var sendButton = document.querySelector('#btn');
   var alertPopup = document.querySelectorAll('.alert');
   var closeWindowButton = document.querySelector('.alert .btn--center');
   var closeWindowCross = document.querySelector('.alert__close');
@@ -52,9 +51,9 @@
     if(name === 'success') {
       closeWindowButton.style.display = 'none'; //We don't add class .invisible, cause it can't overwrite another styles
       closeWindowCross.style.display = 'none';
-    };
-
-    closeAlert(name);
+    } else {
+      closeAlert(name);
+    }
   };
 
   var closeAlert = function(name) {
@@ -108,19 +107,18 @@
       },
       type: 'POST',
       data: JSON.stringify(getFormData()),
-      // data: JSON.stringify(getFormData()),
       cache: false,
       processData: false,
       contentType: false,
       success: function (data) {
         hideSpinner();
-        showMessage('success', 'Success', 'Your comment was received');
+        showMessage('success', 'Success',
+        'Your comment was received. You will be redirected in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>');
+        redirectMain(5000);
       }.bind(this),
       error: function (xhr, status, err) {
         hideSpinner();
-        showMessage('fail', 'Error', 'Your comment could not be sent');
-        // showMessage('success', 'Success', 'You will be redirected in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>');
-        // redirectMain(5000);
+        showMessage('fail', 'Error', 'Your comment could not be sent for some mysterious reason');
       }.bind(this)
     });
   };
