@@ -43,7 +43,8 @@ var Breadcrumbs = React.createClass({
                 value: this.props.orderBy
             },
         ]);
-        console.log("this.props.ind = ", this.props.ind)
+        // console.log('this.props.ind = ', this.props.ind);
+        // console.log('this.props.searchType is', this.props.searchType);
         return (
           <nav className="breadcrumbs">
 						<ul className="breadcrumbs__list">
@@ -51,13 +52,21 @@ var Breadcrumbs = React.createClass({
 								<Link to="/" className="breadcrumbs__link">Home</Link>
 							</li>
 							<li className="breadcrumbs__item">
-								<Link to={`/search/${this.props.searchType}`}
+              {this.props.specialityId === 'all' && this.props.ind === 'isSearchPage' ?
+                <span className="breadcrumbs__link">
+                  {this.props.searchType == 'doctors' ? 'Médicos' :
+                  this.props.searchType == 'clinics' ? 'Clínicas' : 'Promoções'}
+                </span> :
+                <Link to={`/search/${this.props.searchType}`}
                       query={query}
                       onClick={this.handleClick}
-                      className="breadcrumbs__link">{this.props.searchType == 'doctors' ? 'Medicos' : 'Clinicas'}
+                      className="breadcrumbs__link">{this.props.searchType == 'doctors' ? 'Médicos' :
+                      this.props.searchType == 'clinics' ? 'Clínicas' : 'Promoções'}
                 </Link>
-							</li>
-              {this.props.ind === 'isDoctorPage' || this.props.ind === 'isClinicPage' ? null :
+              }
+              </li>
+              {this.props.ind === 'isDoctorPage' || this.props.ind === 'isClinicPage'
+              || this.props.specialityId === 'all' ? null :
                 <li className="breadcrumbs__item">
                   <Link to={`/search/${this.props.searchType}`}
                         query={{speciality: this.props.specialityId}}

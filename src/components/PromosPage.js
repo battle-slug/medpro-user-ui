@@ -31,7 +31,7 @@ var PromosContainer = React.createClass({
               <section className="main__content">
 
                 <section className="main__content-block">
-                  <Breadcrumbs ind={ind}/>
+                  <Breadcrumbs ind={ind} {...this.props}/>
 
         					<h1 className="main__content-header">
         						<span>Promoções</span>
