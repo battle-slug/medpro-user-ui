@@ -5,9 +5,9 @@ import SpecialityList from './SpecialityList.js'
 
 var DiscountsList = React.createClass({
     render: function () {
-      var discountsNodes = this.props.data.map(function (promo) {
+      var discountsNodes = this.props.data.map(function (discount) {
         return (
-          <Discount key={promo.id} data={promo}>
+          <Discount key={discount.id} data={discount}>
           </Discount>
         );
       });
