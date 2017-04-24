@@ -5,7 +5,7 @@ var connect = require('react-redux').connect;
 
 import Doctor from './Doctor.js'
 import ReviewsList from './Reviews.js'
-import PromoList from './Promos.js'
+import DiscountsList from './DiscountsList.js'
 import SimilarClinicsList from './SimilarClinics.js'
 import SpecialityList from './SpecialityList.js'
 import {USER_PIC_PATH} from './env_variables.js'
@@ -107,8 +107,8 @@ var Clinic = React.createClass({
                         <span className="doctor__tabs-link-text">Avaliações</span>
                       </a>
                     </li>
-                    <li className={this.props.clinicTab === 'promos' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
-                        onClick={this.props.clinicTab !== 'promos' ? this.props.clinicTabClick.bind(null, 'promos') : ''}>
+                    <li className={this.props.clinicTab === 'discounts' ? 'doctor__tabs-item doctor__tabs-item--active' : 'doctor__tabs-item'}
+                        onClick={this.props.clinicTab !== 'discounts' ? this.props.clinicTabClick.bind(null, 'discounts') : ''}>
                       <a href="#discounts" className="doctor__tabs-link">
                         <span className="doctor__tabs-link-text">Promoções</span>
                       </a>
@@ -117,7 +117,7 @@ var Clinic = React.createClass({
                   {this.props.clinicTab == 'doctors' ?
                     <ClinicDoctorsList {...this.props} dispatch = {this.props.dispatch}/> : this.props.clinicTab === 'reviews' ?
                     <ReviewsList data={this.props.data.reviews}/> :
-                    <PromoList data={this.props.promosResultList}/>}
+                    <DiscountsList data={this.props.discountsResultList}/>}
                 </section>
                 <SimilarClinicsList data={this.props.data}/>
               </div> : null}

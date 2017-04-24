@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 var Link = require('react-router').Link;
-import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCreator, searchTypeCreator, setPromosCreator} from './actions.js'
+import {locationCreator, currentSpecIdCreator, currentRegIdCreator, specNameCreator, searchTypeCreator, setDiscountsCreator} from './actions.js'
 import {formQuery, formUrl} from './utils.js'
 
 var Tabs = React.createClass({
@@ -170,7 +170,7 @@ var SearchField = React.createClass({
             ])
             this.props.history.pushState(null, url)
         } else {
-            var url = formUrl('/search/promos', [
+            var url = formUrl('/search/discounts', [
                 {
                     name: 'speciality',
                     value: tempValue
@@ -248,7 +248,7 @@ var SearchField = React.createClass({
             ])
             this.props.history.pushState(null, url)
         } else {
-            var url = formUrl('/search/promos', [
+            var url = formUrl('/search/discounts', [
                 {
                     name: 'speciality',
                     value: this.props.specialityId
@@ -279,8 +279,8 @@ var SearchField = React.createClass({
         }
     },
 
-    handlePromos: function () {
-        this.props.dispatch(searchTypeCreator('promos'))
+    handleDiscounts: function () {
+        this.props.dispatch(searchTypeCreator('discounts'))
     },
 
 

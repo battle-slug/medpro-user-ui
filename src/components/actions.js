@@ -118,9 +118,9 @@ export function specNameCreator(specName) {
     }
 };
 
-export function setPromosCreator(promos) {
+export function setDiscountsCreator(discounts) {
     return {
-        type: 'PROMOS',
-        data: promos
+        type: 'DISCOUNTS',
+        data: discounts
     }
 };

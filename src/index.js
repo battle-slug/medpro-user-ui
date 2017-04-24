@@ -17,7 +17,7 @@ import ClinicPage from './components/ClinicPage.js'
 import DoctorPage from './components/DoctorPage.js'
 import Clinics from './components/ClinicsSearchPage.js'
 import Doctors from './components/DoctorsSearchPage.js'
-import Promos from './components/PromosPage.js'
+import Discounts from './components/DiscountsSearchPage.js'
 import RegisterClinicPage from './components/RegisterClinicPage.js'
 import RegistrationModalWindow from './components/RegistrationModalWindow.js'
 import MakeAppointmentModalWindow from './components/MakeAppointmentModalWindow.js'
@@ -53,7 +53,7 @@ var initialState = {
         specialityDescription: 0,
         resultList: []
     },
-    promos: {
+    discounts: {
         totalFound: 0,
         currentPage: 0,
         maxPage: 0,
@@ -117,7 +117,7 @@ ReactDOM.render(
             <Route path="/doctors/:doctor_id" component={DoctorPage}/>
             <Route path="/schedule" component={MakeAppointmentPage}/>
             <Route path="/scheduling_successful" component={MakeAppointmentModalWindow}/>
-            <Route path="/search/promos" component={Promos}/>
+            <Route path="/search/discounts" component={Discounts}/>
             <Route path="/register" component={RegisterClinicPage}/>
             <Route path="/registration_successful" component={RegistrationModalWindow}/>
         </Router>

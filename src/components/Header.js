@@ -10,7 +10,7 @@ var Header = React.createClass({
           <i className="fa fa-lock" aria-hidden="true"></i>
           <span>Login for clinics</span>
         </a>
-        {this.props.ind === 'isRegisterPage' ? null : <Link to="/search/promos" className="promo-btn">Promoções</Link>}
+        {this.props.ind === 'isRegisterPage' ? null : <Link to="/search/discounts" className="promo-btn">Promoções</Link>}
       </header>
     );
   }

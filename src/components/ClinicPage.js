@@ -23,18 +23,18 @@ var ClinicContainer = React.createClass({
           searchable: true,
           doctors: [],
           data: [],
-          promos: {resultList: []}
+          discounts: {resultList: []}
       })
     },
 
-    loadPromosFromServer: function (clinic, specId) {
-        var newurl = '/api/search/promos/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
+    loadDiscountsFromServer: function (clinic, specId) {
+        var newurl = '/api/search/discounts/?clinic=' + clinic.clinic_id + '&speciality=' + specId;
         $.ajax({
             url: newurl,
             dataType: 'json',
             cache: false,
             success: (function (data) {
-                this.setState({promos: data})
+                this.setState({discounts: data})
             }).bind(this),
             error: (function (xhr, status, err) {
                 console.error("Error in loadResultsFromServer, url is ", newurl, status, err.toString());
@@ -75,8 +75,8 @@ var ClinicContainer = React.createClass({
 
     clinicTabClick: function (value) {
         this.setState({clinicTab: value});
-        if (value === 'promos') {
-            this.loadPromosFromServer(this.props.clinic, this.state.specId);
+        if (value === 'discounts') {
+            this.loadDiscountsFromServer(this.props.clinic, this.state.specId);
         }
     },
 
@@ -127,7 +127,7 @@ var ClinicContainer = React.createClass({
                     <Clinic ind={ind} data={this.props.clinic}
                                       clindocs={this.props.clindocs}
                                       clinicTab={this.state.clinicTab}
-                                      promosResultList={this.state.promos.resultList}
+                                      discountsResultList={this.state.discounts.resultList}
                                       clinicTabClick={this.clinicTabClick}
                                       dispatch = {this.props.dispatch}
                                       optionsSpec={this.props.optionsSpec}/>

@@ -1,5 +1,5 @@
-import {regDispatcher, docDispatcher, specDispatcher, clinDispatcher, docIndDispatcher, clinIndDispatcher, locationDispatcher, promosDispatcher, searchTypeDispatcher} from './dispatchers.js'
-import {currentRegIdCreator, setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, orderByCreator, setClinDocsCreator, searchTypeCreator, setPromosCreator} from './actions.js'
+import {regDispatcher, docDispatcher, specDispatcher, clinDispatcher, docIndDispatcher, clinIndDispatcher, locationDispatcher, discountsDispatcher, searchTypeDispatcher} from './dispatchers.js'
+import {currentRegIdCreator, setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, orderByCreator, setClinDocsCreator, searchTypeCreator, setDiscountsCreator} from './actions.js'
 export function formQuery(parameters) {
     var query = {};
     for (var i = 0; i < parameters.length; i++) {
@@ -110,9 +110,9 @@ export function fetch(location) {
         loadResultsFromServer(url, clinDispatcher);
         searchTypeDispatcher('clinics')
     }
-    else if (location.pathname.indexOf("search/promos") > -1) {
-        loadResultsFromServer(url, promosDispatcher);
-        searchTypeDispatcher('promos')
+    else if (location.pathname.indexOf("search/discounts") > -1) {
+        loadResultsFromServer(url, discountsDispatcher);
+        searchTypeDispatcher('discounts')
     }
     else if (location.pathname.indexOf("/doctors/") == 0) {
         loadResultsFromServer(url, docIndDispatcher);
@@ -122,9 +122,9 @@ export function fetch(location) {
         loadResultsFromServer(url, clinIndDispatcher);
         searchTypeDispatcher('clinics')
     }
-    else if (location.pathname.indexOf("/promos/") == 0) {
-        loadResultsFromServer(url, promosDispatcher);
-        searchTypeDispatcher('promos')
+    else if (location.pathname.indexOf("/discounts/") == 0) {
+        loadResultsFromServer(url, discountsDispatcher);
+        searchTypeDispatcher('discounts')
     }
     else if (location.pathname.indexOf("/schedule/") == 0) {
         loadResultsFromServer("/api/doctors/" + location.pathname.substring(10, location.pathname.length), docIndDispatcher)
