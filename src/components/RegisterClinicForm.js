@@ -1,12 +1,14 @@
 var React = require('react');
 var Select = require('react-select');
 var connect = require('react-redux').connect;
+var Recaptcha = require('react-recaptcha');
+
 var Link = require('react-router').Link;
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var DOMPurify = require('dompurify');
 require('moment/locale/pt');
-import {USER_PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH, RECAPTCHA_KEY} from './env_variables.js'
 
 import {setClinicsList} from './actions.js'
 
@@ -387,7 +389,6 @@ var RegisterContainer = React.createClass({
             value, type);
     },
 
-
     prepareForSaving: function (data) {
 
 
@@ -450,6 +451,15 @@ var RegisterContainer = React.createClass({
                 }
             }.bind(this)
         });
+    },
+
+    verifyRecaptchaCallback: function (response) {
+        this.setField('recaptchaResponse', false, response, 'user');
+        console.log(response);
+    },
+
+    onloadRecaptchaCallback: function () {
+        console.log('REcaptcha rendered');
     },
 
     render: function () {
@@ -612,12 +622,19 @@ var RegisterContainer = React.createClass({
                     </div>
 
                 </fieldset>
-                <div className="captcha" ref="recaptchaTarget"></div>
+                <div className="captcha" ref="recaptchaTarget">
+                    <Recaptcha
+                        sitekey={RECAPTCHA_KEY}
+                        render="explicit"
+                        onloadCallback={this.onloadRecaptchaCallback}
+                        verifyCallback={this.verifyRecaptchaCallback}
+                        />
+                </div>
                 <div className="form__item form__item--terms-checkbox">
                     <input type="checkbox" id="terms" name="terms-agree"
                            onChange={this.onChangeAgree}/>
                     <label htmlFor="terms">
-                        <span>Li e aceito os <a href="">termos e condições</a> do MedPRO</span>
+                        <span>Li e aceito os <a href="/terms.html">termos e condições</a> do MedPRO</span>
                     </label>
                 </div>
                 {this.state.agreed ?
