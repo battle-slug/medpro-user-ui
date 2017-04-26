@@ -20,7 +20,7 @@ var DiscountsContainer = React.createClass({
   render: function () {
     var index = false;
     var ind = 'isSearchPage';
-    console.log(this.props.discounts);
+    // console.log(this.props.discounts);
     // console.log(this.props.discounts.totalFound);
     return (
       <div className="container container--user">
