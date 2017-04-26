@@ -11,7 +11,7 @@ var Footer = React.createClass({
     				</li>
     				<li className="page-footer__item">
     					<i className="fa fa-phone" aria-hidden="true"></i>
-    					<span>(351) 934 087560, 10:00-19:00 em dias de semana</span>
+    					<span>(111) 111 1111, 10:00-19:00 em dias de semana</span>
     				</li>
     				<li className="page-footer__item">
     					<a className="page-footer__link" href="mailto:ceo@medpro.pt">
@@ -25,16 +25,16 @@ var Footer = React.createClass({
     			</ul>
     			<ul className="page-footer__block">
     				<li className="page-footer__item">
-    					<a className="page-footer__link" href="about.html">Sobre nos</a>
+    					<a className="page-footer__link" href="/about.html">Sobre nos</a>
     				</li>
     				<li className="page-footer__item">
-    					<a className="page-footer__link" href="faq.html">FAQ</a>
+    					<a className="page-footer__link" href="/faq.html">FAQ</a>
     				</li>
     				<li className="page-footer__item">
-    					<a className="page-footer__link" href="terms.html">Termos e condições</a>
+    					<a className="page-footer__link" href="/terms.html">Termos e condições</a>
     				</li>
     				<li className="page-footer__item">
-    					<a className="page-footer__link" href="prices.html">Programma dos parceiros</a>
+    					<a className="page-footer__link" href="/prices.html">Programma dos parceiros</a>
     				</li>
     			</ul>
     			<ul className="page-footer__block page-footer__block--social">

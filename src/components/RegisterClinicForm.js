@@ -1,12 +1,14 @@
 var React = require('react');
 var Select = require('react-select');
 var connect = require('react-redux').connect;
+var Recaptcha = require('react-recaptcha');
+
 var Link = require('react-router').Link;
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var DOMPurify = require('dompurify');
 require('moment/locale/pt');
-import {USER_PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH, RECAPTCHA_KEY} from './env_variables.js'
 
 import {setClinicsList} from './actions.js'
 
@@ -27,6 +29,25 @@ var RegisterContainer = React.createClass({
             specialities: JSON.parse(JSON.stringify(this.props.optionsSpec)),
             regions: JSON.parse(JSON.stringify(this.props.optionsReg)), agreed: false
         })
+    },
+
+    // this.state.specialities might not be ready by the time when this component is rendered, and
+    // won't be
+    // set in getInitialState() method.
+    // That means we need to try set it during next props update if it wasn't already done.
+    // We need to protectively do the same with this.state.regions as it uses the same mechanism
+    // and hence is prone to the same error.
+    componentWillReceiveProps(nextProps) {
+        if (typeof this.state.specialities === 'undefined' || this.state.specialities.length == 0) {
+            this.setState({
+                specialities: JSON.parse(JSON.stringify(nextProps.optionsSpec))
+            })
+        }
+        if (typeof this.state.regions === 'undefined' || this.state.regions.length == 0) {
+            this.setState({
+                regions: JSON.parse(JSON.stringify(nextProps.optionsReg))
+            })
+        }
     },
 
     componentDidMount: function () {
@@ -387,7 +408,6 @@ var RegisterContainer = React.createClass({
             value, type);
     },
 
-
     prepareForSaving: function (data) {
 
 
@@ -450,6 +470,15 @@ var RegisterContainer = React.createClass({
                 }
             }.bind(this)
         });
+    },
+
+    verifyRecaptchaCallback: function (response) {
+        this.setField('recaptchaResponse', false, response, 'user');
+        console.log(response);
+    },
+
+    onloadRecaptchaCallback: function () {
+        console.log('REcaptcha rendered');
     },
 
     render: function () {
@@ -612,12 +641,19 @@ var RegisterContainer = React.createClass({
                     </div>
 
                 </fieldset>
-                <div className="captcha" ref="recaptchaTarget"></div>
+                <div className="captcha" ref="recaptchaTarget">
+                    <Recaptcha
+                        sitekey={RECAPTCHA_KEY}
+                        render="explicit"
+                        onloadCallback={this.onloadRecaptchaCallback}
+                        verifyCallback={this.verifyRecaptchaCallback}
+                        />
+                </div>
                 <div className="form__item form__item--terms-checkbox">
                     <input type="checkbox" id="terms" name="terms-agree"
                            onChange={this.onChangeAgree}/>
                     <label htmlFor="terms">
-                        <span>Li e aceito os <a href="">termos e condições</a> do MedPRO</span>
+                        <span>Li e aceito os <a href="/terms.html">termos e condições</a> do MedPRO</span>
                     </label>
                 </div>
                 {this.state.agreed ?
