@@ -31,6 +31,25 @@ var RegisterContainer = React.createClass({
         })
     },
 
+    // this.state.specialities might not be ready by the time when this component is rendered, and
+    // won't be
+    // set in getInitialState() method.
+    // That means we need to try set it during next props update if it wasn't already done.
+    // We need to protectively do the same with this.state.regions as it uses the same mechanism
+    // and hence is prone to the same error.
+    componentWillReceiveProps(nextProps) {
+        if (typeof this.state.specialities === 'undefined' || this.state.specialities.length == 0) {
+            this.setState({
+                specialities: JSON.parse(JSON.stringify(nextProps.optionsSpec))
+            })
+        }
+        if (typeof this.state.regions === 'undefined' || this.state.regions.length == 0) {
+            this.setState({
+                regions: JSON.parse(JSON.stringify(nextProps.optionsReg))
+            })
+        }
+    },
+
     componentDidMount: function () {
         this.loadInsuranceCompaniesFromServer();
     },
