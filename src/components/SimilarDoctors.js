@@ -1,6 +1,8 @@
 var React = require('react');
 var Link = require('react-router').Link;
 
+import {USER_PIC_PATH} from './env_variables.js'
+
 var SimilarDoctorsList = React.createClass({
     getInitialState: function () {
         return {data: []};
@@ -50,7 +52,7 @@ var SimilarDoctor = React.createClass({
 						<div className="doctor__image">
 
 							<Link to={`/doctors/${this.props.data.doctor_id}`}>
-								<img src={'/resources/pics/' + this.props.data.image + '.png'} alt="Doctor's name" width="115" height="115"/>
+								<img src={USER_PIC_PATH + this.props.data.image + '.png'} alt="Doctor's name" width="115" height="115"/>
 							</Link>
 						</div>
 						<div className="doctor__block">

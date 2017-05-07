@@ -2,6 +2,7 @@ var React = require('react');
 var moment = require('moment');
 var Link = require('react-router').Link;
 import SpecialityList from './SpecialityList.js'
+import {USER_PIC_PATH} from './env_variables.js'
 
 var DiscountsList = React.createClass({
     render: function () {
@@ -40,7 +41,7 @@ var Discount = React.createClass({
           </div>
 					<div className="promotion__banner">
             <Link to={`/clinics/${this.props.data.clinic_id}`}>
-              <img src={'/resources/pics/banners/' + this.props.data.image + '.png'} width="520" height="150" alt="Write your alternative text here"/>
+              <img src={USER_PIC_PATH + this.props.data.image + '.png'} width="520" height="150" alt="Write your alternative text here"/>
             </Link>
           </div>
         </div>
