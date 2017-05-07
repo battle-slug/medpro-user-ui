@@ -63,12 +63,12 @@ var SimilarClinic = React.createClass({
 						<div className="rating">
 							<div className="rating__block">
 								<span className="rating__name">Rating</span>
-								<span className="rating__value">3</span>
+								<span className="rating__value">{this.props.data.rating}</span>
 								<span className="rating__overall">5</span>
 							</div>
 							<div className="rating__block">
 								<span className="rating__name">Avaliações</span>
-								<span className="rating__value">8</span>
+								<span className="rating__value">{this.props.data.reviewsNumber}</span>
 							</div>
 						</div>
 					</div>
@@ -76,7 +76,7 @@ var SimilarClinic = React.createClass({
 					<div className="doctor__contacts">
 						<div className="doctor__contacts-item">
 							<span className="doctor__contacts-title">Address</span>
-							<span className="doctor__contacts-data">Braga, Aparecao, Avenida General Norton de Matos, 13-2º</span>
+							<span className="doctor__contacts-data">{this.props.data.address}</span>
 							<input type="checkbox" id={'show-clinic-map-' + this.props.data.clinic_id} className="show-input show-input--map"/>
 							<label htmlFor={'show-clinic-map-' + this.props.data.clinic_id} className="show-label show-label--map"></label>
 							<div className="map">
@@ -85,7 +85,7 @@ var SimilarClinic = React.createClass({
 						</div>
 						<div className="doctor__contacts-item">
 							<span className="doctor__contacts-title">Horario</span>
-							<span className="doctor__contacts-data">9.00 — 19.00</span>
+							<span className="doctor__contacts-data">{this.props.data.schedule}</span>
 						</div>
 					</div>
 					<button type="button" className="btn btn--center btn--small">
