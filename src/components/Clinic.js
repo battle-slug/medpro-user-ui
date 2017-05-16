@@ -8,7 +8,7 @@ import ReviewsList from './Reviews.js'
 import DiscountsList from './DiscountsList.js'
 import SimilarClinicsList from './SimilarClinics.js'
 import SpecialityList from './SpecialityList.js'
-import {USER_PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH, GOOGLE_MAPS_API_KEY} from './env_variables.js'
 import {setClinDocsCreator, searchTypeCreator} from './actions.js'
 
 var ClinicMakeAppointment = React.createClass({
@@ -79,7 +79,7 @@ var Clinic = React.createClass({
 									<label htmlFor={this.props.data.clinic_id} className="show-label show-label--map"></label>
 									<div className="map">
 										<iframe
-                    src= {"https://www.google.com/maps/embed/v1/place?key=AIzaSyDZfQSO6WYiBPXi2ouQ6cmzu7JY8P95hQM&q="+encodeURIComponent(this.props.data.address)}
+                    src= {"https://www.google.com/maps/embed/v1/place?q="+encodeURIComponent(this.props.data.address)+"&key="+GOOGLE_MAPS_API_KEY}
                     width="540" height="450" allowFullScreen></iframe>
 									</div>
 								</div>

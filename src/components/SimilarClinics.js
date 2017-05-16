@@ -1,7 +1,7 @@
 var React = require('react');
 var Link = require('react-router').Link;
 
-import {USER_PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH, GOOGLE_MAPS_API_KEY} from './env_variables.js'
 
 var SimilarClinicsList = React.createClass({
     getInitialState: function () {
@@ -80,7 +80,7 @@ var SimilarClinic = React.createClass({
 							<input type="checkbox" id={'show-clinic-map-' + this.props.data.clinic_id} className="show-input show-input--map"/>
 							<label htmlFor={'show-clinic-map-' + this.props.data.clinic_id} className="show-label show-label--map"></label>
 							<div className="map">
-								<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.682368318698!2d-8.426259134568996!3d41.55447412924915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x149baa3c84b215c9!2sCardiobraga!5e0!3m2!1sru!2sru!4v1480618663622" width="540" height="450" allowFullScreen></iframe>
+								<iframe  src= {"https://www.google.com/maps/embed/v1/place?q="+encodeURIComponent(this.props.data.address)+"&key="+GOOGLE_MAPS_API_KEY} width="540" height="450" allowFullScreen></iframe>
 							</div>
 						</div>
 						<div className="doctor__contacts-item">
