@@ -112,11 +112,11 @@ var SearchField = React.createClass({
 
     updateSpecValue (newValue) {
 
-        var tempValue = newValue == "" ? 'all' : newValue
+        var tempValue = newValue == "" ? 'all' : newValue;
 
-        var specName = this.getSpecName(tempValue)
-        this.props.dispatch(currentSpecIdCreator(tempValue))
-        this.props.dispatch(specNameCreator(specName))
+        var specName = this.getSpecName(tempValue);
+        this.props.dispatch(currentSpecIdCreator(tempValue));
+        this.props.dispatch(specNameCreator(specName));
         if (this.props.searchType == 'clinics') {
             var url = formUrl('/search/clinics', [
                 {
@@ -138,9 +138,8 @@ var SearchField = React.createClass({
                 {
                     name: 'orderBy',
                     value: this.props.orderBy
-                },
-            ])
-            this.props.history.pushState(null, url)
+                }
+            ]);
         } else if (this.props.searchType == 'doctors') {
             var url = formUrl('/search/doctors', [
                 {
@@ -166,9 +165,8 @@ var SearchField = React.createClass({
                 {
                     name: 'orderBy',
                     value: this.props.orderBy
-                },
-            ])
-            this.props.history.pushState(null, url)
+                }
+            ]);
         } else {
             var url = formUrl('/search/discounts', [
                 {
@@ -182,19 +180,22 @@ var SearchField = React.createClass({
                 {
                     name: 'page',
                     value: 1
-                },
-            ])
-            this.props.history.pushState(null, url)
+                }
+            ]);
         }
-
+        console.log('this.props.index before condition: ', this.props.index);
+        if (!this.props.index) {
+            console.log('this.props.index inside condition: ', this.props.index);
+            this.props.history.pushState(null, url);
+        }
         this.setState({
             selectSpecValue: newValue
         });
     },
 
     updateRegValue (newValue) {
-        var tempValue = newValue == "" ? 'all' : newValue
-        this.props.dispatch(currentRegIdCreator(tempValue))
+        var tempValue = newValue == "" ? 'all' : newValue;
+        this.props.dispatch(currentRegIdCreator(tempValue));
         if (this.props.searchType == 'clinics') {
             var url = formUrl('/search/clinics', [
                 {
@@ -216,9 +217,9 @@ var SearchField = React.createClass({
                 {
                     name: 'orderBy',
                     value: this.props.orderBy
-                },
+                }
             ])
-            this.props.history.pushState(null, url)
+
         } else if (this.props.searchType == 'doctors') {
             var url = formUrl('/search/doctors', [
                 {
@@ -244,9 +245,9 @@ var SearchField = React.createClass({
                 {
                     name: 'orderBy',
                     value: this.props.orderBy
-                },
+                }
             ])
-            this.props.history.pushState(null, url)
+
         } else {
             var url = formUrl('/search/discounts', [
                 {
@@ -261,8 +262,13 @@ var SearchField = React.createClass({
                     name: 'page',
                     value: 1
                 }
-            ])
-            this.props.history.pushState(null, url)
+            ]);
+
+        }
+        console.log('this.props.index before condition: ', this.props.index);
+        if (!this.props.index) {
+            console.log('this.props.index inside condition: ', this.props.index);
+            this.props.history.pushState(null, url);
         }
         this.setState({
             selectRegValue: newValue
