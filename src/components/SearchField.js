@@ -183,9 +183,7 @@ var SearchField = React.createClass({
                 }
             ]);
         }
-        console.log('this.props.index before condition: ', this.props.index);
         if (!this.props.index) {
-            console.log('this.props.index inside condition: ', this.props.index);
             this.props.history.pushState(null, url);
         }
         this.setState({
@@ -265,9 +263,7 @@ var SearchField = React.createClass({
             ]);
 
         }
-        console.log('this.props.index before condition: ', this.props.index);
         if (!this.props.index) {
-            console.log('this.props.index inside condition: ', this.props.index);
             this.props.history.pushState(null, url);
         }
         this.setState({
