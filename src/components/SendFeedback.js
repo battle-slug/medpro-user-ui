@@ -1,11 +1,14 @@
 var React = require('react');
 var Select = require('react-select');
+var Recaptcha = require('react-recaptcha');
 import Header from './Header.js';
 import Footer from './Footer.js';
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
 
 import {Validator} from './Validator.js';
+
+import {RECAPTCHA_KEY} from './env_variables.js'
 
 var SendFeedback = React.createClass({
 
@@ -40,9 +43,12 @@ var SendFeedback = React.createClass({
 
     updateSelectedValues: function (newValue) {
         var tempEmailMessage = JSON.parse(JSON.stringify(this.state.emailMessage));
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         tempEmailMessage.subject = newValue;
+        tempWrongFields.subject = false;
         this.setState({
-            emailMessage: tempEmailMessage
+            emailMessage: tempEmailMessage,
+            wrongFields: tempWrongFields
         });
     },
 
@@ -59,6 +65,15 @@ var SendFeedback = React.createClass({
                 tempWrongFields[requiredFields[i]] = false;
             }
         }
+    },
+
+    verifyRecaptchaCallback: function (response) {
+        this.setField('recaptchaResponse', false, response);
+        console.log(response);
+    },
+
+    onloadRecaptchaCallback: function () {
+        console.log('REcaptcha rendered');
     },
 
     handleSendButtonClick: function (event) {
@@ -97,14 +112,11 @@ var SendFeedback = React.createClass({
                 console.log("xhr.responseJSON:", xhr.responseJSON, 'xhr.status', xhr.status,
                     "status:", status, "err:", err);
                 switch (xhr.status) {
-                    case 403:
-                        showMessage('fail', 'Error', ['Something wrong']);
-                        break;
                     case 422:
                         showMessage('fail', 'Error', xhr.responseJSON);
                         break;
                     default:
-                        showMessage('fail', 'Error', ['Something wrong']);
+                        showMessage('fail', 'Error', ['Try again later']);
                 }
             }.bind(this)
         });
@@ -133,14 +145,14 @@ var SendFeedback = React.createClass({
                                     Your request
                                 </legend>
 
-                                <div className="form__item">
+                                <div className={this.state.wrongFields.senderEmail?"form__item invalid-input":"form__item"}>
                                     <label htmlFor="1">Email<sup>*</sup></label>
                                     <input type="text" id="1"
                                            placeholder="For example: name@example.com"
                                            onChange={this.addFieldToInfo.bind(this, 'senderEmail')}/>
                                 </div>
 
-                                <div className="form__item">
+                                <div className={this.state.wrongFields.subject?"form__item invalid-input":"form__item"}>
                                     <label>Subject<sup>*</sup></label>
                                     <Select ref="stateSelect"
                                             options={this.state.optionsSubject}
@@ -151,11 +163,20 @@ var SendFeedback = React.createClass({
                                             placeholder="Subject"/>
                                 </div>
 
-                                <div className="form__item">
+                                <div className={this.state.wrongFields.text?"form__item invalid-input":"form__item"}>
                                     <label htmlFor="2">Message<sup>*</sup></label>
                                     <textarea id="2" placeholder="Write your text here" onChange={this.addFieldToInfo.bind(this, 'text')}></textarea>
                                 </div>
                             </fieldset>
+
+                            <div className="captcha" ref="recaptchaTarget">
+                                <Recaptcha
+                                    sitekey={RECAPTCHA_KEY}
+                                    render="explicit"
+                                    onloadCallback={this.onloadRecaptchaCallback}
+                                    verifyCallback={this.verifyRecaptchaCallback}
+                                    />
+                            </div>
 
                             <button className="btn form__btn" onClick={this.handleSendButtonClick}>
                                 <span>Send message</span>
