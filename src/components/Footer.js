@@ -25,7 +25,7 @@ var Footer = React.createClass({
                   <a className="page-footer__link" href="/faq.html">FAQ</a>
                 </li>
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/feedback.html">Feedback</a>
+                  <a className="page-footer__link" href="/sendFeedback">Feedback</a>
                 </li>
                 <li className="page-footer__item">
                   <a className="page-footer__link" href="/terms.html">Termos e condições</a>
