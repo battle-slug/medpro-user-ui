@@ -224,7 +224,7 @@ var MakeAppointmentContainer = React.createClass({
         tempData.startTime = startTime;
         tempData.endTime = endTime;
         tempData[fieldName] = value;
-        /*console.log('onChangeSelect', '|' + value + '|', fieldName);*/
+        console.log('onChangeSelect', '|' + value + '|', fieldName);
         if ((value === undefined || value === null || value === '' || value.length === 0)
             && !exceptedFromValidation[fieldName]) {
 
@@ -237,11 +237,14 @@ var MakeAppointmentContainer = React.createClass({
 
         }
         else {
-            /*console.log('onChangeSelect value not empty');*/
+            console.log('onChangeSelect scheduleFields', tempData);
             tempWrongFields[fieldName] = false;
             this.setState({
                 wrongFields: tempWrongFields, scheduleFields: tempData
             });
+            if (fieldName === 'clinicId') {
+                this.getInsuranceCompanies(value);
+            }
         }
 
     },
@@ -454,10 +457,7 @@ var MakeAppointmentContainer = React.createClass({
                 <section className="main">
                     <form className="form form--make-appointment">
                         <h1 className="form__title">Marcar consulta</h1>
-                        <a className="cancel">
-                            <i className="fa fa-close" aria-hidden="true"></i>
-                            <span>Fechar forma e acabar mudanças</span>
-                        </a>
+
                         <fieldset>
                             <legend className="form__header">
                                 <span>Identificação&nbsp;<span className="form__header--lower">pessoal e contactos</span></span>
@@ -551,19 +551,19 @@ var MakeAppointmentContainer = React.createClass({
                             </div>
 
                             <div
-                                className={this.state.wrongFields.clinicId ? "form__item invalid-input" : "form__item"}>
+                                className={this.state.wrongFields.clinic_id ? "form__item invalid-input" : "form__item"}>
                                 <label>Clinica</label>
                                 <Select ref="stateSelect"
                                         options={this.state.clinicsSelect}
-                                        value={this.state.clinic_id}
-                                        onChange={this.updateClinicValue}
+                                        value={this.state.scheduleFields.clinicId}
+                                        onChange={this.onChangeSelect.bind(this, 'clinicId')}
                                         searchable={this.state.searchable}
-                                        clearable={this.state.clearable}
+                                        clearable={false}
                                         placeholder="Choose clinic to see schedule"/>
                             </div>
 
-                            <div
-                                className={this.state.wrongFields.insuranceCompanyId ? "form__item invalid-input" : "form__item"}>
+                            {this.state.optionsIns == undefined || this.state.optionsIns.length
+                            == 0 ? null : <div className="form__item">
                                 <label htmlFor="8">Seguro / Subsistema</label>
                                 <Select ref="stateSelect"
                                         options={this.state.optionsIns}
@@ -571,7 +571,7 @@ var MakeAppointmentContainer = React.createClass({
                                         onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
                                         searchable={this.state.searchable}
                                         placeholder="Choose your insurance company"/>
-                            </div>
+                            </div>}
 
                             <div className="form__item">
                                 <span className="form__label">Preço por consulta</span>
@@ -590,7 +590,7 @@ var MakeAppointmentContainer = React.createClass({
                             <Calendar selectDate={this.selectDate}
                                       loadSimilars={this.loadSimilars}
                                       doctor_id={this.props.doctor.doctor_id}
-                                      clinic_id={this.state.clinic_id}
+                                      clinic_id={this.state.scheduleFields.clinicId}
                                       selected={moment.utc().startOf("day")}/>
 
                             <SimilarClinics selectSimilar={this.selectSimilar}
