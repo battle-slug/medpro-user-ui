@@ -14,8 +14,9 @@ var SendFeedback = React.createClass({
 
     getInitialState: function () {
         return ({
-            optionsSubject: [{"value": 'Error on the site', "label": 'Error on the site'},
-                {"value": 'Business proposal', "label": 'Business proposal'}],
+            optionsSubject: [{"value": 'Erro na página', "label": 'Erro na página'},
+                {"value": 'Proposta de negócios', "label": 'Proposta de negócios'},
+                {"value": 'Pergunta', "label": 'Pergunta'}],
             emailMessage: {},
             wrongFields:{}
         })
@@ -90,7 +91,7 @@ var SendFeedback = React.createClass({
         if (errors.length > 0) {
             showMessage('fail', 'Error', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Erro, por favor verifique a data inserida"]
             });
             return;
         }
@@ -113,10 +114,10 @@ var SendFeedback = React.createClass({
                     "status:", status, "err:", err);
                 switch (xhr.status) {
                     case 422:
-                        showMessage('fail', 'Error', xhr.responseJSON);
+                        showMessage('fail', 'Erro', ['Erro, por favor verifique a data inserida']);
                         break;
                     default:
-                        showMessage('fail', 'Error', ['Try again later']);
+                        showMessage('fail', 'Erro', ['Por favor tente mais tarde']);
                 }
             }.bind(this)
         });
@@ -133,27 +134,26 @@ var SendFeedback = React.createClass({
                     </section>
                     <section className="main__content main__content--feedback additional-page">
                         <p className="additional-page__text">
-                            Before contacting us, please see the <a href="/faq.html"
+                            Antes de entrar em contato connosco, veja por favor em <a href="/faq.html"
                                                                     className="additional-page__feedback-link">section
-                            of the most frequent questions</a>, where you may find the necessary
-                            explanations.
+                            para perguntas mais frequentes </a>, onde encontrará as diversas explicações.
                         </p>
 
                         <form className="form">
                             <fieldset>
                                 <legend className="form__header">
-                                    Your request
+                                    O seu pedido
                                 </legend>
 
                                 <div className={this.state.wrongFields.senderEmail?"form__item invalid-input":"form__item"}>
                                     <label htmlFor="1">Email<sup>*</sup></label>
                                     <input type="text" id="1"
-                                           placeholder="For example: name@example.com"
+                                           placeholder="Exemplo: name@example.com"
                                            onChange={this.addFieldToInfo.bind(this, 'senderEmail')}/>
                                 </div>
 
                                 <div className={this.state.wrongFields.subject?"form__item invalid-input":"form__item"}>
-                                    <label>Subject<sup>*</sup></label>
+                                    <label>Assunto<sup>*</sup></label>
                                     <Select ref="stateSelect"
                                             options={this.state.optionsSubject}
                                             value={this.state.emailMessage.subject}
@@ -164,8 +164,8 @@ var SendFeedback = React.createClass({
                                 </div>
 
                                 <div className={this.state.wrongFields.text?"form__item invalid-input":"form__item"}>
-                                    <label htmlFor="2">Message<sup>*</sup></label>
-                                    <textarea id="2" placeholder="Write your text here" onChange={this.addFieldToInfo.bind(this, 'text')}></textarea>
+                                    <label htmlFor="2">Mensagem<sup>*</sup></label>
+                                    <textarea id="2" placeholder="" onChange={this.addFieldToInfo.bind(this, 'text')}></textarea>
                                 </div>
                             </fieldset>
 
@@ -179,7 +179,7 @@ var SendFeedback = React.createClass({
                             </div>
 
                             <button className="btn form__btn" onClick={this.handleSendButtonClick}>
-                                <span>Send message</span>
+                                <span>Enviar mensagem</span>
                             </button>
                         </form>
                     </section>
