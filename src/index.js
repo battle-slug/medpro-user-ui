@@ -21,6 +21,8 @@ import Discounts from './components/DiscountsSearchPage.js'
 import RegisterClinicPage from './components/RegisterClinicPage.js'
 import RegistrationModalWindow from './components/RegistrationModalWindow.js'
 import MakeAppointmentModalWindow from './components/MakeAppointmentModalWindow.js'
+import SendFeedback from './components/SendFeedback.js'
+import SendFeedbackModalWindow from './components/SendFeedbackModalWindow.js'
 import {fetch, loadRegionsFromServer, loadSpecialitiesFromServer} from './components/utils.js'
 import {regDispatcher, specDispatcher} from './components/dispatchers.js'
 
@@ -120,6 +122,8 @@ ReactDOM.render(
             <Route path="/search/discounts" component={Discounts}/>
             <Route path="/register" component={RegisterClinicPage}/>
             <Route path="/registration_successful" component={RegistrationModalWindow}/>
+            <Route path="/feedback" component={SendFeedback}/>
+            <Route path="/sendFeedback_successful" component={SendFeedbackModalWindow}/>
         </Router>
     </Provider>,
     document.getElementById("react_target")

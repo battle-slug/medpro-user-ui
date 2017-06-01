@@ -8,7 +8,21 @@ export const Validator = {
             return EMAIL_ERROR;
         }
         return undefined;
-    }, nif: function (value) {
+    },
+
+    senderEmail: function (value) {
+        return this.email(value);
+    },
+
+    subject: function (value) {
+        return this.notEmptyString(value)?'Subject'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    text: function (value) {
+        return this.notEmptyString(value)?'Text'+NOT_EMPTY_TEMPLATE:false;
+    },
+
+    nif: function (value) {
         if (!value || !/^[0-9]{9,9}$/.test(value)) {
             return NIF_ERROR;
         }

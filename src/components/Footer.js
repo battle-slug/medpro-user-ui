@@ -19,19 +19,19 @@ var Footer = React.createClass({
             </ul>
             <ul className="page-footer__block">
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/about.html">Sobre nos</a>
+                  <a className="page-footer__link" href="/about">Sobre nos</a>
                 </li>
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/faq.html">FAQ</a>
+                  <a className="page-footer__link" href="/faq">FAQ</a>
                 </li>
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/feedback.html">Feedback</a>
+                  <a className="page-footer__link" href="/feedback">Feedback</a>
                 </li>
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/terms.html">Termos e condições</a>
+                  <a className="page-footer__link" href="/terms">Termos e condições</a>
                 </li>
                 <li className="page-footer__item">
-                  <a className="page-footer__link" href="/prices.html">Programma dos
+                  <a className="page-footer__link" href="/prices">Programma dos
                         parceiros</a>
                 </li>
             </ul>
