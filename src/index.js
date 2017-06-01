@@ -122,7 +122,7 @@ ReactDOM.render(
             <Route path="/search/discounts" component={Discounts}/>
             <Route path="/register" component={RegisterClinicPage}/>
             <Route path="/registration_successful" component={RegistrationModalWindow}/>
-            <Route path="/sendFeedback" component={SendFeedback}/>
+            <Route path="/feedback" component={SendFeedback}/>
             <Route path="/sendFeedback_successful" component={SendFeedbackModalWindow}/>
         </Router>
     </Provider>,
