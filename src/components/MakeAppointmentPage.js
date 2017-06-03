@@ -10,13 +10,11 @@ import Calendar from './Calendar.js'
 import Footer from './Footer.js'
 import SpecialityList from './SpecialityList.js'
 import {mapStateToProps} from './mapstatetoprops.js'
-
 import {USER_PIC_PATH} from './env_variables.js'
-
-import {hideMessage, showMessage, showSpinner, hideSpinner} from './utils.js';
-
+import {hideMessage, showMessage, showSpinner, hideSpinner, charactersLeft} from './utils.js';
 import {Validator} from './Validator.js';
 import {SANITIZING_ERROR, DOCTOR_NOT_SELECTED_ERROR, CLINIC_NOT_SELECTED_ERROR, TIME_NOT_SELECTED_ERROR} from './ValidationErrors.js';
+import {TEXTAREA_MAX_VALUE} from './env_variables.js';
 
 var SimilarClinics = React.createClass({
     render: function () {
@@ -66,8 +64,10 @@ var MakeAppointmentContainer = React.createClass({
         return ({
             searchable: false, clearable: false, clinic: {}, firstConsultation: true,
             similarSchedules: [], specName: this.props.specName, doctor: this.props.doctor,
-            wrongFields: {patient: {}}, scheduleFields: {
-                doctorId: this.props.doctor.doctor_id, patient: {}
+            wrongFields: {patient: {}},
+            scheduleFields: {
+                doctorId: this.props.doctor.doctor_id,
+                patient: {}
             }, agreed: false, optionsIns: []
         })
     },
@@ -283,17 +283,17 @@ var MakeAppointmentContainer = React.createClass({
     },
 
     checkAndAddField(fieldName, type, event) {
-        var value = event.target.value;
-        // Validate value with a function of which name coincides with the field name.
-        // Returns error message or undefined. If field name contains 'password',
-        // should be validated separately.
-        var validationResult = Validator[fieldName](value);
-        // Sanitize value. No html tags allowed. If the value contains html tags,
-        // the result will differ. If the value is safe, the same value will be returned.
-        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
-        var prohibitedTagsError = sanitizedValue !== value ? SANITIZING_ERROR : false;
-        this.setField(fieldName, prohibitedTagsError ? prohibitedTagsError : validationResult,
-            value, type);
+      var value = event.target.value;
+      // Validate value with a function of which name coincides with the field name.
+      // Returns error message or undefined. If field name contains 'password',
+      // should be validated separately.
+      var validationResult = Validator[fieldName](value);
+      // Sanitize value. No html tags allowed. If the value contains html tags,
+      // the result will differ. If the value is safe, the same value will be returned.
+      var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+      var prohibitedTagsError = sanitizedValue !== value ? SANITIZING_ERROR : false;
+      this.setField(fieldName, prohibitedTagsError ? prohibitedTagsError : validationResult,
+          value, type);
     },
 
     validateAllPatientFieldsBeforeSaving: function (errors, tempWrongFields) {
@@ -449,8 +449,6 @@ var MakeAppointmentContainer = React.createClass({
     },
 
     render: function () {
-        /*console.log('this.state', this.state);*/
-        console.log('insurance company', this.state.scheduleFields.insuranceCompanyId);
         return (
             <div className="container container--user">
                 <Header/>
@@ -575,16 +573,23 @@ var MakeAppointmentContainer = React.createClass({
 
                             <div className="form__item">
                                 <span className="form__label">Preço por consulta</span>
-        						<span className="form__value">{this.state.clinic.price
+        						            <span className="form__value">{this.state.clinic.price
                                 == undefined ? null :
                                 this.state.clinic.price.toFixed(2) + ' €'}</span>
                             </div>
 
                             <div
-                                className={this.state.wrongFields.comments ? "form__item invalid-input" : "form__item"}>
+                                className={this.state.wrongFields.comments ? "form__item form__item--textarea invalid-input" : "form__item form__item--textarea"}>
+                                <div className="form__counter">
+                                  <span className="form__characters">{charactersLeft(this.state.scheduleFields.comments)}</span>
+                                  <span>characters left</span>
+                                </div>
                                 <label htmlFor="comment">Obcervações</label>
-        						<textarea id="comment" placeholder="Write your comment here"
-                                          onChange={this.checkAndAddField.bind(null, 'comments', null)}></textarea>
+        						            <textarea id="comment"
+                                          placeholder="Write your comment here"
+                                          onChange={this.checkAndAddField.bind(null, 'comments', null)}
+                                          maxLength={TEXTAREA_MAX_VALUE}>
+                                </textarea>
                             </div>
 
                             <Calendar selectDate={this.selectDate}

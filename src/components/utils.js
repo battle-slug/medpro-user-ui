@@ -1,5 +1,7 @@
 import {regDispatcher, docDispatcher, specDispatcher, clinDispatcher, docIndDispatcher, clinIndDispatcher, locationDispatcher, discountsDispatcher, searchTypeDispatcher} from './dispatchers.js'
 import {currentRegIdCreator, setRegCreator, setSpecCreator, doctorsCreator, clinicsCreator, setDocCreator, setClinCreator, locationCreator, orderByCreator, setClinDocsCreator, searchTypeCreator, setDiscountsCreator} from './actions.js'
+import {TEXTAREA_MAX_VALUE} from './env_variables.js'
+
 export function formQuery(parameters) {
     var query = {};
     for (var i = 0; i < parameters.length; i++) {
@@ -195,4 +197,15 @@ export function hideMessage(name) {
     }
     var el = document.getElementById(name+"-alert");
     el.classList.add("invisible");
+}
+
+export function charactersLeft(text) {
+  if (text != undefined) {
+    var textareaValue = TEXTAREA_MAX_VALUE - text.length;
+    if (textareaValue <= 0) {
+      return 0;
+    }
+    return textareaValue;
+  }
+  return TEXTAREA_MAX_VALUE;
 }
