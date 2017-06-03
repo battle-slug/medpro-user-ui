@@ -1,4 +1,5 @@
 var React = require('react');
+var moment = require('moment');
 
 var ReviewsList = React.createClass({
 
@@ -24,6 +25,9 @@ var ReviewsList = React.createClass({
 
 var Review = React.createClass({
     render: function () {
+
+        var created = moment(this.props.data.created).format("DD/MM/YYYY");
+
         return (
 					<li className="admin-list__line">
 
@@ -39,7 +43,7 @@ var Review = React.createClass({
 						</div>
 
 						<div className="admin-list__block">
-							<div className="admin-list__item">18/06/16</div>
+							<div className="admin-list__item">{created}</div>
 						</div>
 
 						<section className="review">
