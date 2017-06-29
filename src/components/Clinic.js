@@ -72,7 +72,7 @@ var Clinic = React.createClass({
 
 							<div className="doctor__contacts">
 								<div className="doctor__contacts-item">
-									<span className="doctor__contacts-title">Morada</span>
+									<span className="doctor__contacts-title">Endereço</span>
 									<span className="doctor__contacts-data">{this.props.data.address}</span>
 
 									<input type="checkbox" id={this.props.data.clinic_id} className="show-input show-input--map"/>

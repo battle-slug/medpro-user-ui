@@ -410,9 +410,9 @@ var MakeAppointmentContainer = React.createClass({
         this.sanitizeAppointmentFields(errors, tempWrongFields);
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             this.setState({
                 wrongFields: tempWrongFields
@@ -438,11 +438,11 @@ var MakeAppointmentContainer = React.createClass({
                     "status:", status, "err:", err);
                 switch (xhr.status) {
                     case 422:
-                        showMessage('fail', 'Error', xhr.responseJSON);
+                        showMessage('fail', 'Erro', xhr.responseJSON);
                         break;
                     default:
-                        showMessage('fail', 'Error',
-                            ['Error saving appointment', 'Please try again later']);
+                        showMessage('fail', 'Erro',
+                            ['Nomeação salvar falhou', 'Por favor, tente novamente mais tarde. Entre em contato conosco através do nosso formulário de comentários se o erro persistir.']);
                 }
             }.bind(this)
         });

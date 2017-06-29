@@ -433,9 +433,9 @@ var RegisterContainer = React.createClass({
         });
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -456,13 +456,13 @@ var RegisterContainer = React.createClass({
                 console.log("xhr.responseJSON:", xhr.responseJSON,'xhr.status',xhr.status, "status:", status, "err:", err);
                 switch (xhr.status) {
                     case 403:
-                        showMessage('fail', 'Error', ['Please login first']);
+                        showMessage('fail', 'Erro', ['Faça o login primeiro']);
                         break;
                     case 422:
-                        showMessage('fail', 'Error', xhr.responseJSON);
+                        showMessage('fail', 'Erro', xhr.responseJSON);
                         break;
                     default:
-                        showMessage('fail', 'Error',
+                        showMessage('fail', 'Erro',
                             ['Error saving clinic details', 'yeeeeeaaah']);
                 }
             }.bind(this)

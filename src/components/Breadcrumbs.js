@@ -49,7 +49,7 @@ var Breadcrumbs = React.createClass({
           <nav className="breadcrumbs">
 						<ul className="breadcrumbs__list">
 							<li className="breadcrumbs__item">
-								<Link to="/" className="breadcrumbs__link">Home</Link>
+								<Link to="/" className="breadcrumbs__link">Inicio</Link>
 							</li>
 							<li className="breadcrumbs__item">
               {this.props.specialityId === 'all' && this.props.ind === 'isSearchPage' ?

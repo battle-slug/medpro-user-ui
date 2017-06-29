@@ -15,9 +15,9 @@ var MakeAppointmentModalWindow = React.createClass({
         return (
           <div id="success-alert" className="alert">
           	<div className="alert-block alert-block--success">
-          		<h2 className="alert__title">Scheduling successful</h2>
+          		<h2 className="alert__title">O compromisso foi salvo com sucesso</h2>
           		<p id="success-header" className="alert__text alert__text--additional"></p>
-          		<p id="success-text" className="alert__text">Please check your email for appointment confirmation. You will be redirected to main page shortly.</p>
+          		<p id="success-text" className="alert__text">Verifique seu e-mail para confirmação de compromisso. Você será redirecionado para a página inicial em breve.</p>
           	</div>
           </div>
         );
