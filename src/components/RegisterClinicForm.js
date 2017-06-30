@@ -488,7 +488,7 @@ var RegisterContainer = React.createClass({
                 <a href="/login">I already have an account</a>
             </div>
             <fieldset>
-                <legend className="form__header">General information</legend>
+                <legend className="form__header">Informação geral</legend>
                 <div
                     className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                     <label htmlFor="1">Nome</label>
@@ -561,7 +561,7 @@ var RegisterContainer = React.createClass({
                             onChange={this.updateRegion}
                             searchable={true}
                             clearable={false}
-                            placeholder="enter region"/>
+                            placeholder=""/>
                 </div>
 
                 <div
@@ -573,7 +573,7 @@ var RegisterContainer = React.createClass({
                             options={this.state.specialities}
                             onChange={this.updateSelectedValues.bind(this, "specialities")}
                             searchable={true}
-                            placeholder="enter speciality"/>
+                            placeholder=""/>
 
                     {this.renderSelectedOptions("specialities",
                         this.state.clinic.clinic.specialities)}
@@ -588,7 +588,7 @@ var RegisterContainer = React.createClass({
                             options={this.state.insuranceCompanies}
                             onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
                             searchable={true}
-                            placeholder="enter insurance company"/>
+                            placeholder=""/>
 
 
                     {this.renderSelectedOptions("insuranceCompanies",
@@ -605,7 +605,7 @@ var RegisterContainer = React.createClass({
                     <label htmlFor="7">Informação</label>
                     <textarea id="7" value={this.state.clinic.clinic.description}
                               onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}
-                              placeholder="Describe the clinic"
+                              placeholder=""
                               maxLength={TEXTAREA_MAX_VALUE}/>
                 </div>
 
@@ -620,26 +620,26 @@ var RegisterContainer = React.createClass({
             </fieldset>
 
             <fieldset>
-                <legend className="form__header">Аuthorization information</legend>
+                <legend className="form__header">Informação de autorização</legend>
 
                 <div
                     className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
                     <label htmlFor="10">Email<sup>*</sup></label>
                     <input type="text"
-                           id="10" placeholder="Do something"
+                           id="10" placeholder=""
                            value={this.state.clinic.user.email}
                            onChange={this.addFieldToInfo.bind(this, 'email','user')}/>
                 </div>
                 <div
                     className={this.state.wrongFields.user.passwordNew?"form__item invalid-input":"form__item"}>
-                    <label htmlFor="13">Create password<sup>*</sup></label>
-                    <input type="password" id="13" placeholder="Do something"
+                    <label htmlFor="13">Password<sup>*</sup></label>
+                    <input type="password" id="13" placeholder=""
                            onChange={this.addFieldToInfo.bind(this, 'passwordNew','user')}/>
                 </div>
                 <div
                     className={this.state.wrongFields.user.passwordNewRepeat?"form__item invalid-input":"form__item"}>
                     <label htmlFor="14">Confirme o password<sup>*</sup></label>
-                    <input type="password" id="14" placeholder="Do something"
+                    <input type="password" id="14" placeholder=""
                            onChange={this.addFieldToInfo.bind(this, 'passwordNewRepeat','user')}/>
                 </div>
 

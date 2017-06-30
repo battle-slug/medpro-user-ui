@@ -190,7 +190,7 @@ var ClinicDoctorsList = React.createClass({
                     value={this.state.specId}
                     onChange={this.updateSpecValue}
                     searchable={this.state.searchable}
-                    placeholder="Enter speciality to find doctor"/>
+                    placeholder=""/>
             <ul className="doctor doctor--clinic-page">
               {docNodes}
             </ul>
@@ -205,7 +205,7 @@ var ClinicDoctorsList = React.createClass({
                       onChange={this.updateSpecValue}
                       valueRenderer={this.renderSpecValue}
                       searchable={this.state.searchable}
-                      placeholder="Enter speciality to find doctor"/>
+                      placeholder=""/>
             </div>
             {docNodes}
           </div>*/
