@@ -66,9 +66,10 @@ var Tabs = React.createClass({
     },
 
     render: function () {
+        console.log('search field props ', this.props);
       return (
         <ul className="select__tabs">
-          {this.props.searchType === 'doctors' ?
+          {!this.props.index && this.props.searchType === 'doctors' ?
           <li className="select__tabs-item select__tabs-item--active">
             <a className="select__tabs-link">
               <span className="select__tabs-link-text">Médicos</span>
@@ -79,7 +80,7 @@ var Tabs = React.createClass({
               <span className="select__tabs-link-text">Médicos</span>
             </a>
           </li>}
-          {this.props.searchType === 'clinics' ?
+          {!this.props.index && this.props.searchType === 'clinics' ?
           <li className="select__tabs-item select__tabs-item--active">
             <a className="select__tabs-link">
               <span className="select__tabs-link-text">Clínicas</span>

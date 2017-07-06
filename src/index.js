@@ -64,7 +64,7 @@ var initialState = {
     },
     home: 'all',
     kids: 'all',
-    searchType: "doctors",
+    searchType: '',
     orderBy: "rating",
     network: 'all',
     region: {
