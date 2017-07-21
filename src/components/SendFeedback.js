@@ -16,7 +16,7 @@ var SendFeedback = React.createClass({
         return ({
             optionsSubject: [{"value": 'Erro na página', "label": 'Erro na página'},
                 {"value": 'Proposta de negócios', "label": 'Proposta de negócios'},
-                {"value": 'Pergunta', "label": 'Pergunta'}],
+                {"value": 'Pergunta', "label": 'A sua pergunta sobre o site'}],
             emailMessage: {},
             wrongFields:{}
         })
@@ -89,7 +89,7 @@ var SendFeedback = React.createClass({
         });
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Erro, por favor verifique a data inserida"]
             });
@@ -160,12 +160,12 @@ var SendFeedback = React.createClass({
                                             onChange={this.updateSelectedValues}
                                             searchable={false}
                                             clearable={false}
-                                            placeholder="Subject"/>
+                                            placeholder="Sujeito"/>
                                 </div>
 
                                 <div className={this.state.wrongFields.text?"form__item invalid-input":"form__item"}>
                                     <label htmlFor="2">Mensagem<sup>*</sup></label>
-                                    <textarea id="2" placeholder="" onChange={this.addFieldToInfo.bind(this, 'text')}></textarea>
+                                    <textarea id="2" placeholder="Insira o texto de sua mensagem aqui" onChange={this.addFieldToInfo.bind(this, 'text')}></textarea>
                                 </div>
                             </fieldset>
 

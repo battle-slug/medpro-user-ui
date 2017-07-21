@@ -18,9 +18,9 @@ var SendFeedbackModalWindow = React.createClass({
         return (
           <div id="success-alert" className="alert">
           	<div className="alert-block alert-block--success">
-          		<h2 className="alert__title">Message sent</h2>
+          		<h2 className="alert__title">Mensagem foi enviada</h2>
           		<p id="success-header" className="alert__text alert__text--additional"></p>
-          		<p id="success-text" className="alert__text">We received your email and will reply to your email shortly</p>
+          		<p id="success-text" className="alert__text">Nos recebemos o seu e-mail e responderemos em breve</p>
           		<button id="success-alert-closeButton" className="btn btn--center" onClick={this.closeWindow}>
           			<span>Fechar</span>
           		</button>

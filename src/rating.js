@@ -112,13 +112,13 @@
       contentType: false,
       success: function (data) {
         hideSpinner();
-        showMessage('success', 'Success',
-        'Your comment was received. You will be redirected in 5 seconds. If you are not redirected automatically, then click <a href="/">here</a>');
+        showMessage('success', 'Sucesso',
+        'O seu comentário foi recebido. Você será redirecionado para a página principal em 5 segundos. Se você não for redirecionado automaticamente, então clique <a href="/">aqui</a>');
         redirectMain(5000);
       }.bind(this),
       error: function (xhr, status, err) {
         hideSpinner();
-        showMessage('fail', 'Error', 'Your comment could not be sent for some mysterious reason');
+        showMessage('fail', 'Erro', 'A sua avaliação não pode ser enviada agora, tente novamente mais tarde. Entre em contato conosco através do nosso formulário de comentários se o erro persistir.');
       }.bind(this)
     });
   };

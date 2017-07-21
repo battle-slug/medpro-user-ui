@@ -410,9 +410,9 @@ var MakeAppointmentContainer = React.createClass({
         this.sanitizeAppointmentFields(errors, tempWrongFields);
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             this.setState({
                 wrongFields: tempWrongFields
@@ -438,11 +438,11 @@ var MakeAppointmentContainer = React.createClass({
                     "status:", status, "err:", err);
                 switch (xhr.status) {
                     case 422:
-                        showMessage('fail', 'Error', xhr.responseJSON);
+                        showMessage('fail', 'Erro', xhr.responseJSON);
                         break;
                     default:
-                        showMessage('fail', 'Error',
-                            ['Error saving appointment', 'Please try again later']);
+                        showMessage('fail', 'Erro',
+                            ['Nomeação salvar falhou', 'Por favor, tente novamente mais tarde. Entre em contato conosco através do nosso formulário de comentários se o erro persistir.']);
                 }
             }.bind(this)
         });
@@ -465,7 +465,7 @@ var MakeAppointmentContainer = React.createClass({
                                 className={this.state.wrongFields.patient.name ? "form__item invalid-input" : "form__item"}>
                                 <label htmlFor="name">Nome completo<sup>*</sup></label>
                                 <input type="text" id="name" name="name"
-                                       placeholder="Write your name and surname"
+                                       placeholder=""
                                        onChange={this.checkAndAddField.bind(null, 'name', 'patient')}/>
                             </div>
 
@@ -497,7 +497,7 @@ var MakeAppointmentContainer = React.createClass({
                                 <label htmlFor="patient-card-number">Numero de cartão</label>
                                 <input type="text" id="patient-card-number"
                                        name="patient-card-number"
-                                       placeholder="Write your card number"
+                                       placeholder=""
                                        onChange={this.checkAndAddField.bind(null, 'cardNumber', 'patient')}/>
                             </div>
 
@@ -507,7 +507,7 @@ var MakeAppointmentContainer = React.createClass({
                                     <br/>de saúde<sup>*</sup>
                                 </label>
                                 <input type="text" id="insurance-number" name="insurance-number"
-                                       placeholder="Write your I don't know how to translate"
+                                       placeholder=""
                                        onChange={this.checkAndAddField.bind(null, 'insuranceNumber', 'patient')}/>
                             </div>
                         </fieldset>
@@ -557,7 +557,7 @@ var MakeAppointmentContainer = React.createClass({
                                         onChange={this.onChangeSelect.bind(this, 'clinicId')}
                                         searchable={this.state.searchable}
                                         clearable={false}
-                                        placeholder="Choose clinic to see schedule"/>
+                                        placeholder=""/>
                             </div>
 
                             {this.state.optionsIns == undefined || this.state.optionsIns.length
@@ -568,7 +568,7 @@ var MakeAppointmentContainer = React.createClass({
                                         value={this.state.scheduleFields.insuranceCompanyId}
                                         onChange={this.onChangeSelect.bind(this, 'insuranceCompanyId')}
                                         searchable={this.state.searchable}
-                                        placeholder="Choose your insurance company"/>
+                                        placeholder=""/>
                             </div>}
 
                             <div className="form__item">
@@ -586,7 +586,7 @@ var MakeAppointmentContainer = React.createClass({
                                 </div>
                                 <label htmlFor="comment">Obcervações</label>
         						            <textarea id="comment"
-                                          placeholder="Write your comment here"
+                                          placeholder=""
                                           onChange={this.checkAndAddField.bind(null, 'comments', null)}
                                           maxLength={TEXTAREA_MAX_VALUE}>
                                 </textarea>
@@ -786,7 +786,7 @@ var MakeAppointmentContainer = React.createClass({
              valueRenderer={this.renderValue}
              searchable={this.state.searchable}
              clearable={this.state.clearable}
-             placeholder="Choose clinic to see schedule"/>
+             placeholder=""/>
              </div>
              </div>
              <div><label>PREÇO por consulta</label>

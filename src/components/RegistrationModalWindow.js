@@ -18,9 +18,9 @@ var RegistrationModalWindow = React.createClass({
         return (
           <div id="success-alert" className="alert">
           	<div className="alert-block alert-block--success">
-          		<h2 className="alert__title">Registration successful</h2>
+          		<h2 className="alert__title">Nova conta clínica foi registrada com sucesso</h2>
           		<p id="success-header" className="alert__text alert__text--additional"></p>
-          		<p id="success-text" className="alert__text">Please check your email for account activation. You will be redirected to login page shortly.</p>
+          		<p id="success-text" className="alert__text">Verifique o seu e-mail para a ativação da conta. Você será redirecionado para a página de login em breve.</p>
           		<button id="success-alert-closeButton" className="btn btn--center"
                         onClick={this.closeWindow}>
           			<span>Fechar</span>
