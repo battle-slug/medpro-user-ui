@@ -55,7 +55,7 @@ var Clinic = React.createClass({
                   <h2 className="doctor__name">
                     <Link to={`/clinics/${this.props.data.clinic_id}`}>{this.props.data.commercial_name}</Link>
                   </h2>
-                  {this.props.data.reviewsNumber === 0 ? null :
+                  {this.props.data.reviewsNumber === 0 || this.props.data.reviewsNumber==undefined? null :
                     <div className="rating">
                       <div className="rating__block">
                         <span className="rating__name">Rating</span>
