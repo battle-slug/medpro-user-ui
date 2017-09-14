@@ -381,7 +381,7 @@ var SearchField = React.createClass({
 
                 {this.props.index ?
                   <Link className="select__search-btn"
-                    to={`/search/${this.props.searchType}`}
+                    to={`/search/${this.props.searchType?this.props.searchType:'clinics'}`}
                     query={query}>
                     <i className="fa fa-search" aria-hidden="true"></i>
                     <span>Pesquisar</span>
