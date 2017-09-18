@@ -51,9 +51,10 @@ var SimilarClinic = React.createClass({
     return (
       <li className="doctor__item">
 				<div className="doctor__image doctor__image--clinic-image">
+					{this.props.data.image === null ? <span className="no-image"><i className="fa fa-camera" aria-hidden="true"></i></span> :
 					<Link to={`/clinics/${this.props.data.clinic_id}`}>
-						<img src={USER_PIC_PATH + this.props.data.image + '.png'} alt={this.props.data.commercial_name} width="115" height="115"/>
-					</Link>
+						<img src={USER_PIC_PATH + this.props.data.image} alt={this.props.data.commercial_name} width="115" height="115"/>
+					</Link>}
 				</div>
 				<div className="doctor__block">
 					<div className="doctor__title">
