@@ -84,6 +84,7 @@ var SimilarClinic = React.createClass({
 								<iframe  src= {"https://www.google.com/maps/embed/v1/place?q="+encodeURIComponent(this.props.data.address)+"&key="+GOOGLE_MAPS_API_KEY} width="540" height="450" allowFullScreen></iframe>
 							</div>
 						</div>
+
 						<div className="doctor__contacts-item">
 							<span className="doctor__contacts-title">Horario</span>
 							<span className="doctor__contacts-data">{this.props.data.schedule}</span>

@@ -84,6 +84,11 @@ var Clinic = React.createClass({
 									</div>
 								</div>
 
+                                <div className="doctor__contacts-item">
+                                    <span className="doctor__contacts-title">Telefone</span>
+                                    <span className="doctor__contacts-data">{this.props.data.phone}</span>
+                                </div>
+
 								<div className="doctor__contacts-item">
 									<span className="doctor__contacts-title">Horario</span>
 									<span className="doctor__contacts-data">{this.props.data.schedule}</span>
