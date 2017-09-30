@@ -5,9 +5,7 @@ import {formQuery, formUrl} from './utils.js'
 
 var ClinicsTypeFilter = React.createClass({
     handleChange: function (e) {
-        /*console.log("ClinicsTypeFilter handle change: ", e.target.value)
-        console.log("This props.network is", this.props.network)*/
-        this.props.dispatch(networkCreator(e.target.value))
+        this.props.dispatch(networkCreator(e.target.value));
         var url = formUrl('/search/clinics', [
             {
                 name: 'speciality',

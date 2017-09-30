@@ -19,6 +19,7 @@
     "file-loader": "^0.9.0",
     "img-loader": "^1.2.2",
     "raw-loader": "^0.5.1",
+    "strip-loader": "^0.1.2",
     "style-loader": "^0.13.0",
     "svg-loader": "0.0.2",
     "svg-url-loader": "^1.0.0",

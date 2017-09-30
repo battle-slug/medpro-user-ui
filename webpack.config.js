@@ -1,6 +1,7 @@
 var path = require('path');
 
 var webpack = require('webpack');
+var WebpackStrip = require('strip-loader');
 
 var config = {
     entry: path.resolve(__dirname, 'src/index.js'),
@@ -10,14 +11,20 @@ var config = {
     },
     module: {
         loaders: [{
-            test: /\.jsx?$/,
-            loader: 'babel',
-            query: {
-                presets: ['es2015', 'react', 'stage-0']
-            },
+               test: /\.jsx?$/,
+               loader: 'babel',
+               query: {
+                 presets: ['es2015', 'react', 'stage-0']
+               },
 
-            exclude: /node_modules/
-        },
+               exclude: /node_modules/
+            },
+            // Comment this module if you need console.logs.
+            {
+                test: /\.js$/,
+                loader: WebpackStrip.loader('debug', 'console.log')
+            },
+            // end of what you need to comment to see console.logs.
             {
                 test: /\.scss$/,
                 loader: 'style!css!sass'
@@ -32,7 +39,18 @@ var config = {
             }],
         plugins: [
             new webpack.optimize.UglifyJsPlugin({
-                include: /\.min\.js$/, minimize: true
+                include: /\.min\.js$/,
+                minimize: true,
+                comments: false,
+                // This part doesn't work for a reason, so use strip-loader instead.
+                compress: {
+                    // remove warnings
+                    warnings: false,
+
+                    // Drop console statements
+                    drop_console: true,
+                    drop_debugger: true
+                }
             })
         ]
     },
